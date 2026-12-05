@@ -47,7 +47,12 @@ export function matchPlace(candidate, docs) {
     return { status: 'needs_review', reason: '여러 곳 일치', docs };
   }
   if (named.length > 0) return { status: 'needs_review', reason: '지역 불일치', docs };
-  if (docs.some((d) => regionOk(d) && normalizeName(d.place_name).startsWith(want))) {
+  // 한쪽 이름이 다른 쪽의 앞부분(할매국수 ↔ 할매국수집, 목포회관곱창 ↔ 목포회관) — 같은 가게일 수도, 아닐 수도 있어 사람이 확인
+  const partial = (d) => {
+    const got = normalizeName(d.place_name);
+    return got.length >= 2 && (got.startsWith(want) || want.startsWith(got));
+  };
+  if (docs.some((d) => regionOk(d) && partial(d))) {
     return { status: 'needs_review', reason: '이름 일부만 일치', docs };
   }
   return { status: 'not_found', reason: '검색 결과 없음', docs };

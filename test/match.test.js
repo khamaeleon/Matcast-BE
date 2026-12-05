@@ -96,3 +96,9 @@ test('이름 앞부분만 같은 다른 가게(할매국수 ↔ 할매국수집)
   assert.equal(r.status, 'needs_review');
   assert.equal(r.reason, '이름 일부만 일치');
 });
+
+test('카카오 이름이 후보 이름의 앞부분이면(목포회관곱창 ↔ 목포회관) 폐업이 아니라 needs_review', () => {
+  const r = matchPlace({ name: '목포회관곱창', region: '신당', regionKeywords: ['서울 중구'] }, [doc('15366522', '목포회관', '서울 중구 마장로9길 36')]);
+  assert.equal(r.status, 'needs_review');
+  assert.equal(r.reason, '이름 일부만 일치');
+});
