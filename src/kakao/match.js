@@ -13,7 +13,7 @@ export function normalizeName(s) {
 /** 지점명을 빼지 않은 정규화 — '정확히 같은 이름' 판정용 */
 const plain = (s) => s.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 
-const toPlace = (d) => ({
+export const docToPlace = (d) => ({
   kakaoPlaceId: d.id,
   name: d.place_name,
   address: d.road_address_name || d.address_name,
@@ -34,10 +34,10 @@ export function matchPlace(candidate, docs) {
     return candidate.regionKeywords.some((k) => addr.includes(k));
   });
 
-  if (inRegion.length === 1) return { status: 'active', place: toPlace(inRegion[0]), reason: '일치', docs };
+  if (inRegion.length === 1) return { status: 'active', place: docToPlace(inRegion[0]), reason: '일치', docs };
   if (inRegion.length > 1) {
     const exact = inRegion.filter((d) => plain(d.place_name) === plain(candidate.name));
-    if (exact.length === 1) return { status: 'active', place: toPlace(exact[0]), reason: '이름 정확히 일치', docs };
+    if (exact.length === 1) return { status: 'active', place: docToPlace(exact[0]), reason: '이름 정확히 일치', docs };
     return { status: 'needs_review', reason: '여러 곳 일치', docs };
   }
   if (named.length > 0) return { status: 'needs_review', reason: '지역 불일치', docs };

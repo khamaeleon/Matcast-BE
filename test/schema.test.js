@@ -57,3 +57,17 @@ test('같은 가게·회차 출연은 한 번만', async () => {
     db.query('insert into appearances (place_id, episode_id, rank) values ($1, $2, 2)', [p.id, ep]),
   );
 });
+
+test('db/seeds/*.sql(가져온 실데이터)가 오류 없이 두 번 적용된다', async () => {
+  const real = await createTestDb({ withProgramSeeds: true });
+  const before = await real.query('select count(*)::int n from appearances');
+  const { seeds } = await import('../scripts/sqlFiles.js');
+  for (const { sql } of await seeds()) await real.exec(sql);
+  const again = await real.query('select count(*)::int n from appearances');
+  assert.deepEqual(again, before);
+  await real.close();
+});
+
+test('기본 테스트 DB 에는 가게 데이터가 없다(테스트끼리 독립)', async () => {
+  assert.deepEqual(await db.query(`select count(*)::int n from episodes where program_id = 'ttoganjip' and episode_no <> 112`), [{ n: 0 }]);
+});
