@@ -84,6 +84,7 @@ test('GET /programs 는 활성 프로그램만', async () => {
   const res = await app.inject('/programs');
   assert.deepEqual(res.json(), [
     { id: 'ttoganjip', name: '또간집' },
+    { id: 'tasty_guys', name: '맛있는 녀석들' }, // seed.sql
     { id: 'test2', name: '테스트방송' },
   ]);
 });

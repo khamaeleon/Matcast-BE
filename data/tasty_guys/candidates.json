@@ -1,0 +1,9110 @@
+[
+  {
+    "episodeNo": 1,
+    "name": "맷돌우리콩감자탕",
+    "menu": "콩비지 감자탕",
+    "region": "경기 파주시",
+    "regionKeywords": [
+      "파주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 1,
+    "name": "부암갈비",
+    "menu": "생돼지갈비",
+    "region": "인천 남동구",
+    "regionKeywords": [
+      "인천 남동구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 2,
+    "name": "만다복",
+    "menu": "짜장면",
+    "region": "인천 중구",
+    "regionKeywords": [
+      "인천 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 3,
+    "name": "은성보쌈",
+    "menu": "보쌈김치",
+    "region": "서울 성동구",
+    "regionKeywords": [
+      "서울 성동구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 3,
+    "name": "탕",
+    "menu": "김치찌개",
+    "region": "서울 송파구",
+    "regionKeywords": [
+      "서울 송파구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 4,
+    "name": "동명항생선숯불구이",
+    "menu": "생선구이",
+    "region": "강원 속초시",
+    "regionKeywords": [
+      "속초시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 5,
+    "name": "만정",
+    "menu": "소고기 구이",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 6,
+    "name": "오대산산채전문점",
+    "menu": "나물비빔밥",
+    "region": "서울 서초구",
+    "regionKeywords": [
+      "서울 서초구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 6,
+    "name": "방화동쭈꾸미마을",
+    "menu": "쭈꾸미",
+    "region": "서울 강서구",
+    "regionKeywords": [
+      "서울 강서구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 7,
+    "name": "가나안",
+    "menu": "떡볶이",
+    "region": "서울 송파구",
+    "regionKeywords": [
+      "서울 송파구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 7,
+    "name": "에버그린",
+    "menu": "돈까스",
+    "region": "경기 안양시",
+    "regionKeywords": [
+      "안양시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 8,
+    "name": "신동태",
+    "menu": "알탕",
+    "region": "경기 화성시",
+    "regionKeywords": [
+      "화성시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 8,
+    "name": "강수곱창",
+    "menu": "소곱창구이",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 9,
+    "name": "군자네",
+    "menu": "고등어김치찜",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 9,
+    "name": "싹쓰리 솥뚜껑김치삼겹살",
+    "menu": "삼겹살",
+    "region": "경기 고양시",
+    "regionKeywords": [
+      "고양시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 10,
+    "name": "농실가찹쌀순대",
+    "menu": "갈비탕",
+    "region": "서울 강서구",
+    "regionKeywords": [
+      "서울 강서구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 10,
+    "name": "별미진미",
+    "menu": "게장",
+    "region": "경기 고양시",
+    "regionKeywords": [
+      "고양시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 11,
+    "name": "방학사거리짬뽕집",
+    "menu": "짬뽕",
+    "region": "서울 도봉구",
+    "regionKeywords": [
+      "서울 도봉구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 11,
+    "name": "뉴욕엔와이",
+    "menu": "스테이크",
+    "region": "경기 고양시",
+    "regionKeywords": [
+      "고양시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 12,
+    "name": "대우부대찌개",
+    "menu": "부대찌개",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 12,
+    "name": "한참치 2호점",
+    "menu": "참치회",
+    "region": "경기 용인시",
+    "regionKeywords": [
+      "용인시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 13,
+    "name": "광주똑순이아구찜",
+    "menu": "아구찜",
+    "region": "서울 강서구",
+    "regionKeywords": [
+      "서울 강서구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 13,
+    "name": "더수제비 남양주본점",
+    "menu": "수제비",
+    "region": "경기 남양주시",
+    "regionKeywords": [
+      "남양주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 14,
+    "name": "청송함흥냉면전문점 본관",
+    "menu": "냉면",
+    "region": "서울 서대문구",
+    "regionKeywords": [
+      "서울 서대문구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 15,
+    "name": "조점례남문피순대",
+    "menu": "피순대",
+    "region": "전북 전주시",
+    "regionKeywords": [
+      "전주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 16,
+    "name": "전주물갈비",
+    "menu": "물갈비",
+    "region": "전북 전주시",
+    "regionKeywords": [
+      "전주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 17,
+    "name": "삼촌식당",
+    "menu": "카레",
+    "region": "경기 안양시",
+    "regionKeywords": [
+      "안양시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 17,
+    "name": "꽃새우영번지 역삼점",
+    "menu": "새우",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 18,
+    "name": "페리카나",
+    "menu": "치킨",
+    "region": "서울 관악구",
+    "regionKeywords": [
+      "서울 관악구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 18,
+    "name": "땡초닭발",
+    "menu": "닭발",
+    "region": "서울 강북구",
+    "regionKeywords": [
+      "서울 강북구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 20,
+    "name": "광주식당",
+    "menu": "청국장",
+    "region": "서울 동대문구",
+    "regionKeywords": [
+      "서울 동대문구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 20,
+    "name": "대가향",
+    "menu": "탕수육",
+    "region": "서울 서초구",
+    "regionKeywords": [
+      "서울 서초구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 21,
+    "name": "유림",
+    "menu": "닭볶음탕",
+    "region": "서울 강서구",
+    "regionKeywords": [
+      "서울 강서구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 22,
+    "name": "돌곰네",
+    "menu": "문어",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 22,
+    "name": "광화문미진",
+    "menu": "메밀",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 23,
+    "name": "맛자랑",
+    "menu": "콩국수",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 23,
+    "name": "버섯잔치집",
+    "menu": "버섯전골",
+    "region": "서울 강동구",
+    "regionKeywords": [
+      "서울 강동구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 25,
+    "name": "청룡식당",
+    "menu": "재첩국",
+    "region": "전남 광양시",
+    "regionKeywords": [
+      "광양시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 25,
+    "name": "금목서 광양불고기",
+    "menu": "광양불고기",
+    "region": "전남 광양시",
+    "regionKeywords": [
+      "광양시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 26,
+    "name": "전주전집 영등포점",
+    "menu": "전",
+    "region": "서울 영등포구",
+    "regionKeywords": [
+      "서울 영등포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 27,
+    "name": "하노이안",
+    "menu": "쌀국수",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 27,
+    "name": "The담다",
+    "menu": "제육볶음",
+    "region": "경기 파주시",
+    "regionKeywords": [
+      "파주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 28,
+    "name": "호남식당",
+    "menu": "갈치조림",
+    "region": "서울 중구",
+    "regionKeywords": [
+      "서울 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 28,
+    "name": "청솔유황오리진흙구이",
+    "menu": "오리진흙구이",
+    "region": "경기 용인시",
+    "regionKeywords": [
+      "용인시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 29,
+    "name": "새마을식당 서초교대점",
+    "menu": "열탄불고기",
+    "region": "서울 서초구",
+    "regionKeywords": [
+      "서울 서초구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 30,
+    "name": "처가집추어탕 본점",
+    "menu": "추어탕",
+    "region": "인천 남동구",
+    "regionKeywords": [
+      "인천 남동구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 30,
+    "name": "신포순대 본점",
+    "menu": "순대볶음",
+    "region": "인천 중구",
+    "regionKeywords": [
+      "인천 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 31,
+    "name": "성화라멘",
+    "menu": "라멘",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 31,
+    "name": "안동참찜닭",
+    "menu": "찜닭",
+    "region": "서울 광진구",
+    "regionKeywords": [
+      "서울 광진구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 32,
+    "name": "다락정",
+    "menu": "만두전골",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 32,
+    "name": "오불뚝 위례본점",
+    "menu": "오징어볶음",
+    "region": "경기 성남시",
+    "regionKeywords": [
+      "성남시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 33,
+    "name": "우작설렁탕",
+    "menu": "설렁탕",
+    "region": "서울 서초구",
+    "regionKeywords": [
+      "서울 서초구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 33,
+    "name": "억조",
+    "menu": "복어",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 34,
+    "name": "수인씨의마당",
+    "menu": "시래기",
+    "region": "경기 남양주시",
+    "regionKeywords": [
+      "남양주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 34,
+    "name": "혜화양육관",
+    "menu": "양꼬치",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 35,
+    "name": "백년옥 본관",
+    "menu": "순두부",
+    "region": "서울 서초구",
+    "regionKeywords": [
+      "서울 서초구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 35,
+    "name": "팔팔전복",
+    "menu": "전복",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 36,
+    "name": "소풍",
+    "menu": "보리굴비",
+    "region": "경기 고양시",
+    "regionKeywords": [
+      "고양시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 36,
+    "name": "아소정",
+    "menu": "갈비찜",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 37,
+    "name": "오근내닭갈비",
+    "menu": "닭갈비",
+    "region": "서울 용산구",
+    "regionKeywords": [
+      "서울 용산구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 37,
+    "name": "목포세발낙지산낙지 본관",
+    "menu": "낙지",
+    "region": "서울 은평구",
+    "regionKeywords": [
+      "서울 은평구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 38,
+    "name": "목포산꽃게아구찜탕",
+    "menu": "꽃게백숙",
+    "region": "서울 성동구",
+    "regionKeywords": [
+      "서울 성동구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 38,
+    "name": "전주뜰콩나물국밥",
+    "menu": "콩나물국밥",
+    "region": "서울 강서구",
+    "regionKeywords": [
+      "서울 강서구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 39,
+    "name": "산촌 고양점",
+    "menu": "사찰음식",
+    "region": "경기 고양시",
+    "regionKeywords": [
+      "고양시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 39,
+    "name": "옛집",
+    "menu": "쌈밥",
+    "region": "경기 안양시",
+    "regionKeywords": [
+      "안양시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 40,
+    "name": "전라도팥바지락칼국수",
+    "menu": "바지락 칼국수",
+    "region": "경기 의왕시",
+    "regionKeywords": [
+      "의왕시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 40,
+    "name": "자성화맛집코다리네 별관",
+    "menu": "코다리조림",
+    "region": "경기 군포시",
+    "regionKeywords": [
+      "군포시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 41,
+    "name": "초원오리농장",
+    "menu": "오리주물럭",
+    "region": "경기 파주시",
+    "regionKeywords": [
+      "파주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 41,
+    "name": "바위꽃",
+    "menu": "굴",
+    "region": "경기 용인시",
+    "regionKeywords": [
+      "용인시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 42,
+    "name": "땅끝마을",
+    "menu": "매생이 국밥",
+    "region": "서울 용산구",
+    "regionKeywords": [
+      "서울 용산구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 43,
+    "name": "콩지팥찌",
+    "menu": "팥죽",
+    "region": "경기 의왕시",
+    "regionKeywords": [
+      "의왕시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 48,
+    "name": "정솔닭한마리 영등포본점",
+    "menu": "닭한마리",
+    "region": "서울 영등포구",
+    "regionKeywords": [
+      "서울 영등포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 49,
+    "name": "대관령황태마을 역촌점",
+    "menu": "황태",
+    "region": "서울 은평구",
+    "regionKeywords": [
+      "서울 은평구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 50,
+    "name": "송정삼대국밥",
+    "menu": "돼지국밥",
+    "region": "부산 부산진구",
+    "regionKeywords": [
+      "부산 부산진구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 50,
+    "name": "동래할매파전",
+    "menu": "동래파전",
+    "region": "부산 동래구",
+    "regionKeywords": [
+      "부산 동래구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 51,
+    "name": "윤금자모리칼국수 본점",
+    "menu": "모리국수",
+    "region": "경북 포항시",
+    "regionKeywords": [
+      "포항시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 51,
+    "name": "엘토르 원조구룡포과메기전문점",
+    "menu": "과메기",
+    "region": "경북 포항시",
+    "regionKeywords": [
+      "포항시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 52,
+    "name": "한일관 압구정점",
+    "menu": "불고기",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 52,
+    "name": "허육도",
+    "menu": "해물찜",
+    "region": "경기 고양시",
+    "regionKeywords": [
+      "고양시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 54,
+    "name": "여자만 관훈점본관",
+    "menu": "꼬막",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 54,
+    "name": "우동카덴 서교점",
+    "menu": "일본우동",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 57,
+    "name": "통영집",
+    "menu": "도다리쑥국",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 57,
+    "name": "참숯꼼장어",
+    "menu": "등갈비구이",
+    "region": "서울 중구",
+    "regionKeywords": [
+      "서울 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 58,
+    "name": "장모님해장국",
+    "menu": "선지해장국",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 58,
+    "name": "바오차이",
+    "menu": "딤섬",
+    "region": "서울 중구",
+    "regionKeywords": [
+      "서울 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 59,
+    "name": "하오",
+    "menu": "북경오리",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 59,
+    "name": "바른면집 건대점",
+    "menu": "파스타",
+    "region": "서울 광진구",
+    "regionKeywords": [
+      "서울 광진구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 60,
+    "name": "동경전통육개장",
+    "menu": "육개장",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 60,
+    "name": "정통우거지탕",
+    "menu": "LA갈비",
+    "region": "서울 용산구",
+    "regionKeywords": [
+      "서울 용산구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 61,
+    "name": "아따맵소",
+    "menu": "고추장찌개",
+    "region": "서울 서초구",
+    "regionKeywords": [
+      "서울 서초구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 62,
+    "name": "청담정스시",
+    "menu": "회전초밥",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 62,
+    "name": "쫄면가",
+    "menu": "쫄면",
+    "region": "인천 남동구",
+    "regionKeywords": [
+      "인천 남동구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 63,
+    "name": "바다의집",
+    "menu": "성게 미역국",
+    "region": "제주 서귀포시",
+    "regionKeywords": [
+      "서귀포시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 63,
+    "name": "꽃돼지연탄구이",
+    "menu": "흑돼지 근고기",
+    "region": "제주 서귀포시",
+    "regionKeywords": [
+      "서귀포시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 64,
+    "name": "해월정",
+    "menu": "보말 칼국수",
+    "region": "제주 제주시",
+    "regionKeywords": [
+      "제주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 65,
+    "name": "금강올갱이해장국",
+    "menu": "다슬기 해장국",
+    "region": "경기 안양시",
+    "regionKeywords": [
+      "안양시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 65,
+    "name": "볏짚구이이야기",
+    "menu": "곰장어",
+    "region": "서울 관악구",
+    "regionKeywords": [
+      "서울 관악구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 66,
+    "name": "유정역",
+    "menu": "차돌박이",
+    "region": "서울 중랑구",
+    "regionKeywords": [
+      "서울 중랑구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 67,
+    "name": "평양초계탕막국수",
+    "menu": "초계탕",
+    "region": "경기 양평군",
+    "regionKeywords": [
+      "양평군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 67,
+    "name": "종로진낙지",
+    "menu": "철판낙지볶음",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 70,
+    "name": "일출보리밥",
+    "menu": "보리밥",
+    "region": "경기 의왕시",
+    "regionKeywords": [
+      "의왕시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 71,
+    "name": "계탄집 본점",
+    "menu": "닭 숯불구이",
+    "region": "서울 광진구",
+    "regionKeywords": [
+      "서울 광진구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 71,
+    "name": "부흥동태탕",
+    "menu": "동태찌개",
+    "region": "서울 영등포구",
+    "regionKeywords": [
+      "서울 영등포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 72,
+    "name": "시가올비빔국수",
+    "menu": "비빔국수",
+    "region": "경기 남양주시",
+    "regionKeywords": [
+      "남양주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 72,
+    "name": "호인족발",
+    "menu": "불족발",
+    "region": "서울 송파구",
+    "regionKeywords": [
+      "서울 송파구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 74,
+    "name": "오비야",
+    "menu": "냉소바",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 75,
+    "name": "숲속도토리마을",
+    "menu": "도토리 정식",
+    "region": "서울 양천구",
+    "regionKeywords": [
+      "서울 양천구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 78,
+    "name": "폭탄밥",
+    "menu": "노량진 폭탄밥",
+    "region": "서울 동작구",
+    "regionKeywords": [
+      "서울 동작구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 78,
+    "name": "길거리쌀국수",
+    "menu": "노량진 길거리 쌀국수",
+    "region": "서울 동작구",
+    "regionKeywords": [
+      "서울 동작구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 78,
+    "name": "미스터케밥",
+    "menu": "이태원 케밥",
+    "region": "서울 용산구",
+    "regionKeywords": [
+      "서울 용산구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 79,
+    "name": "목포신안18호횟집",
+    "menu": "횟집 곁들이 찬",
+    "region": "인천 중구",
+    "regionKeywords": [
+      "인천 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 79,
+    "name": "신포찬누리닭강정",
+    "menu": "닭강정",
+    "region": "인천 중구",
+    "regionKeywords": [
+      "인천 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 80,
+    "name": "정인면옥",
+    "menu": "평양냉면",
+    "region": "서울 영등포구",
+    "regionKeywords": [
+      "서울 영등포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 80,
+    "name": "청어람",
+    "menu": "곱창전골",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 82,
+    "name": "팔당원조칼제비칼국수",
+    "menu": "칼제비",
+    "region": "경기 하남시",
+    "regionKeywords": [
+      "하남시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 82,
+    "name": "대갈곱창&막창",
+    "menu": "돼지막창구이",
+    "region": "서울 송파구",
+    "regionKeywords": [
+      "서울 송파구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 83,
+    "name": "만정수산",
+    "menu": "대하구이",
+    "region": "인천 중구",
+    "regionKeywords": [
+      "인천 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 83,
+    "name": "웰빙김치찜",
+    "menu": "돼지고기 김치찜",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 84,
+    "name": "만석장",
+    "menu": "두부요리",
+    "region": "서울 은평구",
+    "regionKeywords": [
+      "서울 은평구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 84,
+    "name": "담뿍화로된장",
+    "menu": "된장찌개",
+    "region": "서울 서초구",
+    "regionKeywords": [
+      "서울 서초구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 85,
+    "name": "부여집",
+    "menu": "도가니요리",
+    "region": "서울 영등포구",
+    "regionKeywords": [
+      "서울 영등포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 85,
+    "name": "초량돼지",
+    "menu": "돼지껍데기",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 86,
+    "name": "서해안횟집",
+    "menu": "전어요리",
+    "region": "인천 강화군",
+    "regionKeywords": [
+      "인천 강화군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 86,
+    "name": "외포왕꽃게탕",
+    "menu": "꽃게탕",
+    "region": "인천 강화군",
+    "regionKeywords": [
+      "인천 강화군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 87,
+    "name": "영광굴비전문점 서초점",
+    "menu": "굴비구이",
+    "region": "서울 서초구",
+    "regionKeywords": [
+      "서울 서초구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 87,
+    "name": "송원마포돼지갈비",
+    "menu": "양념돼지갈비",
+    "region": "서울 영등포구",
+    "regionKeywords": [
+      "서울 영등포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 88,
+    "name": "청산어죽",
+    "menu": "어죽",
+    "region": "경기 파주시",
+    "regionKeywords": [
+      "파주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 88,
+    "name": "우렁각시쌈밥총각",
+    "menu": "우렁이쌈밥",
+    "region": "경기 고양시",
+    "regionKeywords": [
+      "고양시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 90,
+    "name": "추억의연탄집 미금점",
+    "menu": "고추장삼겹살",
+    "region": "경기 성남시",
+    "regionKeywords": [
+      "성남시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 91,
+    "name": "황평집",
+    "menu": "닭곰탕",
+    "region": "서울 중구",
+    "regionKeywords": [
+      "서울 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 91,
+    "name": "원대구탕",
+    "menu": "대구탕",
+    "region": "서울 용산구",
+    "regionKeywords": [
+      "서울 용산구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 92,
+    "name": "까시",
+    "menu": "삼치구이",
+    "region": "서울 강동구",
+    "regionKeywords": [
+      "서울 강동구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 92,
+    "name": "삼도갈비",
+    "menu": "한우 생갈비",
+    "region": "경기 부천시",
+    "regionKeywords": [
+      "부천시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 93,
+    "name": "팔팔해물탕",
+    "menu": "해물탕",
+    "region": "서울 동작구",
+    "regionKeywords": [
+      "서울 동작구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 93,
+    "name": "하나우동",
+    "menu": "철판볶음밥",
+    "region": "서울 서초구",
+    "regionKeywords": [
+      "서울 서초구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 94,
+    "name": "강남목장",
+    "menu": "한우특수부위",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 94,
+    "name": "송죽장",
+    "menu": "짬뽕",
+    "region": "서울 영등포구",
+    "regionKeywords": [
+      "서울 영등포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 95,
+    "name": "삼국지",
+    "menu": "훠궈",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 95,
+    "name": "진미통닭",
+    "menu": "통닭",
+    "region": "경기 수원시",
+    "regionKeywords": [
+      "수원시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 96,
+    "name": "김앤김대게전문점 서교점",
+    "menu": "로브스터",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 96,
+    "name": "로코스비비큐",
+    "menu": "립바비큐",
+    "region": "서울 용산구",
+    "regionKeywords": [
+      "서울 용산구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 97,
+    "name": "구기영조방낙지",
+    "menu": "낙곱새",
+    "region": "부산 동래구",
+    "regionKeywords": [
+      "부산 동래구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 97,
+    "name": "사랑방",
+    "menu": "조개구이",
+    "region": "부산 영도구",
+    "regionKeywords": [
+      "부산 영도구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 98,
+    "name": "내호냉면",
+    "menu": "밀면",
+    "region": "부산 남구",
+    "regionKeywords": [
+      "부산 남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 98,
+    "name": "한방장어구이",
+    "menu": "양념장어",
+    "region": "부산 연제구",
+    "regionKeywords": [
+      "부산 연제구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 99,
+    "name": "김영자나주곰탕",
+    "menu": "나주곰탕",
+    "region": "서울 관악구",
+    "regionKeywords": [
+      "서울 관악구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 99,
+    "name": "강촌원조쭈꾸미",
+    "menu": "주꾸미삼겹살",
+    "region": "서울 서초구",
+    "regionKeywords": [
+      "서울 서초구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 102,
+    "name": "바다회사랑",
+    "menu": "대방어회",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 102,
+    "name": "매화반점",
+    "menu": "중국요리(깐풍기&깐쇼새우)",
+    "region": "서울 광진구",
+    "regionKeywords": [
+      "서울 광진구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 103,
+    "name": "디 안다만",
+    "menu": "똠양꿍",
+    "region": "서울 서초구",
+    "regionKeywords": [
+      "서울 서초구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 103,
+    "name": "까꿍돼지사당삼겹살",
+    "menu": "냉동삼겹살",
+    "region": "서울 관악구",
+    "regionKeywords": [
+      "서울 관악구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 104,
+    "name": "화수목",
+    "menu": "스키야키",
+    "region": "경기 성남시",
+    "regionKeywords": [
+      "성남시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 104,
+    "name": "야바이",
+    "menu": "오코노미야키",
+    "region": "서울 서대문구",
+    "regionKeywords": [
+      "서울 서대문구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 105,
+    "name": "개미집",
+    "menu": "불낙전골",
+    "region": "서울 광진구",
+    "regionKeywords": [
+      "서울 광진구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 105,
+    "name": "순라길",
+    "menu": "홍어삼합",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 106,
+    "name": "등촌최월선칼국수",
+    "menu": "버섯매운탕",
+    "region": "서울 강서구",
+    "regionKeywords": [
+      "서울 강서구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 106,
+    "name": "도셰프",
+    "menu": "화덕피자",
+    "region": "서울 서초구",
+    "regionKeywords": [
+      "서울 서초구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 107,
+    "name": "현대기사식당",
+    "menu": "북어탕",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 107,
+    "name": "먹깨비",
+    "menu": "꽃게범벅",
+    "region": "서울 동대문구",
+    "regionKeywords": [
+      "서울 동대문구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 108,
+    "name": "무등산",
+    "menu": "육회비빔밥",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 108,
+    "name": "포브라더스",
+    "menu": "월남쌈",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 109,
+    "name": "드래곤힐스파",
+    "menu": "찜질방음식",
+    "region": "서울 용산구",
+    "regionKeywords": [
+      "서울 용산구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 111,
+    "name": "정통부대고기",
+    "menu": "부대볶음",
+    "region": "경기 의정부시",
+    "regionKeywords": [
+      "의정부시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 111,
+    "name": "건대통골뱅이",
+    "menu": "골뱅이탕",
+    "region": "서울 광진구",
+    "regionKeywords": [
+      "서울 광진구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 112,
+    "name": "청운누룽지백숙 본점",
+    "menu": "누룽지닭백숙",
+    "region": "경기 의왕시",
+    "regionKeywords": [
+      "의왕시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 112,
+    "name": "그릭슈바인",
+    "menu": "슈바이네학센",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 113,
+    "name": "수협회센터",
+    "menu": "회3종",
+    "region": "전남 완도군",
+    "regionKeywords": [
+      "완도군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 113,
+    "name": "일억조식당",
+    "menu": "전복미역국",
+    "region": "전남 완도군",
+    "regionKeywords": [
+      "완도군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 114,
+    "name": "두메향기산",
+    "menu": "산나물비빔밥",
+    "region": "경기 양평군",
+    "regionKeywords": [
+      "양평군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 114,
+    "name": "매봉골황제능이버섯",
+    "menu": "해신탕",
+    "region": "경기 남양주시",
+    "regionKeywords": [
+      "남양주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 115,
+    "name": "진흥관",
+    "menu": "짜장면&탕수육",
+    "region": "경기 김포시",
+    "regionKeywords": [
+      "김포시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 116,
+    "name": "순천만가든",
+    "menu": "짱뚱어전골",
+    "region": "전남 순천시",
+    "regionKeywords": [
+      "순천시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 116,
+    "name": "남문식당",
+    "menu": "남도한정식",
+    "region": "전남 강진군",
+    "regionKeywords": [
+      "강진군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 117,
+    "name": "보리네생고깃간",
+    "menu": "육우",
+    "region": "경기 안성시",
+    "regionKeywords": [
+      "안성시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 117,
+    "name": "소문난멸치국수",
+    "menu": "잔치국수",
+    "region": "서울 노원구",
+    "regionKeywords": [
+      "서울 노원구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 118,
+    "name": "원조양평해장국 직영점",
+    "menu": "양평해장국",
+    "region": "서울 은평구",
+    "regionKeywords": [
+      "서울 은평구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 119,
+    "name": "뿌자",
+    "menu": "인도 커리",
+    "region": "서울 중구",
+    "regionKeywords": [
+      "서울 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 119,
+    "name": "코레아노스",
+    "menu": "멕시코 타코",
+    "region": "서울 용산구",
+    "regionKeywords": [
+      "서울 용산구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 120,
+    "name": "조선김밥",
+    "menu": "김밥(전국팔도김밥)",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 120,
+    "name": "진순자김밥 봉천본점",
+    "menu": "김밥(전국팔도김밥)",
+    "region": "서울 관악구",
+    "regionKeywords": [
+      "서울 관악구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 120,
+    "name": "최대섭대박김밥 속초본점",
+    "menu": "김밥(전국팔도김밥)",
+    "region": "강원 속초시",
+    "regionKeywords": [
+      "속초시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 120,
+    "name": "오선모옛날김밥",
+    "menu": "김밥(전국팔도김밥)",
+    "region": "전북 전주시",
+    "regionKeywords": [
+      "전주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 120,
+    "name": "교리김밥 본점",
+    "menu": "김밥(전국팔도김밥)",
+    "region": "경북 경주시",
+    "regionKeywords": [
+      "경주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 120,
+    "name": "영도해녀촌",
+    "menu": "김밥(전국팔도김밥)",
+    "region": "부산 영도구",
+    "regionKeywords": [
+      "부산 영도구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 120,
+    "name": "오는정김밥",
+    "menu": "김밥(전국팔도김밥)",
+    "region": "제주 서귀포시",
+    "regionKeywords": [
+      "서귀포시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 120,
+    "name": "우정회센터 2호점",
+    "menu": "김밥(전국팔도김밥)",
+    "region": "제주 서귀포시",
+    "regionKeywords": [
+      "서귀포시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 121,
+    "name": "장하촌",
+    "menu": "짜장면(당구장 먹방)",
+    "region": "서울 강서구",
+    "regionKeywords": [
+      "서울 강서구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 122,
+    "name": "항아리홍어",
+    "menu": "민어",
+    "region": "서울 은평구",
+    "regionKeywords": [
+      "서울 은평구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 122,
+    "name": "박달재자연식당",
+    "menu": "흑염소",
+    "region": "서울 서초구",
+    "regionKeywords": [
+      "서울 서초구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 123,
+    "name": "만복기사식당",
+    "menu": "김치찌개&고추장불고기",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 123,
+    "name": "명가막국수",
+    "menu": "막국수&감자전",
+    "region": "강원 춘천시",
+    "regionKeywords": [
+      "춘천시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 126,
+    "name": "개화옥",
+    "menu": "김치말이국수",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 126,
+    "name": "텍사스데브라질",
+    "menu": "슈하스코",
+    "region": "서울 서초구",
+    "regionKeywords": [
+      "서울 서초구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 127,
+    "name": "한옥집",
+    "menu": "김치찌개",
+    "region": "서울 서대문구",
+    "regionKeywords": [
+      "서울 서대문구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 127,
+    "name": "우정낙지",
+    "menu": "낙지볶음",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 129,
+    "name": "팔팔민물장어",
+    "menu": "장어구이",
+    "region": "서울 서초구",
+    "regionKeywords": [
+      "서울 서초구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 130,
+    "name": "샘밭막국수",
+    "menu": "막국수",
+    "region": "강원 춘천시",
+    "regionKeywords": [
+      "춘천시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 130,
+    "name": "원조숯불닭불고기집",
+    "menu": "숯불닭갈비",
+    "region": "강원 춘천시",
+    "regionKeywords": [
+      "춘천시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "진로집",
+    "menu": "두부두루치기",
+    "region": "대전 중구",
+    "regionKeywords": [
+      "대전 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "사돈집",
+    "menu": "물곰탕",
+    "region": "강원 속초시",
+    "regionKeywords": [
+      "속초시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "대동할매국수",
+    "menu": "구포국수",
+    "region": "경남 김해시",
+    "regionKeywords": [
+      "김해시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "김정식의삼일뒷고기",
+    "menu": "뒷고기",
+    "region": "경남 김해시",
+    "regionKeywords": [
+      "김해시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "해운대속씨원한대구탕 해운대점",
+    "menu": "대구탕",
+    "region": "부산 해운대구",
+    "regionKeywords": [
+      "부산 해운대구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "시오 연희본점",
+    "menu": "일본가정식",
+    "region": "서울 서대문구",
+    "regionKeywords": [
+      "서울 서대문구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "샤이바나 광화문점",
+    "menu": "미국가정식",
+    "region": "서울 중구",
+    "regionKeywords": [
+      "서울 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "백담황태구이",
+    "menu": "황태구이 정식",
+    "region": "강원 인제군",
+    "regionKeywords": [
+      "인제군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "자작나무집",
+    "menu": "잡어매운탕",
+    "region": "강원 인제군",
+    "regionKeywords": [
+      "인제군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "메이탄 종로점",
+    "menu": "양장피",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "미타우동",
+    "menu": "우동",
+    "region": "서울 송파구",
+    "regionKeywords": [
+      "서울 송파구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "도마 인사점",
+    "menu": "흑돼지 샤브샤브",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "텐마루 가산점",
+    "menu": "창코나베",
+    "region": "서울 금천구",
+    "regionKeywords": [
+      "서울 금천구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "라화쿵부 신촌점",
+    "menu": "마라샹궈",
+    "region": "서울 서대문구",
+    "regionKeywords": [
+      "서울 서대문구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "소백산 양재별관",
+    "menu": "소갈비탕",
+    "region": "서울 서초구",
+    "regionKeywords": [
+      "서울 서초구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "황소곱창 건대본점",
+    "menu": "소곱창",
+    "region": "서울 광진구",
+    "regionKeywords": [
+      "서울 광진구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "박승광 최강해물손칼국수 본점",
+    "menu": "해물손칼국수",
+    "region": "경기 김포시",
+    "regionKeywords": [
+      "김포시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "큰손참붕어찜",
+    "menu": "붕어찜",
+    "region": "경기 김포시",
+    "regionKeywords": [
+      "김포시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "봉산옥 서초동본점",
+    "menu": "만두국",
+    "region": "서울 서초구",
+    "regionKeywords": [
+      "서울 서초구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "가람떡갈비",
+    "menu": "떡갈비",
+    "region": "서울 용산구",
+    "regionKeywords": [
+      "서울 용산구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "어메이징타일랜드",
+    "menu": "태국 음식",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "찌마기 본점",
+    "menu": "조개찜",
+    "region": "경기 성남시",
+    "regionKeywords": [
+      "성남시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "서경도락 논현본점",
+    "menu": "직화소불고기",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "사람사는고깃집 김일도 신논현점",
+    "menu": "숙성돼지고기",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "하롱베이의하루 여의도본점",
+    "menu": "쌀국수",
+    "region": "서울 영등포구",
+    "regionKeywords": [
+      "서울 영등포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "철길왕갈비살",
+    "menu": "양념 소갈비살",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "한강껍데기",
+    "menu": "돼지껍데기",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "김북순큰남비집 신사본점",
+    "menu": "김치찌개",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "신당동 마복림떡볶이집",
+    "menu": "즉석떡볶이",
+    "region": "서울 중구",
+    "regionKeywords": [
+      "서울 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "나정순할매쭈꾸미",
+    "menu": "주꾸미볶음",
+    "region": "서울 동대문구",
+    "regionKeywords": [
+      "서울 동대문구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "주은감자탕",
+    "menu": "감자탕",
+    "region": "서울 송파구",
+    "regionKeywords": [
+      "서울 송파구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "고향양꼬치",
+    "menu": "양고기",
+    "region": "서울 광진구",
+    "regionKeywords": [
+      "서울 광진구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "시추안하우스 삼성점",
+    "menu": "사천요리",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "속초생선찜 연신내점",
+    "menu": "속초식 생선찜",
+    "region": "서울 은평구",
+    "regionKeywords": [
+      "서울 은평구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "전주식당",
+    "menu": "생선구이",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "도토리편백집 문정법조단지점",
+    "menu": "편백찜",
+    "region": "서울 송파구",
+    "regionKeywords": [
+      "서울 송파구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "자연석돌구이",
+    "menu": "대패삼겹살",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "원조남산왕돈까스",
+    "menu": "왕돈가스",
+    "region": "서울 중구",
+    "regionKeywords": [
+      "서울 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "춘심이네 본점",
+    "menu": "갈치구이",
+    "region": "제주 서귀포시",
+    "regionKeywords": [
+      "서귀포시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "봉구네고기집 김포본점",
+    "menu": "소돼지 직화구이",
+    "region": "경기 김포시",
+    "regionKeywords": [
+      "김포시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "뚱보할매김밥집",
+    "menu": "충무김밥",
+    "region": "경남 통영시",
+    "regionKeywords": [
+      "통영시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "울산다찌",
+    "menu": "다찌",
+    "region": "경남 통영시",
+    "regionKeywords": [
+      "통영시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "채선당 수락산점",
+    "menu": "삼계 샤브샤브",
+    "region": "서울 노원구",
+    "regionKeywords": [
+      "서울 노원구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "왕대통수라찜",
+    "menu": "대통찜",
+    "region": "경기 시흥시",
+    "regionKeywords": [
+      "시흥시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "트로이카",
+    "menu": "러시아 음식",
+    "region": "서울 용산구",
+    "regionKeywords": [
+      "서울 용산구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "팔당초계국수 본점",
+    "menu": "초계국수",
+    "region": "경기 남양주시",
+    "regionKeywords": [
+      "남양주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "털보네바베큐 미사동본점",
+    "menu": "장어참나무직화구이",
+    "region": "경기 하남시",
+    "regionKeywords": [
+      "하남시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "봉족발",
+    "menu": "이색 족발",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "아카라",
+    "menu": "로바다야끼",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "꾸띠자르당",
+    "menu": "프랑스 요리",
+    "region": "서울 용산구",
+    "regionKeywords": [
+      "서울 용산구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "사보르페루아노",
+    "menu": "페루 요리",
+    "region": "경기 평택시",
+    "regionKeywords": [
+      "평택시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "라카사",
+    "menu": "멕시코 요리",
+    "region": "경기 평택시",
+    "regionKeywords": [
+      "평택시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "진대감 선릉점",
+    "menu": "차돌삼합",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "삼거리먼지막순대국",
+    "menu": "순대국",
+    "region": "서울 영등포구",
+    "regionKeywords": [
+      "서울 영등포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "두툼",
+    "menu": "목살",
+    "region": "서울 중구",
+    "regionKeywords": [
+      "서울 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "와글와글족발",
+    "menu": "족발",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "정돈프리미엄",
+    "menu": "안심",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "용마루굴다리껍데기",
+    "menu": "꼬리구이",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "이문설농탕",
+    "menu": "설렁탕",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "용금옥",
+    "menu": "추탕",
+    "region": "서울 중구",
+    "regionKeywords": [
+      "서울 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "박군자진주냉면 수원본점",
+    "menu": "진주냉면",
+    "region": "경기 수원시",
+    "regionKeywords": [
+      "수원시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "은하곱창",
+    "menu": "돼지곱창전골",
+    "region": "서울 동대문구",
+    "regionKeywords": [
+      "서울 동대문구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "윤선희평양냉면양각도",
+    "menu": "어복쟁반",
+    "region": "경기 고양시",
+    "regionKeywords": [
+      "고양시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "피양콩할마니 본점",
+    "menu": "비지찌개",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "용순가재골수제비",
+    "menu": "수제비",
+    "region": "서울 노원구",
+    "regionKeywords": [
+      "서울 노원구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "삼각산머루집",
+    "menu": "도토리묵",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "애마오리 본점",
+    "menu": "오리로스",
+    "region": "경기 광주시",
+    "regionKeywords": [
+      "광주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "차호랑",
+    "menu": "홍합밥정식",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "골목집",
+    "menu": "묵은지찜",
+    "region": "경기 수원시",
+    "regionKeywords": [
+      "수원시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "제일분식",
+    "menu": "떡볶이&분식",
+    "region": "서울 강북구",
+    "regionKeywords": [
+      "서울 강북구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "핫피자앤버거",
+    "menu": "피자",
+    "region": "경기 동두천시",
+    "regionKeywords": [
+      "동두천시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "야고만두 이태원점",
+    "menu": "만두",
+    "region": "서울 용산구",
+    "regionKeywords": [
+      "서울 용산구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "동동국수집",
+    "menu": "육개장칼국수",
+    "region": "경기 남양주시",
+    "regionKeywords": [
+      "남양주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "늘봄해물찜손칼국수 답십리본점",
+    "menu": "해물찜",
+    "region": "서울 동대문구",
+    "regionKeywords": [
+      "서울 동대문구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "강경해물칼국수",
+    "menu": "해물칼국수",
+    "region": "충남 논산시",
+    "regionKeywords": [
+      "논산시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "내당한우",
+    "menu": "한우",
+    "region": "충남 홍성군",
+    "regionKeywords": [
+      "홍성군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "피에프창 송도트리플스트리트점",
+    "menu": "미국식 중국요리",
+    "region": "인천 연수구",
+    "regionKeywords": [
+      "인천 연수구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "류재열의 명품코다리찜 송정점",
+    "menu": "참게탕",
+    "region": "경기 이천시",
+    "regionKeywords": [
+      "이천시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "홈수끼 학동점",
+    "menu": "샤브샤브 코스요리",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "오두산막국수 본점",
+    "menu": "빈대떡",
+    "region": "경기 파주시",
+    "regionKeywords": [
+      "파주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "허기숙할머니 원조오뎅식당 의정부본점",
+    "menu": "부대찌개",
+    "region": "경기 의정부시",
+    "regionKeywords": [
+      "의정부시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "생아구한마리",
+    "menu": "아귀회",
+    "region": "경기 화성시",
+    "regionKeywords": [
+      "화성시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "해장촌",
+    "menu": "해장국",
+    "region": "경기 화성시",
+    "regionKeywords": [
+      "화성시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "마로니에",
+    "menu": "경양식",
+    "region": "경기 안성시",
+    "regionKeywords": [
+      "안성시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "수양식당",
+    "menu": "회백반정식",
+    "region": "경남 고성군",
+    "regionKeywords": [
+      "고성군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "통영다찌",
+    "menu": "통영밥상",
+    "region": "경남 통영시",
+    "regionKeywords": [
+      "통영시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "원조원할매소문난닭한마리",
+    "menu": "닭한마리",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "또순이순대 본점",
+    "menu": "백순대볶음",
+    "region": "서울 관악구",
+    "regionKeywords": [
+      "서울 관악구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "시골야채된장전문점",
+    "menu": "된장찌개",
+    "region": "서울 서초구",
+    "regionKeywords": [
+      "서울 서초구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "24시뼈다귀감자탕",
+    "menu": "뼈찜",
+    "region": "서울 용산구",
+    "regionKeywords": [
+      "서울 용산구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "삼수갑산",
+    "menu": "쌈밥",
+    "region": "경기 안산시",
+    "regionKeywords": [
+      "안산시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "사대분식",
+    "menu": "덮밥",
+    "region": "서울 광진구",
+    "regionKeywords": [
+      "서울 광진구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "풍납닭내장탕",
+    "menu": "닭내장탕",
+    "region": "서울 송파구",
+    "regionKeywords": [
+      "서울 송파구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "송쉐프",
+    "menu": "유린기&깐풍기",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "꼬끄더그릴",
+    "menu": "닭 목살구이",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "빅토리아",
+    "menu": "등갈비김치찜",
+    "region": "서울 은평구",
+    "regionKeywords": [
+      "서울 은평구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "달짜국수",
+    "menu": "동치미국수",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "고궁 전주본점",
+    "menu": "전주비빔밥",
+    "region": "전북 전주시",
+    "regionKeywords": [
+      "전주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "화정떡갈비",
+    "menu": "광주떡갈비",
+    "region": "광주 광산구",
+    "regionKeywords": [
+      "광주 광산구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "영미오리탕",
+    "menu": "오리탕",
+    "region": "광주 북구",
+    "regionKeywords": [
+      "광주 북구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "더백푸드트럭",
+    "menu": "미국식버거",
+    "region": "서울 용산구",
+    "regionKeywords": [
+      "서울 용산구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "볼트스테이크하우스",
+    "menu": "미국식스테이크",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "청화집",
+    "menu": "병천순대",
+    "region": "충남 천안시",
+    "regionKeywords": [
+      "천안시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "본수원갈비 수원점",
+    "menu": "수원왕갈비",
+    "region": "경기 수원시",
+    "regionKeywords": [
+      "수원시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "옥합",
+    "menu": "콩국수",
+    "region": "경기 고양시",
+    "regionKeywords": [
+      "고양시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "강동해물찜해천탕",
+    "menu": "해천탕",
+    "region": "서울 강동구",
+    "regionKeywords": [
+      "서울 강동구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "춘천통나무집닭갈비",
+    "menu": "닭갈비",
+    "region": "강원 춘천시",
+    "regionKeywords": [
+      "춘천시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "갈비1987",
+    "menu": "이동갈비",
+    "region": "경기 포천시",
+    "regionKeywords": [
+      "포천시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "정글애갑오징어",
+    "menu": "갑오징어볶음",
+    "region": "경기 부천시",
+    "regionKeywords": [
+      "부천시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "원조수구레",
+    "menu": "수구레볶음",
+    "region": "서울 강서구",
+    "regionKeywords": [
+      "서울 강서구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "초월보리밥 수양점",
+    "menu": "보리밥",
+    "region": "경기 광주시",
+    "regionKeywords": [
+      "광주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "도꼭지",
+    "menu": "무쇠솥밥",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "양지말화로구이",
+    "menu": "고추장삼겹살",
+    "region": "강원 홍천군",
+    "regionKeywords": [
+      "홍천군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "양양터미널기사님식당",
+    "menu": "기사식당",
+    "region": "강원 양양군",
+    "regionKeywords": [
+      "양양군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "하당먹거리",
+    "menu": "낙지탕탕이",
+    "region": "전남 목포시",
+    "regionKeywords": [
+      "목포시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "미락",
+    "menu": "병어찜",
+    "region": "전남 목포시",
+    "regionKeywords": [
+      "목포시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "동흥재첩국",
+    "menu": "재첩",
+    "region": "경남 하동군",
+    "regionKeywords": [
+      "하동군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "설송",
+    "menu": "은어",
+    "region": "경남 하동군",
+    "regionKeywords": [
+      "하동군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "더아리엘 목동점",
+    "menu": "뷔페",
+    "region": "서울 양천구",
+    "regionKeywords": [
+      "서울 양천구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "진성옛날소머리국밥",
+    "menu": "소머리국밥&수육",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "길풍식당",
+    "menu": "소꼬리탕&꼬리찜",
+    "region": "서울 영등포구",
+    "regionKeywords": [
+      "서울 영등포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "송죽",
+    "menu": "죽",
+    "region": "서울 중구",
+    "regionKeywords": [
+      "서울 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "옛향기가득한 동인동 신사본점",
+    "menu": "매운소갈비찜",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "일일향 1호점",
+    "menu": "어향동고&전가복&탕수육",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "원조태평소국밥",
+    "menu": "소국밥",
+    "region": "대전 유성구",
+    "regionKeywords": [
+      "대전 유성구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "오씨칼국수",
+    "menu": "칼국수",
+    "region": "대전 동구",
+    "regionKeywords": [
+      "대전 동구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "유가",
+    "menu": "중국요리",
+    "region": "서울 중구",
+    "regionKeywords": [
+      "서울 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "중림장",
+    "menu": "설렁탕",
+    "region": "서울 중구",
+    "regionKeywords": [
+      "서울 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "동화가든",
+    "menu": "초당순두부",
+    "region": "강원 강릉시",
+    "regionKeywords": [
+      "강릉시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "현대장칼국수",
+    "menu": "장칼국수",
+    "region": "강원 강릉시",
+    "regionKeywords": [
+      "강릉시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "대한회센터",
+    "menu": "대하",
+    "region": "충남 태안군",
+    "regionKeywords": [
+      "태안군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "원조뚝배기식당",
+    "menu": "게국지",
+    "region": "충남 태안군",
+    "regionKeywords": [
+      "태안군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "고기대통령 본점",
+    "menu": "고기뷔페",
+    "region": "서울 광진구",
+    "regionKeywords": [
+      "서울 광진구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "우리식당",
+    "menu": "멸치쌈밥",
+    "region": "경남 남해군",
+    "regionKeywords": [
+      "남해군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "완벽한인생브루어리",
+    "menu": "독일음식",
+    "region": "경남 남해군",
+    "regionKeywords": [
+      "남해군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "내대막국수",
+    "menu": "막국수",
+    "region": "강원 철원군",
+    "regionKeywords": [
+      "철원군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "솔향기",
+    "menu": "손만두전골",
+    "region": "강원 철원군",
+    "regionKeywords": [
+      "철원군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "시장회집",
+    "menu": "알탕&알찜",
+    "region": "서울 용산구",
+    "regionKeywords": [
+      "서울 용산구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "속초생태집",
+    "menu": "도루묵",
+    "region": "서울 중구",
+    "regionKeywords": [
+      "서울 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "간성동해반점",
+    "menu": "중화요리",
+    "region": "강원 고성군",
+    "regionKeywords": [
+      "고성군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "광주빛고을식당",
+    "menu": "물곰탕",
+    "region": "강원 양양군",
+    "regionKeywords": [
+      "양양군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "찐한식당",
+    "menu": "생선국수&도리뱅뱅이",
+    "region": "충북 옥천군",
+    "regionKeywords": [
+      "옥천군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "태조석갈비",
+    "menu": "석갈비",
+    "region": "충남 천안시",
+    "regionKeywords": [
+      "천안시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "미정이네식당 2호점",
+    "menu": "코다리찜",
+    "region": "서울 성동구",
+    "regionKeywords": [
+      "서울 성동구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "굴따세",
+    "menu": "굴요리",
+    "region": "경기 안양시",
+    "regionKeywords": [
+      "안양시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "듀드팡",
+    "menu": "털레기수제비",
+    "region": "경기 광명시",
+    "regionKeywords": [
+      "광명시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "주막",
+    "menu": "보리밥",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "오성닭한마리",
+    "menu": "닭한마리",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "해몽",
+    "menu": "등갈비",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "다로베 서울숲점",
+    "menu": "이태리 요리",
+    "region": "서울 성동구",
+    "regionKeywords": [
+      "서울 성동구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "봉산집",
+    "menu": "차돌박이",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "청진옥 본점",
+    "menu": "해장국",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "잠수교집 2호점",
+    "menu": "냉동삼겹살",
+    "region": "서울 용산구",
+    "regionKeywords": [
+      "서울 용산구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "새만금횟집",
+    "menu": "박대 요리",
+    "region": "전북 군산시",
+    "regionKeywords": [
+      "군산시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "빈해원",
+    "menu": "중국 요리",
+    "region": "전북 군산시",
+    "regionKeywords": [
+      "군산시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "진미평양냉면",
+    "menu": "평양냉면&불고기",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "남도음식토말 본점",
+    "menu": "남도음식",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "다래식당",
+    "menu": "주물럭청국장",
+    "region": "서울 동작구",
+    "regionKeywords": [
+      "서울 동작구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "락희옥 서초교대역점",
+    "menu": "한식요리",
+    "region": "서울 서초구",
+    "regionKeywords": [
+      "서울 서초구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "반포치킨",
+    "menu": "치킨",
+    "region": "서울 서초구",
+    "regionKeywords": [
+      "서울 서초구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "잉글랜드왕돈까스",
+    "menu": "돈가스",
+    "region": "인천 중구",
+    "regionKeywords": [
+      "인천 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "평이담백뼈칼국수",
+    "menu": "뼈칼국수",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "부산복집",
+    "menu": "복불고기",
+    "region": "서울 중구",
+    "regionKeywords": [
+      "서울 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "연남서식당",
+    "menu": "서서 먹는 갈비",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "신촌기사식당",
+    "menu": "불꽃백반",
+    "region": "서울 강서구",
+    "regionKeywords": [
+      "서울 강서구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "사랑방칼국수",
+    "menu": "백숙백반",
+    "region": "서울 중구",
+    "regionKeywords": [
+      "서울 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "천마산곰탕",
+    "menu": "곰탕",
+    "region": "경기 남양주시",
+    "regionKeywords": [
+      "남양주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "초롱이고모부대찌개",
+    "menu": "부대찌개",
+    "region": "서울 강동구",
+    "regionKeywords": [
+      "서울 강동구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "보배네집",
+    "menu": "콩국수&만두",
+    "region": "경기 여주시",
+    "regionKeywords": [
+      "여주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "그래니살룬",
+    "menu": "미트볼",
+    "region": "경기 성남시",
+    "regionKeywords": [
+      "성남시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "돈사랑",
+    "menu": "묵은지김치찌개",
+    "region": "경기 성남시",
+    "regionKeywords": [
+      "성남시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "문오리",
+    "menu": "오리전골",
+    "region": "서울 용산구",
+    "regionKeywords": [
+      "서울 용산구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "청어람 본점",
+    "menu": "곱창전골",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "자하손만두",
+    "menu": "만두전골",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "마담밍 선릉점",
+    "menu": "냉짬뽕",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "오향선 신관",
+    "menu": "냉채족발",
+    "region": "경기 고양시",
+    "regionKeywords": [
+      "고양시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "발리인망원",
+    "menu": "인도네시아 음식",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "라스위스",
+    "menu": "스위스 음식",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "팀호완 삼성점",
+    "menu": "차슈바오 번",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "따빠마드레",
+    "menu": "홍콩 음식",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "능곡할머니북어탕 본1호점",
+    "menu": "북어탕",
+    "region": "경기 고양시",
+    "regionKeywords": [
+      "고양시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "대장군집",
+    "menu": "부속구이",
+    "region": "경기 파주시",
+    "regionKeywords": [
+      "파주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "오리대가",
+    "menu": "오리진흙구이",
+    "region": "경기 수원시",
+    "regionKeywords": [
+      "수원시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "뱃고동",
+    "menu": "오징어요리",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "사마르칸트",
+    "menu": "우즈베키스탄 음식",
+    "region": "경기 안산시",
+    "regionKeywords": [
+      "안산시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "솔티인도네팔음식점",
+    "menu": "네팔 음식",
+    "region": "경기 안산시",
+    "regionKeywords": [
+      "안산시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "할매집",
+    "menu": "뼈해장국",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "논밭골 봉천점",
+    "menu": "갈비탕",
+    "region": "서울 관악구",
+    "regionKeywords": [
+      "서울 관악구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "양인환대 신용산점",
+    "menu": "양갈비",
+    "region": "서울 용산구",
+    "regionKeywords": [
+      "서울 용산구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "바다동산",
+    "menu": "삼치 코스요리",
+    "region": "전남 해남군",
+    "regionKeywords": [
+      "해남군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "진솔통닭",
+    "menu": "닭 코스요리",
+    "region": "전남 해남군",
+    "regionKeywords": [
+      "해남군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "독천식당",
+    "menu": "갈낙탕",
+    "region": "전남 영암군",
+    "regionKeywords": [
+      "영암군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "양지가든",
+    "menu": "짱뚱어탕",
+    "region": "전남 영암군",
+    "regionKeywords": [
+      "영암군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "서촌통영",
+    "menu": "굴국밥",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "원당쇠고기국밥",
+    "menu": "소고기국밥",
+    "region": "경기 고양시",
+    "regionKeywords": [
+      "고양시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "고려분식",
+    "menu": "분식",
+    "region": "경북 상주시",
+    "regionKeywords": [
+      "상주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "산밑할머니",
+    "menu": "묵밥",
+    "region": "대전 유성구",
+    "regionKeywords": [
+      "대전 유성구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "속초동명항게찜",
+    "menu": "대게찜",
+    "region": "강원 속초시",
+    "regionKeywords": [
+      "속초시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "한량",
+    "menu": "꼬치구이",
+    "region": "부산 해운대구",
+    "regionKeywords": [
+      "부산 해운대구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "한라국수",
+    "menu": "고기국수",
+    "region": "제주 서귀포시",
+    "regionKeywords": [
+      "서귀포시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "서울 설로인",
+    "menu": "한우 오마카세",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "홍리마라탕",
+    "menu": "마라국수",
+    "region": "서울 서대문구",
+    "regionKeywords": [
+      "서울 서대문구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "원조동글갈비",
+    "menu": "돼지갈비",
+    "region": "서울 강서구",
+    "regionKeywords": [
+      "서울 강서구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "새봄떡국국수",
+    "menu": "떡국",
+    "region": "서울 중구",
+    "regionKeywords": [
+      "서울 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "임학순전통웰빙파김치강화갯벌장어민물장어",
+    "menu": "파김치장어전골",
+    "region": "경기 의왕시",
+    "regionKeywords": [
+      "의왕시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "오레노라멘 인사점",
+    "menu": "라멘",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "원조남원닭발",
+    "menu": "닭발",
+    "region": "서울 중구",
+    "regionKeywords": [
+      "서울 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "한일옥",
+    "menu": "소고기뭇국",
+    "region": "전북 군산시",
+    "regionKeywords": [
+      "군산시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "신성루",
+    "menu": "중국요리",
+    "region": "인천 중구",
+    "regionKeywords": [
+      "인천 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "팜파스휴게소",
+    "menu": "휴게소 음식",
+    "region": "강원 홍천군",
+    "regionKeywords": [
+      "홍천군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "홍천막장시래기국밥",
+    "menu": "시래깃국",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "서울 을지분식",
+    "menu": "즉석떡볶이",
+    "region": "서울 중구",
+    "regionKeywords": [
+      "서울 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "석바위토스트",
+    "menu": "토스트",
+    "region": "인천 미추홀구",
+    "regionKeywords": [
+      "인천 미추홀구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "두메촌",
+    "menu": "여주쌀밥",
+    "region": "경기 여주시",
+    "regionKeywords": [
+      "여주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "용문원조 능이버섯국밥",
+    "menu": "버섯전골",
+    "region": "경기 양평군",
+    "regionKeywords": [
+      "양평군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "옥동식",
+    "menu": "돼지곰탕",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "명실상감한우 홍보테마타운점",
+    "menu": "한우탕",
+    "region": "경북 상주시",
+    "regionKeywords": [
+      "상주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "리치몬드과자점 성산본점",
+    "menu": "빵(슈크림빵 밤식빵)",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "나폴레옹제과점 본점",
+    "menu": "빵 (샐러드빵 크림빵 생크림빵)",
+    "region": "서울 성북구",
+    "regionKeywords": [
+      "서울 성북구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "류재은베이커리 본점",
+    "menu": "빵(마늘빵 파네토네)",
+    "region": "경기 파주시",
+    "regionKeywords": [
+      "파주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "대원당",
+    "menu": "빵(생크림슈 구로맘모스빵)",
+    "region": "강원 춘천시",
+    "regionKeywords": [
+      "춘천시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "성심당",
+    "menu": "빵(튀김소보로 판타롱부추빵)",
+    "region": "대전 중구",
+    "regionKeywords": [
+      "대전 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "궁전제과 충장본점",
+    "menu": "빵(공룡알빵 나비파이)",
+    "region": "광주 동구",
+    "regionKeywords": [
+      "광주 동구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "씨엘비베이커리 명륜동본점",
+    "menu": "빵(크림치즈바게트 새우바게트)",
+    "region": "전남 목포시",
+    "regionKeywords": [
+      "목포시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "비엔씨 광복본점",
+    "menu": "빵(샐러드빵 파이만주)",
+    "region": "부산 중구",
+    "regionKeywords": [
+      "부산 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "맘모스베이커리",
+    "menu": "빵(크림치즈빵 유자파운드빵)",
+    "region": "경북 안동시",
+    "regionKeywords": [
+      "안동시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "이성당",
+    "menu": "빵(단팥빵 채소빵)",
+    "region": "전북 군산시",
+    "regionKeywords": [
+      "군산시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "오복가정식",
+    "menu": "가정식백반",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "청담골",
+    "menu": "가정식백반",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "해피홈레스토랑",
+    "menu": "나이지리아 요리",
+    "region": "서울 용산구",
+    "regionKeywords": [
+      "서울 용산구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "서유기짬뽕",
+    "menu": "짜장면(쟁반짜장)",
+    "region": "충남 당진시",
+    "regionKeywords": [
+      "당진시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "금문",
+    "menu": "짜장면(삼선간짜장)",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "미소손짜장",
+    "menu": "짜장면(수타짜장)",
+    "region": "강원 원주시",
+    "regionKeywords": [
+      "원주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "천안성",
+    "menu": "짜장면(유니짜장)",
+    "region": "대구 중구",
+    "regionKeywords": [
+      "대구 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "천금반점",
+    "menu": "짬뽕(해물짬뽕)",
+    "region": "제주 제주시",
+    "regionKeywords": [
+      "제주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "공푸",
+    "menu": "짬뽕(차돌짬뽕)",
+    "region": "서울 성북구",
+    "regionKeywords": [
+      "서울 성북구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "황제짬뽕",
+    "menu": "짬뽕(얼큰짬뽕)",
+    "region": "경기 의왕시",
+    "regionKeywords": [
+      "의왕시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "소룡각",
+    "menu": "짬뽕(해장짬뽕)",
+    "region": "전북 익산시",
+    "regionKeywords": [
+      "익산시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "진양횟집",
+    "menu": "속초 특집(물회 오징어순대)",
+    "region": "강원 속초시",
+    "regionKeywords": [
+      "속초시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "속초대게나라홍게마을",
+    "menu": "속초 특집(킹크랩)",
+    "region": "강원 속초시",
+    "regionKeywords": [
+      "속초시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "옥천냉면황해식당",
+    "menu": "물냉면",
+    "region": "경기 양평군",
+    "regionKeywords": [
+      "양평군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "숯골원냉면 본점",
+    "menu": "물냉면",
+    "region": "대전 유성구",
+    "regionKeywords": [
+      "대전 유성구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "부산안면옥",
+    "menu": "물냉면",
+    "region": "대구 중구",
+    "regionKeywords": [
+      "대구 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "백령면옥",
+    "menu": "물냉면",
+    "region": "인천 미추홀구",
+    "regionKeywords": [
+      "인천 미추홀구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "해주냉면",
+    "menu": "비빔냉면",
+    "region": "서울 송파구",
+    "regionKeywords": [
+      "서울 송파구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "40년전통오미냉면",
+    "menu": "비빔냉면",
+    "region": "강원 고성군",
+    "regionKeywords": [
+      "고성군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "소래기",
+    "menu": "비빔냉면",
+    "region": "전남 목포시",
+    "regionKeywords": [
+      "목포시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "종가면옥",
+    "menu": "비빔냉면",
+    "region": "충남 아산시",
+    "regionKeywords": [
+      "아산시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "이라면",
+    "menu": "라면",
+    "region": "경기 수원시",
+    "regionKeywords": [
+      "수원시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "빨간세상라면학교",
+    "menu": "라면",
+    "region": "경기 의정부시",
+    "regionKeywords": [
+      "의정부시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "라면점빵",
+    "menu": "라면",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "일호점미역",
+    "menu": "미역국",
+    "region": "경기 용인시",
+    "regionKeywords": [
+      "용인시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 253,
+    "name": "평방옥",
+    "menu": "전지적 먹방 시점1(설렁탕)",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 253,
+    "name": "32파르페",
+    "menu": "전지적 먹방 시점1(소프트아이스크림)",
+    "region": "서울 중구",
+    "regionKeywords": [
+      "서울 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 254,
+    "name": "무공돈까스",
+    "menu": "전지적 먹방 시점2(돈까스)",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 254,
+    "name": "망원시장",
+    "menu": "전지적 먹방 시점2(길거리음식)",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 254,
+    "name": "스타일난다 핑크풀카페 홍대점",
+    "menu": "전지적 먹방 시점2(케이크)",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "속초우리왕만두",
+    "menu": "만두",
+    "region": "강원 속초시",
+    "regionKeywords": [
+      "속초시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "속초에살다",
+    "menu": "디저트",
+    "region": "강원 속초시",
+    "regionKeywords": [
+      "속초시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "참마루한식보리밥부페",
+    "menu": "한식뷔페",
+    "region": "경기 고양시",
+    "regionKeywords": [
+      "고양시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 0,
+    "name": "삼정집",
+    "menu": "한우케이크",
+    "region": "서울 강서구",
+    "regionKeywords": [
+      "서울 강서구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 302,
+    "name": "당치민박산장",
+    "menu": "삼시몇끼 구례편(산닭구이)",
+    "region": "전남 구례군",
+    "regionKeywords": [
+      "구례군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 310,
+    "name": "청정게장촌",
+    "menu": "택배맛집(여수 갈치조림)",
+    "region": "전남 여수시",
+    "regionKeywords": [
+      "여수시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 310,
+    "name": "김희선제주몸국",
+    "menu": "택배맛집(제주 몸국)",
+    "region": "제주 제주시",
+    "regionKeywords": [
+      "제주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 310,
+    "name": "카페감자밭 본점",
+    "menu": "택배맛집(감자빵)",
+    "region": "강원 춘천시",
+    "regionKeywords": [
+      "춘천시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 310,
+    "name": "남산떡방앗간",
+    "menu": "택배맛집(망개떡)",
+    "region": "경남 의령군",
+    "regionKeywords": [
+      "의령군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 311,
+    "name": "단골집",
+    "menu": "택배맛집(돼지갈비)",
+    "region": "경기 파주시",
+    "regionKeywords": [
+      "파주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 311,
+    "name": "한사랑한우식당",
+    "menu": "택배맛집(한우삼합)",
+    "region": "전남 장흥군",
+    "regionKeywords": [
+      "장흥군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 311,
+    "name": "깡통골목할매 유부전골 본점",
+    "menu": "택배맛집(유부전골)",
+    "region": "부산 중구",
+    "regionKeywords": [
+      "부산 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 311,
+    "name": "원조18번완당",
+    "menu": "택배맛집(완당)",
+    "region": "부산 서구",
+    "regionKeywords": [
+      "부산 서구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 311,
+    "name": "오부자냄비물회",
+    "menu": "택배맛집(물회)",
+    "region": "강원 동해시",
+    "regionKeywords": [
+      "동해시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 311,
+    "name": "화월당",
+    "menu": "택배맛집(볼카스테라)",
+    "region": "전남 순천시",
+    "regionKeywords": [
+      "순천시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 317,
+    "name": "은주정",
+    "menu": "택배맛집(김찌찌개&쫄면)",
+    "region": "서울 중구",
+    "regionKeywords": [
+      "서울 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 317,
+    "name": "사랑이네 연탄불생선구이",
+    "menu": "택배맛집(생선구이)",
+    "region": "경기 성남시",
+    "regionKeywords": [
+      "성남시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 317,
+    "name": "쟈니덤플링",
+    "menu": "택배맛집(군만두&물만두)",
+    "region": "서울 용산구",
+    "regionKeywords": [
+      "서울 용산구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 317,
+    "name": "시간을 들이다",
+    "menu": "택배맛집(크루아상)",
+    "region": "서울 동작구",
+    "regionKeywords": [
+      "서울 동작구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 317,
+    "name": "정자담",
+    "menu": "택배맛집(꽃문어해신탕)",
+    "region": "인천 남동구",
+    "regionKeywords": [
+      "인천 남동구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 317,
+    "name": "경기떡집",
+    "menu": "택배맛집(이북식인절미)",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 317,
+    "name": "터알",
+    "menu": "택배맛집(찜닭)",
+    "region": "경기 용인시",
+    "regionKeywords": [
+      "용인시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 317,
+    "name": "호원당",
+    "menu": "택배맛집(두텁떡)",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 318,
+    "name": "찬양집",
+    "menu": "시청자추천칼국수맛집(해물칼국수)",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 318,
+    "name": "서운칼국수",
+    "menu": "시청자추천칼국수맛집(멸치칼국수)",
+    "region": "경기 시흥시",
+    "regionKeywords": [
+      "시흥시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 318,
+    "name": "언칼국수",
+    "menu": "시청자추천칼국수맛집(얼큰칼국수)",
+    "region": "경기 파주시",
+    "regionKeywords": [
+      "파주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 318,
+    "name": "조조칼국수",
+    "menu": "시청자추천칼국수맛집(동죽칼국수)",
+    "region": "대구 수성구",
+    "regionKeywords": [
+      "대구 수성구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 319,
+    "name": "유가네칼국수",
+    "menu": "시청자추천칼국수맛집(복칼국수&수육)",
+    "region": "충남 공주시",
+    "regionKeywords": [
+      "공주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 319,
+    "name": "명동교자",
+    "menu": "시청자추천칼국수맛집(완당칼국수)",
+    "region": "서울 중구",
+    "regionKeywords": [
+      "서울 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 319,
+    "name": "대선칼국수",
+    "menu": "시청자추천칼국수맛집(비빔칼국수&수육)",
+    "region": "대전 서구",
+    "regionKeywords": [
+      "대전 서구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 319,
+    "name": "밀밭칼국수",
+    "menu": "시청자추천칼국수맛집(바지락칼국수)",
+    "region": "경기 양주시",
+    "regionKeywords": [
+      "양주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 320,
+    "name": "풍전식당",
+    "menu": "육개장&차돌박이",
+    "region": "인천 미추홀구",
+    "regionKeywords": [
+      "인천 미추홀구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 320,
+    "name": "더보일러스",
+    "menu": "미국식바비큐",
+    "region": "서울 용산구",
+    "regionKeywords": [
+      "서울 용산구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 321,
+    "name": "외내골가든",
+    "menu": "낯선음식특집(젖국갈비)",
+    "region": "인천 강화군",
+    "regionKeywords": [
+      "인천 강화군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 321,
+    "name": "박순례손말이고기산정집 광화문점",
+    "menu": "낯선음식특집(고기말이)",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 322,
+    "name": "남당리수산",
+    "menu": "새조개 샤부샤부",
+    "region": "충남 홍성군",
+    "regionKeywords": [
+      "홍성군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 322,
+    "name": "삽다리곱창",
+    "menu": "돼지곱창구이",
+    "region": "충남 홍성군",
+    "regionKeywords": [
+      "홍성군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 323,
+    "name": "황산옥",
+    "menu": "활복찌개&웅어회",
+    "region": "충남 논산시",
+    "regionKeywords": [
+      "논산시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 323,
+    "name": "안일옥 본점",
+    "menu": "안성장터국밥&설렁탕",
+    "region": "경기 안성시",
+    "regionKeywords": [
+      "안성시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 324,
+    "name": "백토미가",
+    "menu": "시래기요리",
+    "region": "강원 양구군",
+    "regionKeywords": [
+      "양구군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 324,
+    "name": "대월오골계숯불구이",
+    "menu": "오골계숯불구이&백숙",
+    "region": "강원 양구군",
+    "regionKeywords": [
+      "양구군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 325,
+    "name": "영일분식",
+    "menu": "비빔국수",
+    "region": "서울 영등포구",
+    "regionKeywords": [
+      "서울 영등포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 325,
+    "name": "목멱산방",
+    "menu": "비빔밥",
+    "region": "서울 중구",
+    "regionKeywords": [
+      "서울 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 326,
+    "name": "북촌김치재",
+    "menu": "김치올드보이특집(김치요리)",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 326,
+    "name": "이북만두",
+    "menu": "김치올드보이특집(김치요리)",
+    "region": "서울 중구",
+    "regionKeywords": [
+      "서울 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 327,
+    "name": "베트남이랑",
+    "menu": "베트남음식",
+    "region": "서울 서초구",
+    "regionKeywords": [
+      "서울 서초구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 327,
+    "name": "돈탐라제주냉삼1977",
+    "menu": "냉동삼겹살",
+    "region": "서울 송파구",
+    "regionKeywords": [
+      "서울 송파구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 328,
+    "name": "싹쓰리솥뚜껑김치삼겹살",
+    "menu": "솥뚜껑 삼겹살",
+    "region": "경기 고양시",
+    "regionKeywords": [
+      "고양시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 328,
+    "name": "광주식당",
+    "menu": "청국장",
+    "region": "서울 동대문구",
+    "regionKeywords": [
+      "서울 동대문구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 329,
+    "name": "이가네가마솥설렁탕",
+    "menu": "모둠수육",
+    "region": "서울 은평구",
+    "regionKeywords": [
+      "서울 은평구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 329,
+    "name": "남한강민물매운탕",
+    "menu": "민물매운탕",
+    "region": "서울 광진구",
+    "regionKeywords": [
+      "서울 광진구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 330,
+    "name": "진진만두국",
+    "menu": "만둣국",
+    "region": "서울 영등포구",
+    "regionKeywords": [
+      "서울 영등포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 330,
+    "name": "주양돈까스나라",
+    "menu": "돈까스",
+    "region": "경기 하남시",
+    "regionKeywords": [
+      "하남시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 331,
+    "name": "의성마늘소덕향",
+    "menu": "마늘소",
+    "region": "경북 의성군",
+    "regionKeywords": [
+      "의성군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 331,
+    "name": "할매닭발",
+    "menu": "닭발구이",
+    "region": "경북 의성군",
+    "regionKeywords": [
+      "의성군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 332,
+    "name": "할머니묵집",
+    "menu": "도토리묵요리",
+    "region": "경기 파주시",
+    "regionKeywords": [
+      "파주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 332,
+    "name": "가야밀냉면해물칼국수",
+    "menu": "밀면",
+    "region": "서울 은평구",
+    "regionKeywords": [
+      "서울 은평구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 333,
+    "name": "옹기골만찬쌈밥",
+    "menu": "쌈밥",
+    "region": "경기 포천시",
+    "regionKeywords": [
+      "포천시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 333,
+    "name": "향유갈비",
+    "menu": "이동갈비",
+    "region": "경기 포천시",
+    "regionKeywords": [
+      "포천시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 334,
+    "name": "르블란서",
+    "menu": "프랑스가정식",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 334,
+    "name": "온",
+    "menu": "디저트",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 334,
+    "name": "대전블르스",
+    "menu": "실비김치",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 335,
+    "name": "장원북어국",
+    "menu": "명태만상(북엇국)",
+    "region": "서울 영등포구",
+    "regionKeywords": [
+      "서울 영등포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 335,
+    "name": "코다리만찬",
+    "menu": "명태만상(코다리찜)",
+    "region": "서울 강동구",
+    "regionKeywords": [
+      "서울 강동구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 335,
+    "name": "고향집",
+    "menu": "명태만상(황태구이)",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 335,
+    "name": "안성또순이",
+    "menu": "명태만상(생태찌개)",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 336,
+    "name": "천등산염소마을",
+    "menu": "흑염소고기",
+    "region": "충북 충주시",
+    "regionKeywords": [
+      "충주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 336,
+    "name": "나귀당귀",
+    "menu": "당나귀고기",
+    "region": "경기 평택시",
+    "regionKeywords": [
+      "평택시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 339,
+    "name": "장성향",
+    "menu": "영화 속 맛집(군만두)",
+    "region": "부산 동구",
+    "regionKeywords": [
+      "부산 동구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 339,
+    "name": "칠백장장인국밥",
+    "menu": "영화 속 맛집(고추장불고기)",
+    "region": "부산 동래구",
+    "regionKeywords": [
+      "부산 동래구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 340,
+    "name": "코브라파스타클럽",
+    "menu": "피자&파스타",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 340,
+    "name": "산청엔흑돼지",
+    "menu": "흑돼지&김치찜",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 341,
+    "name": "유자유김치떡볶이",
+    "menu": "김치떡볶이",
+    "region": "서울 성북구",
+    "regionKeywords": [
+      "서울 성북구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 341,
+    "name": "김선생조개찜",
+    "menu": "조갈찜",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 342,
+    "name": "숯고개부대찌개",
+    "menu": "송탄부대찌개",
+    "region": "경기 평택시",
+    "regionKeywords": [
+      "평택시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 342,
+    "name": "메인스트리트",
+    "menu": "디저트(빵&쿠키&셰이크)",
+    "region": "경기 평택시",
+    "regionKeywords": [
+      "평택시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 342,
+    "name": "군계폐계닭",
+    "menu": "폐계닭",
+    "region": "경기 평택시",
+    "regionKeywords": [
+      "평택시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 343,
+    "name": "몽탄",
+    "menu": "우대갈비",
+    "region": "서울 용산구",
+    "regionKeywords": [
+      "서울 용산구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 343,
+    "name": "까폼",
+    "menu": "태국요리",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 344,
+    "name": "김가방양꼬치",
+    "menu": "양다리통구이",
+    "region": "경기 고양시",
+    "regionKeywords": [
+      "고양시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 344,
+    "name": "황금곱창",
+    "menu": "소곱창구이",
+    "region": "인천 계양구",
+    "regionKeywords": [
+      "인천 계양구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 345,
+    "name": "목마식당",
+    "menu": "석쇠불고기",
+    "region": "경북 구미시",
+    "regionKeywords": [
+      "구미시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 345,
+    "name": "신상철선산곱창",
+    "menu": "선산곱창전골",
+    "region": "경북 구미시",
+    "regionKeywords": [
+      "구미시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 346,
+    "name": "낙영찜갈비 본점",
+    "menu": "찜갈비",
+    "region": "대구 중구",
+    "regionKeywords": [
+      "대구 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 346,
+    "name": "남도횟집",
+    "menu": "무침회",
+    "region": "대구 중구",
+    "regionKeywords": [
+      "대구 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 347,
+    "name": "나폴리",
+    "menu": "화덕피자&돈까스",
+    "region": "경남 하동군",
+    "regionKeywords": [
+      "하동군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 347,
+    "name": "요기국수김밥",
+    "menu": "골뱅이비빔국수&김밥",
+    "region": "강원 속초시",
+    "regionKeywords": [
+      "속초시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 347,
+    "name": "하루방",
+    "menu": "충무김밥&던지기탕&찹쌀옹심이",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 348,
+    "name": "갈맷길장어",
+    "menu": "장어구이&장어탕",
+    "region": "부산 연제구",
+    "regionKeywords": [
+      "부산 연제구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 348,
+    "name": "샘골식당",
+    "menu": "청국장&가마솥닭볶음탕",
+    "region": "대전 중구",
+    "regionKeywords": [
+      "대전 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 348,
+    "name": "소문난할매국밥집",
+    "menu": "돼지국밥&모듬수육",
+    "region": "경북 고령군",
+    "regionKeywords": [
+      "고령군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 349,
+    "name": "가나점보돈까스",
+    "menu": "돈까스&제육비빔밥&쫄면&볶음밥",
+    "region": "서울 중랑구",
+    "regionKeywords": [
+      "서울 중랑구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 349,
+    "name": "면동떡볶이",
+    "menu": "짜장떡볶이&꼬마김밥",
+    "region": "서울 중랑구",
+    "regionKeywords": [
+      "서울 중랑구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 350,
+    "name": "연희곰탕",
+    "menu": "곰탕",
+    "region": "서울 서대문구",
+    "regionKeywords": [
+      "서울 서대문구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 350,
+    "name": "녹원쌈밥",
+    "menu": "쌈밥",
+    "region": "서울 서대문구",
+    "regionKeywords": [
+      "서울 서대문구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 351,
+    "name": "1842",
+    "menu": "체코음식",
+    "region": "서울 용산구",
+    "regionKeywords": [
+      "서울 용산구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 351,
+    "name": "모로코코카페",
+    "menu": "모로코음식",
+    "region": "서울 용산구",
+    "regionKeywords": [
+      "서울 용산구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 352,
+    "name": "영천영화",
+    "menu": "육회비빔밥",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 352,
+    "name": "토속칼국수",
+    "menu": "사골칼국수",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 353,
+    "name": "제주광해애월",
+    "menu": "갈치구이&갈치조림",
+    "region": "제주 제주시",
+    "regionKeywords": [
+      "제주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 353,
+    "name": "애월빵공장앤카페",
+    "menu": "빵&에이드",
+    "region": "제주 제주시",
+    "regionKeywords": [
+      "제주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 353,
+    "name": "숙성도",
+    "menu": "숙성흑돼지",
+    "region": "제주 제주시",
+    "regionKeywords": [
+      "제주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 354,
+    "name": "앞뱅디식당",
+    "menu": "각재기국&각재기조림",
+    "region": "제주 제주시",
+    "regionKeywords": [
+      "제주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 354,
+    "name": "제주도감",
+    "menu": "접짝뼈국&돔베고기",
+    "region": "제주 제주시",
+    "regionKeywords": [
+      "제주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 355,
+    "name": "3대삼계장인",
+    "menu": "삼계탕&닭복음탕",
+    "region": "서울 서초구",
+    "regionKeywords": [
+      "서울 서초구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 355,
+    "name": "산마루돌구이",
+    "menu": "산낙지돌구이",
+    "region": "서울 용산구",
+    "regionKeywords": [
+      "서울 용산구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 356,
+    "name": "통일동산두부마을",
+    "menu": "장단콩청국장&비지찌개",
+    "region": "경기 파주시",
+    "regionKeywords": [
+      "파주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 356,
+    "name": "업스테어키친",
+    "menu": "파스타&스테이크",
+    "region": "경기 파주시",
+    "regionKeywords": [
+      "파주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 357,
+    "name": "군산찜",
+    "menu": "아귀찜",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 357,
+    "name": "행하령수제비",
+    "menu": "수제비",
+    "region": "경기 성남시",
+    "regionKeywords": [
+      "성남시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 358,
+    "name": "조박집",
+    "menu": "돼지갈비",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 358,
+    "name": "원흥",
+    "menu": "짬뽕&고기튀김",
+    "region": "서울 중구",
+    "regionKeywords": [
+      "서울 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 359,
+    "name": "서부감자국",
+    "menu": "감자국",
+    "region": "서울 은평구",
+    "regionKeywords": [
+      "서울 은평구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 359,
+    "name": "어랑추",
+    "menu": "고등어김치찜",
+    "region": "경기 구리시",
+    "regionKeywords": [
+      "구리시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 360,
+    "name": "송도콩나물해장국밥",
+    "menu": "콩나물국밥",
+    "region": "인천 연수구",
+    "regionKeywords": [
+      "인천 연수구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 360,
+    "name": "한강회관",
+    "menu": "소불고기",
+    "region": "서울 용산구",
+    "regionKeywords": [
+      "서울 용산구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 361,
+    "name": "솥뚜껑닭볶음탕",
+    "menu": "솥뚜껑닭볶음탕",
+    "region": "경기 가평군",
+    "regionKeywords": [
+      "가평군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 362,
+    "name": "할매복집",
+    "menu": "복맑은탕(복지리)",
+    "region": "서울 광진구",
+    "regionKeywords": [
+      "서울 광진구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 362,
+    "name": "성북동면옥집",
+    "menu": "소갈비찜",
+    "region": "서울 성북구",
+    "regionKeywords": [
+      "서울 성북구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 363,
+    "name": "강남보물섬",
+    "menu": "대방어회",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 363,
+    "name": "서해안조개광장",
+    "menu": "조개구이",
+    "region": "인천 중구",
+    "regionKeywords": [
+      "인천 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 364,
+    "name": "보리굴비마을",
+    "menu": "보리굴비",
+    "region": "경기 시흥시",
+    "regionKeywords": [
+      "시흥시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 364,
+    "name": "일미간장게장",
+    "menu": "간장게장",
+    "region": "서울 동대문구",
+    "regionKeywords": [
+      "서울 동대문구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 365,
+    "name": "감나무집기사식당",
+    "menu": "배달음식(돼지불백+한식)",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 365,
+    "name": "에그드랍 가재울뉴타운점",
+    "menu": "배달음식(달걀샌드위치)",
+    "region": "서울 서대문구",
+    "regionKeywords": [
+      "서울 서대문구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 365,
+    "name": "배떡 북가좌점",
+    "menu": "배달음식(떡볶이)",
+    "region": "서울 서대문구",
+    "regionKeywords": [
+      "서울 서대문구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 365,
+    "name": "살롱 드 상상",
+    "menu": "배달음식(프랑스요리)",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 365,
+    "name": "미분당 합정점",
+    "menu": "배달음식(베트남쌀국수)",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 365,
+    "name": "라온아토",
+    "menu": "배달음식(수제 먹거리)",
+    "region": "서울 서대문구",
+    "regionKeywords": [
+      "서울 서대문구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 365,
+    "name": "모센즈스위트",
+    "menu": "배달음식(중동 디저트)",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 366,
+    "name": "청주해장국 유성본점",
+    "menu": "해장국",
+    "region": "대전 유성구",
+    "regionKeywords": [
+      "대전 유성구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 366,
+    "name": "오시오칼국수",
+    "menu": "칼국수",
+    "region": "대전 유성구",
+    "regionKeywords": [
+      "대전 유성구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 368,
+    "name": "온블랙94",
+    "menu": "대왕 스테이크",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 368,
+    "name": "먹자대게",
+    "menu": "킹크랩",
+    "region": "서울 양천구",
+    "regionKeywords": [
+      "서울 양천구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 369,
+    "name": "희락갈치",
+    "menu": "갈치조림",
+    "region": "서울 중구",
+    "regionKeywords": [
+      "서울 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 369,
+    "name": "성원식품",
+    "menu": "LA갈비",
+    "region": "서울 중구",
+    "regionKeywords": [
+      "서울 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 370,
+    "name": "갈비본질프리미엄",
+    "menu": "돼지생갈비",
+    "region": "경기 김포시",
+    "regionKeywords": [
+      "김포시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 371,
+    "name": "만수정",
+    "menu": "장어구이",
+    "region": "경기 용인시",
+    "regionKeywords": [
+      "용인시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 371,
+    "name": "소문난쭈꾸미",
+    "menu": "주꾸미샤부샤부",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 372,
+    "name": "명정루 선릉본점",
+    "menu": "중국요리",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 372,
+    "name": "압구정진주",
+    "menu": "삼겹살",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 373,
+    "name": "동경주산채집",
+    "menu": "산채비빔밥",
+    "region": "경기 하남시",
+    "regionKeywords": [
+      "하남시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 373,
+    "name": "충무집",
+    "menu": "도다리쑥국",
+    "region": "서울 중구",
+    "regionKeywords": [
+      "서울 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 374,
+    "name": "이문설렁탕",
+    "menu": "설렁탕",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 374,
+    "name": "모녀반찬",
+    "menu": "도시락",
+    "region": "경기 고양시",
+    "regionKeywords": [
+      "고양시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 376,
+    "name": "보림숯불갈비",
+    "menu": "한우등심",
+    "region": "경기 이천시",
+    "regionKeywords": [
+      "이천시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 377,
+    "name": "오는정",
+    "menu": "쪽갈비",
+    "region": "서울 중구",
+    "regionKeywords": [
+      "서울 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 377,
+    "name": "개수리막국수",
+    "menu": "막국수",
+    "region": "서울 강동구",
+    "regionKeywords": [
+      "서울 강동구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 378,
+    "name": "죠티레스토랑",
+    "menu": "인도커리",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 378,
+    "name": "단스시",
+    "menu": "회전초밥",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 379,
+    "name": "더청담한우",
+    "menu": "육회",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 379,
+    "name": "을항",
+    "menu": "물회",
+    "region": "인천 중구",
+    "regionKeywords": [
+      "인천 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 380,
+    "name": "단디",
+    "menu": "대창덮밥",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 380,
+    "name": "포썸",
+    "menu": "갈비쌀국수",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 381,
+    "name": "회정식어랑어랑",
+    "menu": "간자미 요리",
+    "region": "충남 보령시",
+    "regionKeywords": [
+      "보령시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 381,
+    "name": "오천항수산물판매센터 2호점",
+    "menu": "키조개 요리",
+    "region": "충남 보령시",
+    "regionKeywords": [
+      "보령시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 382,
+    "name": "인정원월남쌈",
+    "menu": "월남쌈",
+    "region": "서울 강동구",
+    "regionKeywords": [
+      "서울 강동구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 382,
+    "name": "봉자마라탕",
+    "menu": "경장육사",
+    "region": "서울 광진구",
+    "regionKeywords": [
+      "서울 광진구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 383,
+    "name": "임금님쌀밥집",
+    "menu": "이천쌀밥정식",
+    "region": "경기 이천시",
+    "regionKeywords": [
+      "이천시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 383,
+    "name": "일미식당",
+    "menu": "가정식 백반",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 384,
+    "name": "갯마을횟집",
+    "menu": "백합요리",
+    "region": "전남 영광군",
+    "regionKeywords": [
+      "영광군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 384,
+    "name": "민속촌 영광점",
+    "menu": "청보리 한우",
+    "region": "전남 영광군",
+    "regionKeywords": [
+      "영광군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 385,
+    "name": "메이드인시카고피자",
+    "menu": "시카고피자&오븐스파게티",
+    "region": "서울 중구",
+    "regionKeywords": [
+      "서울 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 385,
+    "name": "버거샵",
+    "menu": "햄버거&감자튀김",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 386,
+    "name": "정미식당",
+    "menu": "부대찌개",
+    "region": "경기 파주시",
+    "regionKeywords": [
+      "파주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 386,
+    "name": "칼라디소토",
+    "menu": "커피&디저트",
+    "region": "경기 파주시",
+    "regionKeywords": [
+      "파주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 386,
+    "name": "출렁다리 쌈밥",
+    "menu": "쌈밥",
+    "region": "경기 파주시",
+    "regionKeywords": [
+      "파주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 387,
+    "name": "오스테리아 쟌니",
+    "menu": "뇨끼",
+    "region": "서울 성동구",
+    "regionKeywords": [
+      "서울 성동구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 387,
+    "name": "멘야하나비",
+    "menu": "마제소바",
+    "region": "서울 서초구",
+    "regionKeywords": [
+      "서울 서초구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 388,
+    "name": "온정리 닭갈비 금강막국수",
+    "menu": "숯불닭갈비",
+    "region": "경기 가평군",
+    "regionKeywords": [
+      "가평군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 388,
+    "name": "율림동산",
+    "menu": "김치찌개",
+    "region": "경기 가평군",
+    "regionKeywords": [
+      "가평군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 389,
+    "name": "족발신선생",
+    "menu": "화덕구이족발",
+    "region": "서울 영등포구",
+    "regionKeywords": [
+      "서울 영등포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 389,
+    "name": "선미정",
+    "menu": "우족탕",
+    "region": "인천 중구",
+    "regionKeywords": [
+      "인천 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 392,
+    "name": "안동신세계찜닭",
+    "menu": "안동찜닭",
+    "region": "경북 안동시",
+    "regionKeywords": [
+      "안동시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 392,
+    "name": "무주무손국수",
+    "menu": "안동국시",
+    "region": "경북 안동시",
+    "regionKeywords": [
+      "안동시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 393,
+    "name": "빙수야",
+    "menu": "딸기빙수&떡볶이&튀김",
+    "region": "서울 성북구",
+    "regionKeywords": [
+      "서울 성북구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 393,
+    "name": "일미집",
+    "menu": "감자탕&라면",
+    "region": "서울 용산구",
+    "regionKeywords": [
+      "서울 용산구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 394,
+    "name": "사대부집 곳간",
+    "menu": "전복갈비찜&한식뷔페",
+    "region": "서울 영등포구",
+    "regionKeywords": [
+      "서울 영등포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 395,
+    "name": "더리버 벨라쿠치나",
+    "menu": "양식 코스(한강뷰)",
+    "region": "서울 서초구",
+    "regionKeywords": [
+      "서울 서초구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 395,
+    "name": "능금산장",
+    "menu": "오리주물럭&해물부추전",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 396,
+    "name": "수블라키아",
+    "menu": "그리스음식",
+    "region": "인천 연수구",
+    "regionKeywords": [
+      "인천 연수구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 396,
+    "name": "할머니즉석떡볶이",
+    "menu": "즉석떡볶이",
+    "region": "인천 연수구",
+    "regionKeywords": [
+      "인천 연수구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 397,
+    "name": "크레플",
+    "menu": "크레이프&크레페",
+    "region": "인천 중구",
+    "regionKeywords": [
+      "인천 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 397,
+    "name": "모모주먹밥",
+    "menu": "주먹밥&돈까스&라면",
+    "region": "인천 부평구",
+    "regionKeywords": [
+      "인천 부평구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 397,
+    "name": "갸또드레브",
+    "menu": "프랑스 디저트",
+    "region": "인천 부평구",
+    "regionKeywords": [
+      "인천 부평구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 397,
+    "name": "메콩사롱",
+    "menu": "팟타이&나시고랭&쌀국수",
+    "region": "인천 중구",
+    "regionKeywords": [
+      "인천 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 398,
+    "name": "샘터감자옹심이",
+    "menu": "감자옹심이&메밀칼국수",
+    "region": "강원 평창군",
+    "regionKeywords": [
+      "평창군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 398,
+    "name": "고선생 화덕생선구이",
+    "menu": "화덕생선구이&오징어먹물솥밥",
+    "region": "강원 강릉시",
+    "regionKeywords": [
+      "강릉시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 399,
+    "name": "스킬렛 스테이크하우스",
+    "menu": "육우 티본 스테이크",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 399,
+    "name": "고토히라우동",
+    "menu": "족타 새우튀김우동&해물우동 등",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 402,
+    "name": "강남 원주추어탕",
+    "menu": "추어탕",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 402,
+    "name": "춘이네닭도리탕",
+    "menu": "꽃게닭볶음탕",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 403,
+    "name": "계동집",
+    "menu": "삼겹살",
+    "region": "서울 성동구",
+    "regionKeywords": [
+      "서울 성동구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 403,
+    "name": "산이네회무침",
+    "menu": "광어회",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 404,
+    "name": "계산동 물꽁오리",
+    "menu": "아귀 불고기",
+    "region": "인천 계양구",
+    "regionKeywords": [
+      "인천 계양구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 404,
+    "name": "종로불돼지",
+    "menu": "연탄 불고기",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 405,
+    "name": "국시랑만두",
+    "menu": "만두전골",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 405,
+    "name": "해물알탕전문",
+    "menu": "해물알탕",
+    "region": "서울 동대문구",
+    "regionKeywords": [
+      "서울 동대문구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 406,
+    "name": "남해굴국밥",
+    "menu": "굴국밥",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 406,
+    "name": "와룡동닭매운탕",
+    "menu": "닭개장",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 407,
+    "name": "산아래",
+    "menu": "약초밥상",
+    "region": "충북 제천시",
+    "regionKeywords": [
+      "제천시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 407,
+    "name": "짜글이식당",
+    "menu": "짜글이",
+    "region": "충북 제천시",
+    "regionKeywords": [
+      "제천시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 408,
+    "name": "마산집",
+    "menu": "민어",
+    "region": "인천 미추홀구",
+    "regionKeywords": [
+      "인천 미추홀구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 408,
+    "name": "대전집",
+    "menu": "소힘줄탕",
+    "region": "인천 중구",
+    "regionKeywords": [
+      "인천 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 409,
+    "name": "골든타이",
+    "menu": "태국 음식",
+    "region": "서울 송파구",
+    "regionKeywords": [
+      "서울 송파구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 409,
+    "name": "더마칸",
+    "menu": "말레이시아 음식",
+    "region": "서울 송파구",
+    "regionKeywords": [
+      "서울 송파구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 410,
+    "name": "동명항대게마을",
+    "menu": "대게",
+    "region": "강원 속초시",
+    "regionKeywords": [
+      "속초시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 410,
+    "name": "다이닝조개",
+    "menu": "조개전골",
+    "region": "강원 강릉시",
+    "regionKeywords": [
+      "강릉시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 412,
+    "name": "청정꼬막",
+    "menu": "꼬막",
+    "region": "서울 노원구",
+    "regionKeywords": [
+      "서울 노원구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 412,
+    "name": "싱싱회예찬",
+    "menu": "삼치회",
+    "region": "인천 남동구",
+    "regionKeywords": [
+      "인천 남동구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 413,
+    "name": "영동장어",
+    "menu": "장어",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 413,
+    "name": "문교오리랜드",
+    "menu": "오리전골",
+    "region": "경기 가평군",
+    "regionKeywords": [
+      "가평군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 417,
+    "name": "서관면옥",
+    "menu": "평양냉면",
+    "region": "서울 서초구",
+    "regionKeywords": [
+      "서울 서초구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 417,
+    "name": "제제",
+    "menu": "탄탄면",
+    "region": "서울 성동구",
+    "regionKeywords": [
+      "서울 성동구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 418,
+    "name": "계담다",
+    "menu": "김치&백김치&꽈리고추 통닭구이",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 418,
+    "name": "마케집",
+    "menu": "초고주장&막회&성게알&단새우",
+    "region": "서울 송파구",
+    "regionKeywords": [
+      "서울 송파구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 419,
+    "name": "설하식당",
+    "menu": "묵은지찜",
+    "region": "경기 남양주시",
+    "regionKeywords": [
+      "남양주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 419,
+    "name": "감토감자탕",
+    "menu": "파김치감자탕",
+    "region": "서울 서초구",
+    "regionKeywords": [
+      "서울 서초구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 420,
+    "name": "서원죽전문점",
+    "menu": "특전복죽&새우죽",
+    "region": "서울 중구",
+    "regionKeywords": [
+      "서울 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 420,
+    "name": "인사동 항아리수제비",
+    "menu": "수제비&해물파전&골뱅이무침",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 421,
+    "name": "유래초밥",
+    "menu": "도미찜",
+    "region": "인천 계양구",
+    "regionKeywords": [
+      "인천 계양구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 421,
+    "name": "청이네청도미나리삼겹",
+    "menu": "미나리 삼겹살",
+    "region": "경기 파주시",
+    "regionKeywords": [
+      "파주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 422,
+    "name": "시골우렁이쌈밥",
+    "menu": "우렁쌈밥",
+    "region": "경기 수원시",
+    "regionKeywords": [
+      "수원시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 422,
+    "name": "솔뫼집",
+    "menu": "꿩샤부샤부",
+    "region": "경기 의정부시",
+    "regionKeywords": [
+      "의정부시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 423,
+    "name": "방촌양고기",
+    "menu": "양갈비수육",
+    "region": "경기 오산시",
+    "regionKeywords": [
+      "오산시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 423,
+    "name": "팔덕식당",
+    "menu": "매운등갈비찜",
+    "region": "인천 부평구",
+    "regionKeywords": [
+      "인천 부평구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 425,
+    "name": "무탄",
+    "menu": "짜장면",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 425,
+    "name": "동촌전주돌솥비빔밥",
+    "menu": "비빔밥",
+    "region": "경기 양평군",
+    "regionKeywords": [
+      "양평군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 426,
+    "name": "목포집쭈꾸미꼼장어",
+    "menu": "쭈꾸미숯불구이",
+    "region": "인천 서구",
+    "regionKeywords": [
+      "인천 서구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 426,
+    "name": "봇타야산",
+    "menu": "철판요리",
+    "region": "서울 서초구",
+    "regionKeywords": [
+      "서울 서초구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 427,
+    "name": "소각",
+    "menu": "마라탕",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 427,
+    "name": "락희돈",
+    "menu": "꼬치구이",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 428,
+    "name": "미소다",
+    "menu": "월남쌈",
+    "region": "경기 고양시",
+    "regionKeywords": [
+      "고양시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 428,
+    "name": "이상향",
+    "menu": "퓨전중식",
+    "region": "서울 은평구",
+    "regionKeywords": [
+      "서울 은평구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 429,
+    "name": "금돼지식당",
+    "menu": "삼겹살",
+    "region": "서울 중구",
+    "regionKeywords": [
+      "서울 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 429,
+    "name": "갑",
+    "menu": "중식",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 430,
+    "name": "류몽민",
+    "menu": "닭갈비",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 430,
+    "name": "서산 산꽃게",
+    "menu": "꽃게",
+    "region": "서울 성동구",
+    "regionKeywords": [
+      "서울 성동구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 431,
+    "name": "뚝심한우",
+    "menu": "한우",
+    "region": "서울 양천구",
+    "regionKeywords": [
+      "서울 양천구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 431,
+    "name": "참치왕양승호",
+    "menu": "참치",
+    "region": "서울 강서구",
+    "regionKeywords": [
+      "서울 강서구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 432,
+    "name": "피자덕후 피자힙",
+    "menu": "수비드 스테이크 피자&디트로이트 피자&볼로네제 라구 파스타",
+    "region": "서울 송파구",
+    "regionKeywords": [
+      "서울 송파구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 432,
+    "name": "바다식당",
+    "menu": "부대찌개&소고기 소시지&돼지갈비 바베큐",
+    "region": "서울 용산구",
+    "regionKeywords": [
+      "서울 용산구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 433,
+    "name": "비스트로 루틴",
+    "menu": "프랑스 음식",
+    "region": "서울 용산구",
+    "regionKeywords": [
+      "서울 용산구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 433,
+    "name": "브라이리퍼블릭푸드",
+    "menu": "남아공 음식(미트플래터+카루서프앤터프)",
+    "region": "서울 용산구",
+    "regionKeywords": [
+      "서울 용산구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 434,
+    "name": "동추원불고기",
+    "menu": "한우 불고기&오징어 직화구이",
+    "region": "인천 미추홀구",
+    "regionKeywords": [
+      "인천 미추홀구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 434,
+    "name": "이집트 경양식",
+    "menu": "돈까스&생선까스&치즈까스&라이스까스",
+    "region": "인천 중구",
+    "regionKeywords": [
+      "인천 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 435,
+    "name": "청초수물회",
+    "menu": "물회",
+    "region": "강원 속초시",
+    "regionKeywords": [
+      "속초시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 435,
+    "name": "찜대감",
+    "menu": "해물가오리찜",
+    "region": "강원 강릉시",
+    "regionKeywords": [
+      "강릉시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 436,
+    "name": "옥천옥",
+    "menu": "설렁탕",
+    "region": "서울 동대문구",
+    "regionKeywords": [
+      "서울 동대문구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 437,
+    "name": "개미집",
+    "menu": "낙곱새",
+    "region": "부산 부산진구",
+    "regionKeywords": [
+      "부산 부산진구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 437,
+    "name": "동흥식당",
+    "menu": "재첩국",
+    "region": "경남 하동군",
+    "regionKeywords": [
+      "하동군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 437,
+    "name": "사랑이네 생선구이",
+    "menu": "모둠생선구이",
+    "region": "경기 성남시",
+    "regionKeywords": [
+      "성남시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 438,
+    "name": "종로불돼지",
+    "menu": "연탄불고기",
+    "region": "서울 종로구",
+    "regionKeywords": [
+      "서울 종로구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 438,
+    "name": "팔당초계국수",
+    "menu": "초계국수",
+    "region": "경기 남양주시",
+    "regionKeywords": [
+      "남양주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 439,
+    "name": "명륜진사갈비",
+    "menu": "돼지갈비",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 439,
+    "name": "테이스티버거",
+    "menu": "수제버거",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 440,
+    "name": "궁중삼계탕",
+    "menu": "삼계탕",
+    "region": "경기 안산시",
+    "regionKeywords": [
+      "안산시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 440,
+    "name": "꼬꼬오리주물럭",
+    "menu": "오리주물럭",
+    "region": "경기 김포시",
+    "regionKeywords": [
+      "김포시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 441,
+    "name": "우불식당",
+    "menu": "즉석 우동",
+    "region": "서울 송파구",
+    "regionKeywords": [
+      "서울 송파구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 441,
+    "name": "유정우 함흥냉면",
+    "menu": "함흥냉면",
+    "region": "서울 동작구",
+    "regionKeywords": [
+      "서울 동작구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 442,
+    "name": "옥경이네건생선",
+    "menu": "반건조생선요리&갑오징어 구이",
+    "region": "서울 중구",
+    "regionKeywords": [
+      "서울 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 442,
+    "name": "은화계",
+    "menu": "숯불닭구이&닭목살구이",
+    "region": "서울 중구",
+    "regionKeywords": [
+      "서울 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 443,
+    "name": "팔당족발",
+    "menu": "냉채족발",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 443,
+    "name": "천이오겹살",
+    "menu": "냉동삼겹살",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 444,
+    "name": "낙선재",
+    "menu": "한정식",
+    "region": "경기 광주시",
+    "regionKeywords": [
+      "광주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 444,
+    "name": "에그앤플라워",
+    "menu": "파스타",
+    "region": "서울 용산구",
+    "regionKeywords": [
+      "서울 용산구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 445,
+    "name": "부산명가밀면",
+    "menu": "밀면",
+    "region": "경기 오산시",
+    "regionKeywords": [
+      "오산시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 445,
+    "name": "스프링 사운즈",
+    "menu": "빵",
+    "region": "경기 용인시",
+    "regionKeywords": [
+      "용인시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 445,
+    "name": "열정타코",
+    "menu": "타코야키&오코노미야키",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 446,
+    "name": "왕의장어",
+    "menu": "장어",
+    "region": "서울 강북구",
+    "regionKeywords": [
+      "서울 강북구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 446,
+    "name": "별양집",
+    "menu": "특양구이",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 447,
+    "name": "바이킹스워프",
+    "menu": "게&랍스타&모듬해산물",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 448,
+    "name": "마당예쁜집",
+    "menu": "오대꽃밥정식",
+    "region": "강원 철원군",
+    "regionKeywords": [
+      "철원군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 448,
+    "name": "폭포가든",
+    "menu": "민물매운탕",
+    "region": "강원 철원군",
+    "regionKeywords": [
+      "철원군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 449,
+    "name": "소랑도",
+    "menu": "전어",
+    "region": "서울 광진구",
+    "regionKeywords": [
+      "서울 광진구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 449,
+    "name": "서해수산",
+    "menu": "대하(왕새우)",
+    "region": "인천 중구",
+    "regionKeywords": [
+      "인천 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 450,
+    "name": "돌판집",
+    "menu": "돌판짜장&매운갈비찜",
+    "region": "서울 강북구",
+    "regionKeywords": [
+      "서울 강북구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 450,
+    "name": "수정옥돌생소금구이",
+    "menu": "옥돌소금구이&옥돌갈매기살&옥돌항정살",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 451,
+    "name": "미가훠궈양고기",
+    "menu": "중국요리(양고기+꿔바로우+어향가지)",
+    "region": "경기 용인시",
+    "regionKeywords": [
+      "용인시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 451,
+    "name": "본가 만두전골전문점",
+    "menu": "만두 전골",
+    "region": "경기 시흥시",
+    "regionKeywords": [
+      "시흥시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 452,
+    "name": "두부마당",
+    "menu": "두부보쌈&백순두부&모두부",
+    "region": "경기 용인시",
+    "regionKeywords": [
+      "용인시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 453,
+    "name": "화덕쿸",
+    "menu": "화덕 피자(콰트로포로마지+마르게리따)",
+    "region": "전북 임실군",
+    "regionKeywords": [
+      "임실군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 453,
+    "name": "천담집",
+    "menu": "다슬기탕&다슬기 수제비&다슬기전&다슬기 회무침",
+    "region": "전북 임실군",
+    "regionKeywords": [
+      "임실군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 454,
+    "name": "청산명가",
+    "menu": "버섯 샤브샤브",
+    "region": "경기 평택시",
+    "regionKeywords": [
+      "평택시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 454,
+    "name": "레이지파머스",
+    "menu": "비건 요리",
+    "region": "서울 용산구",
+    "regionKeywords": [
+      "서울 용산구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 455,
+    "name": "장지녕 간장게장",
+    "menu": "간장게장",
+    "region": "서울 용산구",
+    "regionKeywords": [
+      "서울 용산구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 455,
+    "name": "온유김밥",
+    "menu": "튀김어묵김밥&고사리김밥",
+    "region": "경기 안양시",
+    "regionKeywords": [
+      "안양시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 456,
+    "name": "예사랑",
+    "menu": "누룽지닭백숙",
+    "region": "경기 양평군",
+    "regionKeywords": [
+      "양평군"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 456,
+    "name": "고기원칙",
+    "menu": "숙성삼겹살&황제덧살&LA한입갈비&된장술밥&김치말이국수",
+    "region": "경기 화성시",
+    "regionKeywords": [
+      "화성시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 457,
+    "name": "딩딤1968",
+    "menu": "딤섬",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 457,
+    "name": "대관령 한우마을",
+    "menu": "한우소고기구이",
+    "region": "서울 강남구",
+    "regionKeywords": [
+      "서울 강남구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 459,
+    "name": "바다향",
+    "menu": "석화찜",
+    "region": "인천 남동구",
+    "regionKeywords": [
+      "인천 남동구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 459,
+    "name": "더즌오이스터 성수",
+    "menu": "굴 요리",
+    "region": "서울 성동구",
+    "regionKeywords": [
+      "서울 성동구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 461,
+    "name": "다성 대게킹크랩",
+    "menu": "대게찜",
+    "region": "서울 서대문구",
+    "regionKeywords": [
+      "서울 서대문구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 462,
+    "name": "국시집",
+    "menu": "칼국수&양지수육&대구전&허파전",
+    "region": "서울 성북구",
+    "regionKeywords": [
+      "서울 성북구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 462,
+    "name": "고산떡갈비",
+    "menu": "떡갈비",
+    "region": "경기 의정부시",
+    "regionKeywords": [
+      "의정부시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 463,
+    "name": "바통",
+    "menu": "브런치",
+    "region": "서울 용산구",
+    "regionKeywords": [
+      "서울 용산구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 463,
+    "name": "삼산회관",
+    "menu": "돼지김치찌개&돼지김치구이",
+    "region": "서울 서초구",
+    "regionKeywords": [
+      "서울 서초구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 464,
+    "name": "애플하우스",
+    "menu": "즉석떡볶이",
+    "region": "서울 동작구",
+    "regionKeywords": [
+      "서울 동작구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 464,
+    "name": "예전",
+    "menu": "경양식돈까스&스테이크",
+    "region": "인천 중구",
+    "regionKeywords": [
+      "인천 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 465,
+    "name": "울산식당",
+    "menu": "산채불고기정식",
+    "region": "경북 경주시",
+    "regionKeywords": [
+      "경주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 465,
+    "name": "운수대통",
+    "menu": "한우 소고기 구이",
+    "region": "경북 경주시",
+    "regionKeywords": [
+      "경주시"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 466,
+    "name": "리북방",
+    "menu": "이북음식",
+    "region": "서울 마포구",
+    "regionKeywords": [
+      "서울 마포구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  },
+  {
+    "episodeNo": 466,
+    "name": "원두막",
+    "menu": "이모카세",
+    "region": "서울 중구",
+    "regionKeywords": [
+      "서울 중구"
+    ],
+    "sources": [
+      "https://www.dogumaster.com/map/tv?channel=tg"
+    ]
+  }
+]

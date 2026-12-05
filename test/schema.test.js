@@ -71,3 +71,11 @@ test('db/seeds/*.sql(가져온 실데이터)가 오류 없이 두 번 적용된�
 test('기본 테스트 DB 에는 가게 데이터가 없다(테스트끼리 독립)', async () => {
   assert.deepEqual(await db.query(`select count(*)::int n from episodes where program_id = 'ttoganjip' and episode_no <> 112`), [{ n: 0 }]);
 });
+
+test('영상이 없는 회차도 넣을 수 있다 (video_id 는 비워도 된다)', async () => {
+  const rows = await db.query(
+    `insert into episodes (program_id, episode_no, title, video_id, region)
+     values ('ttoganjip', 9001, '영상 없는 회차', null, '서울') returning video_id`,
+  );
+  assert.equal(rows[0].video_id, null);
+});

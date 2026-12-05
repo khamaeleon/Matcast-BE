@@ -10,6 +10,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import { buildSeedSql, resolveCandidate } from '../../src/import/seedSql.js';
+import { searchTarget } from '../../src/import/target.js';
 import { matchPlace } from '../../src/kakao/match.js';
 import { searchKakao } from '../../src/kakao/search.js';
 import { root } from '../sqlFiles.js';
@@ -48,8 +49,8 @@ for (const c of candidates) {
   const ep = byNo.get(c.episodeNo);
   if (!ep) throw new Error(`episodes.json 에 없는 회차: EP.${c.episodeNo} (${c.name})`);
   if (ep.isOverseas) continue; // 해외 회차 가게는 넣지 않는다
-  const target = { name: c.name, region: ep.region, regionKeywords: ep.regionKeywords };
-  let match = matchPlace(target, await cachedSearch(`${c.name} ${ep.region}`));
+  const target = searchTarget(c, ep);
+  let match = matchPlace(target, await cachedSearch(`${c.name} ${target.region}`));
   if (match.status === 'not_found') match = matchPlace(target, await cachedSearch(c.name));
   const r = resolveCandidate(c, match, overrides[`${c.episodeNo}:${c.name}`]);
   resolved.push(r);
