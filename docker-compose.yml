@@ -1,0 +1,26 @@
+# 맛캐스트 API 서버
+#   docker compose up -d --build
+#   docker compose run --rm api node scripts/migrate.js   (처음 한 번, 스키마·seed 가 바뀔 때마다)
+
+services:
+  api:
+    build: .
+    image: matcast-be:latest
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      HOST: 0.0.0.0
+      PORT: 4110
+    # 기본은 127.0.0.1 에만 연다(같은 서버 nginx 가 받음). MHz(4100)와 포트가 겹치지 않게 4110.
+    ports:
+      - "${MATCAST_BIND:-127.0.0.1}:${MATCAST_PORT:-4110}:4110"
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4110/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
