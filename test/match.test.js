@@ -21,7 +21,7 @@ test('이름·지역이 맞는 곳이 하나면 active, 좌표는 y/x', () => {
   assert.equal(r.status, 'active');
   assert.deepEqual(r.place, {
     kakaoPlaceId: '1', name: '목포회관 곱창', address: '서울 중구 신당동 1 도로명',
-    lat: 37.5651, lng: 127.0158, phone: '02-111-2222',
+    lat: 37.5651, lng: 127.0158, phone: '02-111-2222', category: '음식점 > 한식', kakaoUrl: null,
   });
 });
 
@@ -101,4 +101,11 @@ test('카카오 이름이 후보 이름의 앞부분이면(목포회관곱창 �
   const r = matchPlace({ name: '목포회관곱창', region: '신당', regionKeywords: ['서울 중구'] }, [doc('15366522', '목포회관', '서울 중구 마장로9길 36')]);
   assert.equal(r.status, 'needs_review');
   assert.equal(r.reason, '이름 일부만 일치');
+});
+
+test('docToPlace 는 업종 분류와 카카오맵 장소 링크도 담는다', async () => {
+  const { docToPlace } = await import('../src/kakao/match.js');
+  const p = docToPlace({ ...doc('15366522', '목포회관', '서울 중구 마장로9길 36'), category_name: '음식점 > 한식 > 육류,고기 > 곱창,막창', place_url: 'http://place.map.kakao.com/15366522' });
+  assert.equal(p.category, '음식점 > 한식 > 육류,고기 > 곱창,막창');
+  assert.equal(p.kakaoUrl, 'https://place.map.kakao.com/15366522');
 });

@@ -14,6 +14,7 @@ const PLACES_SQL = `
       join programs pr on pr.id = e.program_id and pr.is_active
   )
   select p.id, p.name, p.address, p.lat, p.lng, p.phone, p.kakao_place_id as "kakaoPlaceId",
+         p.category, p.kakao_url as "kakaoUrl",
          (select json_agg(json_build_object('id', b.program_id, 'shortName', b.short_name, 'color', b.color)
                           order by b.sort_order, b.program_id)
             from (select distinct program_id, short_name, color, sort_order

@@ -53,7 +53,7 @@ test('GET /places 는 active 가게만, 정해진 필드로 내려준다', async
   assert.deepEqual(places.map((p) => p.name).sort(), ['두번나온집', '목포회관곱창']);
   const p = places.find((x) => x.name === '목포회관곱창');
   assert.deepEqual(Object.keys(p).sort(), [
-    'address', 'appearances', 'id', 'kakaoPlaceId', 'lat', 'lng', 'name', 'phone', 'programs',
+    'address', 'appearances', 'category', 'id', 'kakaoPlaceId', 'kakaoUrl', 'lat', 'lng', 'name', 'phone', 'programs',
   ]);
   assert.deepEqual(Object.keys(p.appearances[0]).sort(), [
     'episodeNo', 'episodeTitle', 'menu', 'programId', 'programName', 'rank', 'region', 'videoId',

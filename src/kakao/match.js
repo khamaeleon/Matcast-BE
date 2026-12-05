@@ -24,6 +24,9 @@ export const docToPlace = (d) => ({
   lat: Number(d.y),
   lng: Number(d.x),
   phone: d.phone || null,
+  category: d.category_name || null,
+  // 카카오는 http 로 주지만 https 로도 열린다(앱 링크·공유용)
+  kakaoUrl: d.place_url ? d.place_url.replace(/^http:/, 'https:') : null,
 });
 
 /**

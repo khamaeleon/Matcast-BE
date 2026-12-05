@@ -105,3 +105,11 @@ test('후보 목록에서 지운 가게도 다시 가져오면 빠진다', async
   assert.deepEqual(await db.query('select count(*)::int n from appearances'), [{ n: 0 }]);
   await db.close();
 });
+
+test('업종 분류·카카오맵 링크가 DB 에 들어간다', async () => {
+  const db = await createTestDb();
+  const m = { ...activeMatch, place: { ...activeMatch.place, category: '음식점 > 한식', kakaoUrl: 'https://place.map.kakao.com/k1' } };
+  await db.exec(buildSeedSql('ttoganjip', episodes, [resolveCandidate(cand, m)]));
+  assert.deepEqual(await db.query('select category, kakao_url from places'), [{ category: '음식점 > 한식', kakao_url: 'https://place.map.kakao.com/k1' }]);
+  await db.close();
+});

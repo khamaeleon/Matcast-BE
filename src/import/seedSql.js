@@ -53,19 +53,21 @@ on conflict (program_id, episode_no) do update set title = excluded.title, video
 
   for (const r of resolved) {
     const p = r.place ?? {};
-    const cols = [r.name, p.address ?? null, p.lat ?? null, p.lng ?? null, p.phone ?? null, r.status, r.note ?? null].map(lit);
+    const cols = [r.name, p.address ?? null, p.lat ?? null, p.lng ?? null, p.phone ?? null, r.status, r.note ?? null, p.category ?? null, p.kakaoUrl ?? null].map(lit);
     let placeRef;
     if (p.kakaoPlaceId) {
-      out.push(`insert into places (name, address, lat, lng, phone, status, note, kakao_place_id)
+      out.push(`insert into places (name, address, lat, lng, phone, status, note, category, kakao_url, kakao_place_id)
 values (${cols.join(', ')}, ${lit(p.kakaoPlaceId)})
 on conflict (kakao_place_id) do update set name = excluded.name, address = excluded.address, lat = excluded.lat,
-  lng = excluded.lng, phone = excluded.phone, status = excluded.status, note = excluded.note, updated_at = now();`);
+  lng = excluded.lng, phone = excluded.phone, status = excluded.status, note = excluded.note,
+  category = excluded.category, kakao_url = excluded.kakao_url, updated_at = now();`);
       placeRef = `(select id from places where kakao_place_id = ${lit(p.kakaoPlaceId)})`;
     } else {
       const where = `kakao_place_id is null and name = ${cols[0]} and address is not distinct from ${cols[1]}`;
-      out.push(`insert into places (name, address, lat, lng, phone, status, note)
+      out.push(`insert into places (name, address, lat, lng, phone, status, note, category, kakao_url)
 select ${cols.join(', ')} where not exists (select 1 from places where ${where});
-update places set lat = ${cols[2]}, lng = ${cols[3]}, phone = ${cols[4]}, status = ${cols[5]}, note = ${cols[6]}, updated_at = now()
+update places set lat = ${cols[2]}, lng = ${cols[3]}, phone = ${cols[4]}, status = ${cols[5]}, note = ${cols[6]},
+  category = ${cols[7]}, kakao_url = ${cols[8]}, updated_at = now()
  where ${where};`);
       placeRef = `(select id from places where ${where} order by id limit 1)`;
     }
