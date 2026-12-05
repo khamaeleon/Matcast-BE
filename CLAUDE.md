@@ -11,6 +11,7 @@
 - 가게(`places`)가 중심 단위. 회차 출연은 `appearances`(place ↔ episode). 프로그램(`programs`)은 카테고리처럼 쓰이고 앱에서 뱃지로 보인다.
 - 한 가게가 여러 프로그램·회차에 나오면 `places` 한 행(같은 `kakao_place_id`)에 출연이 여러 개.
 - 앱에는 `status = 'active'` 가게만 내려준다. `hidden`(확인 필요·제외), `closed`(폐업·이전).
+- 사진·영업시간은 Google Places API (New): `src/google/places.js`, `src/routes/details.js`. 약관상 저장은 `google_place_id` 만, 사진·영업시간은 메모리 캐시만. 키는 서버 `.env` 의 `GOOGLE_PLACES_API_KEY`(앱에 넣지 않음). 사진에는 촬영자 출처 표시 필수.
 - 이후: 가게 댓글(`comments` → places.id), 어드민 수동 입력.
 
 ## 원칙

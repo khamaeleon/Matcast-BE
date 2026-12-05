@@ -6,6 +6,8 @@
 GET /health      상태 확인
 GET /places      active 가게 + 프로그램 뱃지 + 출연 목록
 GET /programs    활성 프로그램
+GET /places/:id/details   사진·영업시간 (Google Places, GOOGLE_PLACES_API_KEY 필요)
+GET /photos?name=&w=      사진 (키 없는 Google 주소로 302)
 ```
 
 ## 로컬
