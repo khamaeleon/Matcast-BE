@@ -46,3 +46,13 @@ test('백반기행처럼 air_no 와 회차 제목(desc)이 있으면 제목에 �
   assert.equal(episodes[0].episodeNo, 1);
   assert.equal(episodes[0].title, '1회 당신이 꿈꾸는 남도 백반 – 전남 강진');
 });
+
+test('잘못된 방송일(예: 20160024, 2016.13.01)은 비운다 — DB 에 넣다 실패하지 않게', () => {
+  const { episodes } = toProgramData([
+    row({ youtube_episode: '1', youtube_date: '20160024', shop_kor: '가' }),
+    row({ youtube_episode: '2', youtube_date: '2016.13.01', shop_kor: '나' }),
+    row({ youtube_episode: '3', youtube_date: '20150230', shop_kor: '다' }),
+    row({ youtube_episode: '4', youtube_date: '20240229', shop_kor: '라' }),
+  ], { programName: 'x', source: 'x' });
+  assert.deepEqual(episodes.map((e) => e.publishedAt), [null, null, null, '2024-02-29']);
+});

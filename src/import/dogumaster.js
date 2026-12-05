@@ -26,9 +26,14 @@ export function findChannelRows(js, code) {
 // 서울 중구·부산 중구처럼 겹치는 구 이름이 있는 광역시는 '시 구'로, 나머지는 시·군 이름으로 카카오 주소를 확인한다
 const METRO = new Set(['서울', '부산', '대구', '인천', '광주', '대전', '울산']);
 const clean = (s) => String(s ?? '').replace(/ /g, ' ').replace(/\s+/g, ' ').trim();
+// 사이트 날짜에 '20160024' 같은 잘못된 값이 섞여 있다 — 실제로 있는 날짜만 쓰고 나머지는 비운다
 const toDate = (s) => {
   const d = String(s ?? '').replace(/\D/g, '');
-  return d.length === 8 ? `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6)}` : null;
+  if (d.length !== 8) return null;
+  const [y, m, day] = [Number(d.slice(0, 4)), Number(d.slice(4, 6)), Number(d.slice(6))];
+  const date = new Date(Date.UTC(y, m - 1, day));
+  const real = date.getUTCFullYear() === y && date.getUTCMonth() === m - 1 && date.getUTCDate() === day;
+  return real ? `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6)}` : null;
 };
 
 /**
