@@ -47,6 +47,10 @@ on conflict (program_id, episode_no) do update set title = excluded.title, video
   region = excluded.region, published_at = excluded.published_at, is_overseas = excluded.is_overseas;`);
   }
 
+  // 이 프로그램의 출연은 이번 결과로 통째로 다시 만든다 — reject·승인 변경·후보 삭제가 이전 출연으로 남지 않게.
+  // (출연이 하나도 없는 가게는 /places 에서 자동으로 빠진다)
+  out.push(`delete from appearances where episode_id in (select id from episodes where program_id = ${lit(programId)});`);
+
   for (const r of resolved) {
     const p = r.place ?? {};
     const cols = [r.name, p.address ?? null, p.lat ?? null, p.lng ?? null, p.phone ?? null, r.status, r.note ?? null].map(lit);

@@ -85,3 +85,23 @@ test('같은 카카오 가게가 두 회차에 나오면 가게 1행, 출연 2�
   assert.deepEqual(c, { p: 1, a: 2, s: 'active' });
   await db.close();
 });
+
+test('다시 가져올 때 reject 한 가게는 지도에서 빠진다(이전 출연이 남지 않음)', async () => {
+  const { buildApp } = await import('../src/app.js');
+  const db = await createTestDb();
+  await db.exec(buildSeedSql('ttoganjip', episodes, [resolveCandidate(cand, activeMatch)]));
+  await db.exec(buildSeedSql('ttoganjip', episodes, [resolveCandidate(cand, activeMatch, { action: 'reject', reason: '다른 가게' })]));
+  const app = buildApp({ query: db.query });
+  const places = (await app.inject('/places')).json();
+  assert.deepEqual(places, []);
+  await app.close();
+  await db.close();
+});
+
+test('후보 목록에서 지운 가게도 다시 가져오면 빠진다', async () => {
+  const db = await createTestDb();
+  await db.exec(buildSeedSql('ttoganjip', episodes, [resolveCandidate(cand, activeMatch)]));
+  await db.exec(buildSeedSql('ttoganjip', episodes, []));
+  assert.deepEqual(await db.query('select count(*)::int n from appearances'), [{ n: 0 }]);
+  await db.close();
+});

@@ -83,3 +83,16 @@ test('searchKakao: 200 이 아니면 오류', async () => {
   const fetchImpl = async () => ({ ok: false, status: 401, json: async () => ({}) });
   await assert.rejects(searchKakao('x', { key: 'K', fetchImpl }), /401/);
 });
+
+test('반점·정육점처럼 업종 이름인 마지막 단어는 지우지 않는다', () => {
+  assert.equal(normalizeName('신흥 반점'), '신흥반점');
+  assert.equal(normalizeName('한우 정육점'), '한우정육점');
+  const r = matchPlace({ name: '신흥 반점', region: '군산', regionKeywords: ['군산'] }, [doc('1', '신흥시장 순대', '전북 군산시 1')]);
+  assert.equal(r.status, 'not_found');
+});
+
+test('이름 앞부분만 같은 다른 가게(할매국수 ↔ 할매국수집)는 needs_review', () => {
+  const r = matchPlace({ name: '할매국수', region: '신당', regionKeywords: ['중구'] }, [doc('1', '할매국수집', '서울 중구 1')]);
+  assert.equal(r.status, 'needs_review');
+  assert.equal(r.reason, '이름 일부만 일치');
+});
