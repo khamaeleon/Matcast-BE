@@ -1,0 +1,24 @@
+{
+  "name": "matcast-be",
+  "version": "0.1.0",
+  "private": true,
+  "description": "맛캐스트(Matcast) API 서버 — 방송 맛집 데이터",
+  "type": "module",
+  "engines": {
+    "node": ">=20.6"
+  },
+  "scripts": {
+    "start": "node --env-file=.env src/server.js",
+    "dev": "node --env-file=.env --watch src/server.js",
+    "migrate": "node --env-file=.env scripts/migrate.js",
+    "import": "node --env-file=.env scripts/import/run.js",
+    "test": "node --test \"test/**/*.test.js\""
+  },
+  "dependencies": {
+    "fastify": "^5.12.8",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1"
+  }
+}

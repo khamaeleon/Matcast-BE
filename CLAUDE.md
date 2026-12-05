@@ -1,0 +1,20 @@
+# 맛캐스트(Matcast, 가칭) — Backend (Node.js API 서버)
+
+방송 맛집 모음집 지도 앱 [Matcast-FE](https://github.com/khamaeleon/Matcast-FE)에 가게 데이터를 내려주는 API 서버. 첫 프로그램은 유튜브 「또간집」(@STUDIO_SUZE).
+
+- 설계: `docs/superpowers/specs/2026-12-05-matcast-design.md`, 구현 계획: `docs/superpowers/plans/2026-12-05-matcast-mvp.md`
+- 구조와 스펙은 MHz-BE(khamaeleon/Mhz-BE)를 따른다: Fastify 5 + pg, ESM, `node --env-file=.env`.
+- 사용자는 한국어로 소통한다. 답변·커밋 메시지·주석은 한국어.
+
+## 데이터 모델
+
+- 가게(`places`)가 중심 단위. 회차 출연은 `appearances`(place ↔ episode). 프로그램(`programs`)은 카테고리처럼 쓰이고 앱에서 뱃지로 보인다.
+- 한 가게가 여러 프로그램·회차에 나오면 `places` 한 행(같은 `kakao_place_id`)에 출연이 여러 개.
+- 앱에는 `status = 'active'` 가게만 내려준다. `hidden`(확인 필요·제외), `closed`(폐업·이전).
+- 이후: 가게 댓글(`comments` → places.id), 어드민 수동 입력.
+
+## 원칙
+
+- 비밀번호·키는 `.env`에만. 커밋하지 않는다.
+- 스키마 변경은 `db/migrations/`에 새 번호 파일을 추가하고 `npm run migrate`(기존 파일 수정 금지). seed 는 `db/seed.sql`(프로그램) → `db/seeds/*.sql`(프로그램별 가게, import 스크립트가 생성) 순서, 모두 upsert.
+- 테스트: `npm test` (node:test + PGlite 인메모리 Postgres, 실제 DB 불필요).
