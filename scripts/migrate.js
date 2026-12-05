@@ -27,9 +27,21 @@ try {
     }
   }
 
+  // seed 하나가 실패해도 나머지는 넣고, 끝에 실패한 파일과 이유를 모아 알려 준다
+  const failed = [];
   for (const { name, sql } of await seeds()) {
-    await client.query(sql);
-    console.log(`seed: ${name}`);
+    try {
+      await client.query(sql);
+      console.log(`seed: ${name}`);
+    } catch (e) {
+      await client.query('rollback').catch(() => {});
+      failed.push(name);
+      console.error(`seed 실패: ${name} — ${e.message}${e.detail ? ` (${e.detail})` : ''}`);
+    }
+  }
+  if (failed.length) {
+    process.exitCode = 1;
+    console.error(`\n실패한 seed ${failed.length}개: ${failed.join(', ')}`);
   }
 } finally {
   client.release();
