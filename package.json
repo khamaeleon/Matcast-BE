@@ -12,7 +12,8 @@
     "dev": "node --env-file=.env --watch src/server.js",
     "migrate": "node --env-file=.env scripts/migrate.js",
     "import": "node --env-file=.env scripts/import/run.js",
-    "test": "node --test \"test/**/*.test.js\""
+    "test": "node --test \"test/**/*.test.js\"",
+    "fetch:dogumaster": "node scripts/import/dogumaster.js"
   },
   "dependencies": {
     "fastify": "^5.12.8",

@@ -86,5 +86,9 @@ test('GET /programs 는 활성 프로그램만', async () => {
     { id: 'ttoganjip', name: '또간집' },
     { id: 'tasty_guys', name: '맛있는 녀석들' }, // seed.sql
     { id: 'test2', name: '테스트방송' },
+    { id: 'baekban', name: '식객 허영만의 백반기행' }, // seed.sql (sort_order 3~6)
+    { id: 'life_master', name: '생활의 달인' },
+    { id: 'three_kings', name: '백종원의 3대천왕' },
+    { id: 'wednesday_food', name: '수요미식회' },
   ]);
 });

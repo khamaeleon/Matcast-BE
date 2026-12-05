@@ -9,4 +9,4 @@
 - 유튜브 id 가 있는 회차는 32개뿐이다. 나머지 회차는 영상 링크 없음(video_id null).
 - 2015년부터 방송이라 폐업이 많을 것: 카카오에서 못 찾으면 closed 로 들어가 앱에는 안 보인다.
 
-변환 스크립트는 일회성이라 저장소에 두지 않았다. 다시 받을 때는 위 페이지의 데이터로 같은 형식(episodes.json, candidates.json)을 만든다.
+다시 받기: `npm run fetch:dogumaster -- tasty_guys` (scripts/import/dogumaster.js). 백반기행·생활의 달인·3대천왕·수요미식회도 같은 스크립트로 받는다.
