@@ -1,0 +1,89 @@
+import assert from 'node:assert/strict';
+import { after, before, test } from 'node:test';
+
+import { buildApp } from '../src/app.js';
+import { createTestDb } from './helpers/pgliteDb.js';
+
+let db;
+let app;
+
+before(async () => {
+  db = await createTestDb();
+  await db.exec(`
+    insert into programs (id, name, short_name, color, sort_order) values
+      ('test2', '테스트방송', '테스트', '#3366FF', 2),
+      ('off', '꺼진방송', '꺼짐', '#999999', 3);
+    update programs set is_active = false where id = 'off';
+    insert into episodes (id, program_id, episode_no, title, video_id, region) values
+      (1, 'ttoganjip', 112, '신당 편', 'vid112', '신당'),
+      (2, 'ttoganjip', 113, '군산 편', 'vid113', '군산'),
+      (3, 'test2', 5, '테스트 5화', 'vidT5', '신당'),
+      (4, 'off', 1, '꺼진 1화', 'vidOff', '서울');
+    insert into places (id, name, address, lat, lng, phone, kakao_place_id, status) values
+      (10, '목포회관곱창', '서울 중구 다산로 1', 37.56, 127.01, '02-000-0000', 'k10', 'active'),
+      (11, '숨긴집', null, 37.5, 127.0, null, null, 'hidden'),
+      (12, '폐업집', null, 37.5, 127.0, null, null, 'closed'),
+      (13, '두번나온집', '전북 군산시 1', 35.98, 126.71, null, 'k13', 'active'),
+      (14, '꺼진프로그램만', '서울 1', 37.5, 127.0, null, 'k14', 'active');
+    insert into appearances (place_id, episode_id, rank, menu) values
+      (10, 1, 1, '곱창'), (10, 3, 2, '곱창전골'),
+      (11, 1, 2, null), (12, 1, 3, null),
+      (13, 1, 3, '칼국수'), (13, 2, 1, '짬뽕'),
+      (14, 4, 1, null);
+  `);
+  app = buildApp({ query: db.query });
+  await app.ready();
+});
+after(async () => {
+  await app.close();
+  await db.close();
+});
+
+test('GET /health', async () => {
+  const res = await app.inject('/health');
+  assert.equal(res.statusCode, 200);
+  assert.deepEqual(res.json(), { ok: true });
+});
+
+test('GET /places 는 active 가게만, 정해진 필드로 내려준다', async () => {
+  const res = await app.inject('/places');
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.headers['cache-control'], 'public, max-age=300');
+  const places = res.json();
+  assert.deepEqual(places.map((p) => p.name).sort(), ['두번나온집', '목포회관곱창']);
+  const p = places.find((x) => x.name === '목포회관곱창');
+  assert.deepEqual(Object.keys(p).sort(), [
+    'address', 'appearances', 'id', 'kakaoPlaceId', 'lat', 'lng', 'name', 'phone', 'programs',
+  ]);
+  assert.deepEqual(Object.keys(p.appearances[0]).sort(), [
+    'episodeNo', 'episodeTitle', 'menu', 'programId', 'programName', 'rank', 'region', 'videoId',
+  ]);
+});
+
+test('여러 프로그램에 나온 가게는 뱃지가 프로그램 순서대로 하나씩', async () => {
+  const p = (await app.inject('/places')).json().find((x) => x.name === '목포회관곱창');
+  assert.deepEqual(p.programs, [
+    { id: 'ttoganjip', shortName: '또간집', color: '#FF6B3D' },
+    { id: 'test2', shortName: '테스트', color: '#3366FF' },
+  ]);
+  assert.deepEqual(p.appearances.map((a) => [a.programId, a.episodeNo]), [['ttoganjip', 112], ['test2', 5]]);
+});
+
+test('같은 프로그램에 두 번 나온 가게는 뱃지 1개, 출연 2개(최근 회차 먼저)', async () => {
+  const p = (await app.inject('/places')).json().find((x) => x.name === '두번나온집');
+  assert.equal(p.programs.length, 1);
+  assert.deepEqual(p.appearances.map((a) => a.episodeNo), [113, 112]);
+});
+
+test('꺼진 프로그램 출연만 있는 가게는 빠진다', async () => {
+  const names = (await app.inject('/places')).json().map((p) => p.name);
+  assert.ok(!names.includes('꺼진프로그램만'));
+});
+
+test('GET /programs 는 활성 프로그램만', async () => {
+  const res = await app.inject('/programs');
+  assert.deepEqual(res.json(), [
+    { id: 'ttoganjip', name: '또간집' },
+    { id: 'test2', name: '테스트방송' },
+  ]);
+});
