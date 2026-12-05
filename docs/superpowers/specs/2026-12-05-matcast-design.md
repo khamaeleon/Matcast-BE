@@ -23,7 +23,6 @@
 - 로그인(앱), 리뷰·평점, "가봤어요"·즐겨찾기, 검색, 회차·지역 필터, 알림, 위젯, 광고.
 - 스토어 출시 준비. iOS 확인(구조는 iOS 가능하게 두되 Android만 확인).
 - 해외 회차(홍콩·방콕·오사카·교토) 가게.
-- 순위가 매겨지지 않은 방문 가게(카페·들른 곳 등).
 
 **실패 조건**
 - 핀 위치가 실제 가게와 다르다(다른 지점·동명 가게). 틀린 핀보다 핀이 없는 게 낫다.
@@ -72,6 +71,7 @@
 - `episodes`: id, program_id(FK), episode_no, title, video_id, region, published_at, is_overseas
 - `places`: id, name, address, lat, lng, phone, kakao_place_id(unique, null 허용), status(`active`|`hidden`|`closed`), note, created_at, updated_at
 - `appearances`: id, place_id(FK), episode_id(FK), rank, menu, sources(text[]), unique(place_id, episode_id)
+  - 또간집은 순위 없이 회당 "또 갈 집" 1곳(또는 보류)만 뽑는다 → **방문한 가게 전부를 넣고 1등은 rank=1, 나머지는 rank=null** (사용자 결정, 2026-12-05). 앱 카드에 1등 표시.
 - 앱에는 `status = active` 가게만, 출연 목록·프로그램 뱃지와 함께 내려준다.
 - (이후) `comments`: id, place_id(FK), body, nickname, created_at … — 이번 범위 아님. 앱 로그인 방식과 함께 별도 설계.
 
