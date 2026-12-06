@@ -90,5 +90,15 @@ test('GET /programs 는 활성 프로그램만', async () => {
     { id: 'life_master', name: '생활의 달인' },
     { id: 'three_kings', name: '백종원의 3대천왕' },
     { id: 'wednesday_food', name: '수요미식회' },
+    { id: 'meogeultende', name: '성시경의 먹을텐데' }, // seed.sql 유튜브 채널 (sort_order 7~16)
+    { id: 'yummy', name: '맛있겠다 Yummy' },
+    { id: 'hoesarang', name: '회사랑' },
+    { id: 'hoontae', name: '섬마을훈태' },
+    { id: 'jeongyukwang', name: '정육왕' },
+    { id: 'chureupkyeon', name: '츄릅켠' },
+    { id: 'kimsawon', name: '김사원 세끼' },
+    { id: 'tteokbokqueen', name: '떡볶퀸' },
+    { id: 'dudley', name: '더들리' },
+    { id: 'bimiliya', name: '비밀이야' },
   ]);
 });

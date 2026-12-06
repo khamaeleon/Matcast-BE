@@ -13,3 +13,17 @@ insert into programs (id, name, short_name, color, channel_url, is_active, sort_
   ('three_kings', '백종원의 3대천왕', '3대', '#DC2626', null, true, 5),
   ('wednesday_food', '수요미식회', '수요', '#0D9488', null, true, 6)
 on conflict (id) do nothing;
+
+-- 유튜브 맛집 채널(유튜브 플레이스 목록) — 또간집은 위의 ttoganjip 에 합친다
+insert into programs (id, name, short_name, color, channel_url, is_active, sort_order) values
+  ('meogeultende', '성시경의 먹을텐데', '먹텐', '#1F2937', 'https://www.youtube.com/channel/UCl23-Cci_SMqyGXE1T_LYUg', true, 7),
+  ('yummy', '맛있겠다 Yummy', '맛있겠다', '#E11D48', 'https://www.youtube.com/channel/UCQA89gPDjJ-1M1o9bwdGF-g', true, 8),
+  ('hoesarang', '회사랑', '회사랑', '#0284C7', 'https://www.youtube.com/channel/UCoLPofyAZuuq6v4EWrWRguw', true, 9),
+  ('hoontae', '섬마을훈태', '훈태', '#0F766E', 'https://www.youtube.com/channel/UCkBoDzncl64EZ-Ggh4g5pCw', true, 10),
+  ('jeongyukwang', '정육왕', '정육왕', '#991B1B', 'https://www.youtube.com/channel/UC1oXmhvYHVI2bApphh3IzuQ', true, 11),
+  ('chureupkyeon', '츄릅켠', '츄릅켠', '#C026D3', 'https://www.youtube.com/channel/UCqVjsRNWQM-ZBl27Pp8qI5g', true, 12),
+  ('kimsawon', '김사원 세끼', '김사원', '#4D7C0F', 'https://www.youtube.com/channel/UC-x55HF1-IilhxZOzwJm7JA', true, 13),
+  ('tteokbokqueen', '떡볶퀸', '떡볶퀸', '#EA580C', 'https://www.youtube.com/channel/UCAoyR-sL6B0S93AMR-HVTvg', true, 14),
+  ('dudley', '더들리', '더들리', '#6D28D9', 'https://www.youtube.com/channel/UCmJEpV4hLzGWLU5rrdOHMhQ', true, 15),
+  ('bimiliya', '비밀이야', '비밀', '#475569', 'https://www.youtube.com/channel/UCaKQ7_GT0k8u_sL0nE2tgkA', true, 16)
+on conflict (id) do nothing;
