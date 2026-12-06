@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>맛캐스트 어드민</title>
+<style>
+  :root{--ink:#15122E;--sub:#6B6F80;--line:#E6E7EC;--soft:#F4F5F8;--brand:#FF7A1F;--brandSoft:#FFF0E3;--brandLine:#F26A0A;--danger:#D93838;--ok:#16794C;--accent:#B84A00}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Noto Sans KR','Apple SD Gothic Neo',sans-serif;color:var(--ink);background:var(--soft)}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  :focus-visible{outline:3px solid var(--brandLine);outline-offset:2px}
+  .hidden{display:none!important}
+
+  /* 로그인 */
+  #login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+  #login form{width:100%;max-width:360px;background:#fff;border-radius:22px;padding:32px;display:flex;flex-direction:column;gap:14px;box-shadow:0 14px 40px rgba(21,18,46,.10)}
+  #login h1{margin:0 0 6px;font-size:30px;font-weight:900;letter-spacing:-.04em}
+
+  /* 앱 */
+  #app{display:grid;grid-template-columns:440px 1fr;height:100vh}
+  aside{background:#fff;display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line)}
+  .top{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 10px}
+  .top b{font-size:22px;font-weight:900;letter-spacing:-.04em}
+  .tabs{display:flex;gap:6px;padding:0 20px 12px;border-bottom:1px solid var(--line)}
+  .tabs button{flex:1;height:42px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:800}
+  .tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .pane{flex:1;overflow:auto;padding:16px 20px 28px;display:flex;flex-direction:column;gap:14px}
+  #map{height:100vh;background:#E9EAEE}
+  .mapmsg{padding:24px;color:var(--sub);font-weight:600}
+  label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:var(--sub)}
+  input,select,textarea{height:44px;border-radius:12px;border:1.5px solid var(--line);padding:0 12px;background:#fff;color:var(--ink);font-size:15px;font-weight:500}
+  textarea{height:72px;padding:10px 12px;resize:vertical}
+  input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none}
+  .row{display:flex;gap:10px}
+  .row>*{flex:1;min-width:0}
+  input,select,textarea{width:100%;min-width:0}
+  .btn{height:46px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:800;padding:0 18px}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:var(--ink)}
+  .btn.small{height:34px;padding:0 12px;font-size:13px}
+  .btn:disabled{opacity:.45;cursor:default}
+  .searchbar{display:flex;gap:8px}
+  .searchbar input{flex:1}
+  .card{border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;background:#fff}
+  .card.on{border-color:var(--brandLine);background:var(--brandSoft)}
+  .hit{text-align:left;width:100%}
+  .name{font-size:17px;font-weight:900;letter-spacing:-.03em}
+  .meta{font-size:13px;color:var(--sub)}
+  .tag{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--sub);margin-left:6px;vertical-align:2px}
+  .tag.reg{background:var(--ink);color:#fff}
+  .badge{display:inline-flex;align-items:center;font-size:11px;font-weight:800;color:#fff;border-radius:999px;padding:2px 8px;margin-right:4px}
+  .sec{font-size:15px;font-weight:900;letter-spacing:-.02em;margin-top:6px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{height:34px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:13px;font-weight:700;padding:0 12px;display:inline-flex;align-items:center;gap:6px}
+  .chip i{width:9px;height:9px;border-radius:5px;display:block}
+  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .list{display:flex;flex-direction:column;gap:8px}
+  .item{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;width:100%;border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:10px 12px}
+  .item:hover{border-color:var(--ink)}
+  .st{font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;white-space:nowrap}
+  .st.active{background:#E7F6EE;color:var(--ok)}.st.hidden{background:#FFF4D6;color:#8A5A00}.st.closed{background:#F1F1F3;color:var(--sub)}
+  .approw{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(70px,.6fr) minmax(0,1.2fr) auto auto;gap:6px;align-items:center}
+  .approw input,.approw select{height:38px;font-size:14px}
+  .approw .x{width:34px;height:34px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:900}
+  .check{flex-direction:row;align-items:center;gap:4px;font-size:13px;color:var(--ink);white-space:nowrap}
+  .check input{width:18px;height:18px;flex:none}
+  .msg{border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600}
+  .msg.err{background:#FDECEC;color:var(--danger)}
+  .msg.ok{background:#E7F6EE;color:var(--ok)}
+  .msg.info{background:var(--soft);color:var(--sub)}
+  .pager{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--sub)}
+  a{color:var(--accent);font-weight:700}
+  @media (max-width:900px){#app{grid-template-columns:1fr;grid-template-rows:auto 45vh;height:auto}#map{height:45vh;order:-1}}
+</style>
+</head>
+<body>
+
+<section id="login">
+  <form id="loginForm">
+    <h1>맛캐스트 어드민</h1>
+    <label>비밀번호<input id="pw" type="password" autocomplete="current-password" required></label>
+    <div id="loginMsg" class="msg err hidden" role="alert"></div>
+    <button class="btn primary" type="submit">로그인</button>
+  </form>
+</section>
+
+<section id="app" class="hidden">
+  <aside>
+    <div class="top"><b>맛캐스트 어드민</b><button class="btn small" id="logout" type="button">로그아웃</button></div>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tabAdd" aria-selected="true" type="button">가게 등록</button>
+      <button role="tab" id="tabList" aria-selected="false" type="button">가게 목록</button>
+    </div>
+
+    <!-- 가게 등록 -->
+    <div class="pane" id="paneAdd" role="tabpanel" aria-labelledby="tabAdd">
+      <form class="searchbar" id="searchForm">
+        <input id="q" placeholder="가게 이름 (지역을 같이 쓰면 더 정확해요)" aria-label="가게 이름 검색">
+        <button class="btn primary" type="submit">검색</button>
+      </form>
+      <div id="searchMsg" class="msg hidden" role="status"></div>
+      <div id="hits" class="list"></div>
+      <form id="addForm" class="card hidden" aria-label="가게 등록">
+        <div id="addPlace"></div>
+        <div id="addNotice" class="msg info hidden"></div>
+        <div class="sec">어느 방송에 나왔나요</div>
+        <div class="row">
+          <label>프로그램<select id="aProgram" required></select></label>
+          <label>회차 (모르면 0)<input id="aEp" type="number" min="0" step="1" value="0" required></label>
+        </div>
+        <div class="row">
+          <label>회차 지역<input id="aRegion" placeholder="예: 서울 중구"></label>
+          <label>추천 메뉴<input id="aMenu" placeholder="예: 곱창전골"></label>
+        </div>
+        <div class="row">
+          <label>상태<select id="aStatus"><option value="active">앱에 보이기</option><option value="hidden">숨김(확인 필요)</option></select></label>
+          <label class="check" style="align-self:end;height:44px"><input id="aWin" type="checkbox">1등(또간집 등)</label>
+        </div>
+        <div id="addMsg" class="msg hidden" role="status"></div>
+        <button class="btn primary" type="submit">등록하기</button>
+      </form>
+    </div>
+
+    <!-- 가게 목록 -->
+    <div class="pane hidden" id="paneList" role="tabpanel" aria-labelledby="tabList">
+      <div id="listView" style="display:flex;flex-direction:column;gap:12px">
+        <div class="chips" id="programChips" aria-label="프로그램"></div>
+        <form class="searchbar" id="listSearch">
+          <input id="lq" placeholder="가게 이름·주소" aria-label="목록에서 찾기">
+          <select id="lstatus" aria-label="상태" style="flex:none;width:130px">
+            <option value="">모든 상태</option><option value="active">보이기</option><option value="hidden">숨김</option><option value="closed">폐업·이전</option>
+          </select>
+          <button class="btn" type="submit">찾기</button>
+        </form>
+        <div class="pager"><span id="listCount"></span><span><button class="btn small" id="prev" type="button">이전</button> <button class="btn small" id="next" type="button">다음</button></span></div>
+        <div class="list" id="items"></div>
+      </div>
+      <form id="editView" class="hidden" style="display:flex;flex-direction:column;gap:12px" aria-label="가게 수정">
+        <button class="btn small" id="back" type="button" style="align-self:flex-start">목록으로</button>
+        <label>가게 이름<input id="eName" required></label>
+        <label>주소<input id="eAddress"></label>
+        <div class="row"><label>전화<input id="ePhone"></label><label>업종<input id="eCategory"></label></div>
+        <div class="row">
+          <label>상태<select id="eStatus"><option value="active">앱에 보이기</option><option value="hidden">숨김(확인 필요)</option><option value="closed">폐업·이전</option></select></label>
+          <label>카카오맵 링크<input id="eKakao"></label>
+        </div>
+        <div class="meta" id="ePos"></div>
+        <label>메모<textarea id="eNote"></textarea></label>
+        <div class="sec">나온 방송</div>
+        <div class="meta">프로그램 · 회차 · 메뉴 · 1등</div>
+        <div id="eApps" class="list"></div>
+        <button class="btn small" id="addApp" type="button" style="align-self:flex-start">출연 추가</button>
+        <div id="editMsg" class="msg hidden" role="status"></div>
+        <button class="btn primary" type="submit">저장하기</button>
+      </form>
+    </div>
+  </aside>
+  <div id="map" role="region" aria-label="지도"></div>
+</section>
+
+<script>
+'use strict';
+const TOKEN_KEY = 'matcast:admin';
+const $ = (id) => document.getElementById(id);
+/** DOM 만들기(문자열을 HTML 로 넣지 않는다 — 가게 이름·주소는 바깥 데이터라서) */
+function h(tag, props = {}, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === 'class') el.className = v;
+    else if (k === 'style') el.style.cssText = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat()) if (c !== null && c !== undefined && c !== false) el.append(c instanceof Node ? c : String(c));
+  return el;
+}
+function show(el, text, kind) {
+  el.textContent = text;
+  el.className = `msg ${kind}`;
+}
+const hide = (el) => el.classList.add('hidden');
+
+let token = localStorage.getItem(TOKEN_KEY);
+let programs = [];
+let map = null;
+let markers = [];
+const state = { program: '', status: '', q: '', page: 1, total: 0, editing: null, picked: null };
+
+async function api(path, opts = {}) {
+  const res = await fetch(`/admin/api${path}`, {
+    ...opts,
+    headers: { 'content-type': 'application/json', ...(token ? { authorization: `Bearer ${token}` } : {}) },
+    body: opts.body ? JSON.stringify(opts.body) : undefined,
+  });
+  if (res.status === 401 && path !== '/login') { logout(); throw new Error('다시 로그인해 주세요'); }
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || `요청 실패 (${res.status})`);
+  return data;
+}
+
+// ───── 로그인 ─────
+$('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  try {
+    token = (await api('/login', { method: 'POST', body: { password: $('pw').value } })).token;
+    localStorage.setItem(TOKEN_KEY, token);
+    $('pw').value = '';
+    start();
+  } catch (err) {
+    show($('loginMsg'), err.message, 'err');
+  }
+});
+function logout() {
+  token = null;
+  localStorage.removeItem(TOKEN_KEY);
+  $('app').classList.add('hidden');
+  $('login').classList.remove('hidden');
+}
+$('logout').addEventListener('click', logout);
+
+async function start() {
+  try {
+    const [cfg, progs] = await Promise.all([api('/config'), api('/programs')]);
+    programs = progs;
+    $('login').classList.add('hidden');
+    $('app').classList.remove('hidden');
+    fillProgramSelect($('aProgram'));
+    renderChips();
+    await loadMap(cfg.kakaoJsKey);
+  } catch (err) {
+    if (token) show($('loginMsg'), err.message, 'err');
+  }
+}
+
+// ───── 지도 ─────
+function loadMap(key) {
+  if (!key) { $('map').replaceChildren(h('div', { class: 'mapmsg' }, '서버 .env 에 KAKAO_JS_KEY 가 없어 지도를 띄울 수 없어요')); return; }
+  if (map) return;
+  return new Promise((resolve) => {
+    const s = document.createElement('script');
+    s.src = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${encodeURIComponent(key)}&autoload=false`;
+    s.onload = () => kakao.maps.load(() => {
+      map = new kakao.maps.Map($('map'), { center: new kakao.maps.LatLng(37.5663, 126.9779), level: 7 });
+      resolve();
+    });
+    s.onerror = () => { $('map').replaceChildren(h('div', { class: 'mapmsg' }, '카카오 지도를 불러오지 못했어요(키·등록 도메인 확인)')); resolve(); };
+    document.head.append(s);
+  });
+}
+function clearMarkers() { markers.forEach((m) => m.setMap(null)); markers = []; }
+/** 가게들 표시. draggable 이면 끌어서 위치를 고칠 수 있다 */
+function showOnMap(places, { focus = null, draggable = false, onDrag = null } = {}) {
+  if (!map) return;
+  clearMarkers();
+  const bounds = new kakao.maps.LatLngBounds();
+  for (const p of places) {
+    if (p.lat == null || p.lng == null) continue;
+    const pos = new kakao.maps.LatLng(p.lat, p.lng);
+    const m = new kakao.maps.Marker({ position: pos, map, draggable: draggable && p === focus, title: p.name });
+    if (draggable && p === focus && onDrag) kakao.maps.event.addListener(m, 'dragend', () => onDrag(m.getPosition()));
+    markers.push(m);
+    bounds.extend(pos);
+  }
+  if (focus && focus.lat != null) { map.setLevel(3); map.setCenter(new kakao.maps.LatLng(focus.lat, focus.lng)); }
+  else if (markers.length) map.setBounds(bounds);
+}
+
+// ───── 탭 ─────
+function selectTab(which) {
+  const add = which === 'add';
+  $('tabAdd').setAttribute('aria-selected', add);
+  $('tabList').setAttribute('aria-selected', !add);
+  $('paneAdd').classList.toggle('hidden', !add);
+  $('paneList').classList.toggle('hidden', add);
+  if (!add) loadList();
+}
+$('tabAdd').addEventListener('click', () => selectTab('add'));
+$('tabList').addEventListener('click', () => selectTab('list'));
+
+const programOf = (id) => programs.find((p) => p.id === id);
+function fillProgramSelect(sel, value, short = false) {
+  sel.replaceChildren(...programs.map((p) => h('option', { value: p.id, selected: p.id === value }, short ? (p.shortName || p.name) : p.name)));
+}
+
+// ───── 가게 등록 ─────
+$('searchForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const q = $('q').value.trim();
+  if (!q) return;
+  hide($('addForm'));
+  show($('searchMsg'), '찾는 중…', 'info');
+  try {
+    const hits = await api(`/search?q=${encodeURIComponent(q)}`);
+    if (!hits.length) show($('searchMsg'), '카카오에서 찾지 못했어요. 지역이나 다른 이름으로 다시 찾아보세요', 'info');
+    else hide($('searchMsg'));
+    $('hits').replaceChildren(...hits.map((p) => h('button', { type: 'button', class: 'card hit', onclick: (ev) => pick(p, ev.currentTarget) },
+      h('div', {}, h('span', { class: 'name' }, p.name), p.registeredId ? h('span', { class: 'tag reg' }, '등록됨') : null),
+      h('div', { class: 'meta' }, p.address || ''),
+      h('div', { class: 'meta' }, (p.category || '').split(' > ').slice(-1)[0], p.phone ? `  ${p.phone}` : ''))));
+    showOnMap(hits);
+  } catch (err) {
+    show($('searchMsg'), err.message, 'err');
+  }
+});
+
+function pick(p, btn) {
+  state.picked = p;
+  document.querySelectorAll('#hits .card').forEach((c) => c.classList.toggle('on', c === btn));
+  $('addPlace').replaceChildren(
+    h('div', { class: 'name' }, p.name),
+    h('div', { class: 'meta' }, p.address || ''),
+    h('div', { class: 'meta' }, (p.category || '').split(' > ').slice(-1)[0], p.phone ? `  ${p.phone}` : '', '  ',
+      p.kakaoUrl ? h('a', { href: p.kakaoUrl, target: '_blank', rel: 'noopener' }, '카카오맵에서 보기') : null));
+  $('aRegion').value = (p.address || '').split(/\s+/).slice(0, 2).join(' ');
+  const notice = $('addNotice');
+  if (p.registeredId) { notice.textContent = '이미 등록된 가게예요. 등록하면 아래 방송 출연이 이 가게에 더해져요.'; notice.classList.remove('hidden'); }
+  else hide(notice);
+  hide($('addMsg'));
+  $('addForm').classList.remove('hidden');
+  showOnMap([p], { focus: p });
+}
+
+$('addForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const p = state.picked;
+  if (!p) return;
+  const btn = e.submitter;
+  btn.disabled = true;
+  try {
+    const { id } = await api('/places', { method: 'POST', body: {
+      place: { kakaoPlaceId: p.kakaoPlaceId, name: p.name, address: p.address, lat: p.lat, lng: p.lng, phone: p.phone, category: p.category, kakaoUrl: p.kakaoUrl, status: $('aStatus').value },
+      appearances: [{ programId: $('aProgram').value, episodeNo: Number($('aEp').value), region: $('aRegion').value, menu: $('aMenu').value, rank: $('aWin').checked ? 1 : null }],
+    } });
+    p.registeredId = id;
+    show($('addMsg'), `등록했어요. 앱에는 5분 안에 보여요.`, 'ok');
+    $('addMsg').append(' ', h('a', { href: '#', onclick: (ev) => { ev.preventDefault(); selectTab('list'); openEdit(id); } }, '목록에서 수정하기'));
+    programs = await api('/programs');
+    renderChips();
+  } catch (err) {
+    show($('addMsg'), err.message, 'err');
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+// ───── 가게 목록 ─────
+function renderChips() {
+  const chip = (id, label, count, color) => h('button', { type: 'button', class: 'chip', 'aria-pressed': state.program === id,
+    onclick: () => { state.program = id; state.page = 1; renderChips(); loadList(); } },
+    color ? h('i', { style: `background:${color}` }) : null, label, count != null ? h('span', { class: 'meta' }, count.toLocaleString()) : null);
+  $('programChips').replaceChildren(chip('', '전체'), ...programs.map((p) => chip(p.id, p.shortName || p.name, p.placeCount, p.color)));
+}
+$('listSearch').addEventListener('submit', (e) => {
+  e.preventDefault();
+  state.q = $('lq').value.trim();
+  state.status = $('lstatus').value;
+  state.page = 1;
+  loadList();
+});
+$('lstatus').addEventListener('change', () => { state.status = $('lstatus').value; state.page = 1; loadList(); });
+$('prev').addEventListener('click', () => { if (state.page > 1) { state.page -= 1; loadList(); } });
+$('next').addEventListener('click', () => { if (state.page * 50 < state.total) { state.page += 1; loadList(); } });
+
+const STATUS_LABEL = { active: '보이기', hidden: '숨김', closed: '폐업·이전' };
+async function loadList() {
+  $('editView').classList.add('hidden');
+  $('listView').classList.remove('hidden');
+  const qs = new URLSearchParams({ page: state.page });
+  if (state.program) qs.set('program', state.program);
+  if (state.status) qs.set('status', state.status);
+  if (state.q) qs.set('q', state.q);
+  try {
+    const { items, total, page, pageSize } = await api(`/places?${qs}`);
+    state.total = total;
+    $('listCount').textContent = total ? `${total.toLocaleString()}곳 중 ${(page - 1) * pageSize + 1}–${Math.min(page * pageSize, total)}` : '가게가 없어요';
+    $('prev').disabled = page <= 1;
+    $('next').disabled = page * pageSize >= total;
+    $('items').replaceChildren(...items.map((p) => h('button', { type: 'button', class: 'item', onclick: () => openEdit(p.id) },
+      h('div', { style: 'min-width:0' },
+        h('div', { class: 'name', style: 'font-size:15px' }, p.name),
+        h('div', { class: 'meta' }, ...p.appearances.slice(0, 3).map((a) => {
+          const pr = programOf(a.programId);
+          return h('span', { class: 'badge', style: `background:${pr?.color || '#888'}` }, `${pr?.shortName || a.programId} ${a.episodeNo ? `${a.episodeNo}회` : ''}${a.rank === 1 ? ' 1등' : ''}`);
+        }), p.appearances.length > 3 ? `+${p.appearances.length - 3}` : '')),
+      h('span', { class: `st ${p.status}` }, STATUS_LABEL[p.status]))));
+    showOnMap(items);
+  } catch (err) {
+    $('items').replaceChildren(h('div', { class: 'msg err' }, err.message));
+  }
+}
+
+$('back').addEventListener('click', loadList);
+
+async function openEdit(id) {
+  hide($('editMsg'));
+  try {
+    const p = await api(`/places/${id}`);
+    state.editing = p;
+    $('listView').classList.add('hidden');
+    $('editView').classList.remove('hidden');
+    $('eName').value = p.name || '';
+    $('eAddress').value = p.address || '';
+    $('ePhone').value = p.phone || '';
+    $('eCategory').value = p.category || '';
+    $('eStatus').value = p.status;
+    $('eKakao').value = p.kakaoUrl || '';
+    $('eNote').value = p.note || '';
+    renderPos();
+    $('eApps').replaceChildren(...p.appearances.map(appRow));
+    showOnMap([p], { focus: p, draggable: true, onDrag: (pos) => { p.lat = pos.getLat(); p.lng = pos.getLng(); p.moved = true; renderPos(); } });
+  } catch (err) {
+    show($('editMsg'), err.message, 'err');
+  }
+}
+function renderPos() {
+  const p = state.editing;
+  $('ePos').textContent = p.lat != null ? `위치 ${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}${p.moved ? ' (옮김 — 저장하면 반영돼요)' : ' — 지도에서 핀을 끌어 옮길 수 있어요'}` : '위치 없음';
+}
+function appRow(a = { programId: programs[0]?.id, episodeNo: 0, menu: '', rank: null }) {
+  const sel = h('select', { 'aria-label': '프로그램' });
+  fillProgramSelect(sel, a.programId, true);
+  const row = h('div', { class: 'approw' },
+    sel,
+    h('input', { type: 'number', min: '0', step: '1', value: a.episodeNo ?? 0, 'aria-label': '회차' }),
+    h('input', { value: a.menu || '', placeholder: '메뉴', 'aria-label': '메뉴' }),
+    h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: a.rank === 1, 'aria-label': '1등' }), '1등'),
+    h('button', { type: 'button', class: 'x', 'aria-label': '이 출연 빼기', onclick: () => row.remove() }, '×'));
+  row.dataset.region = a.region || '';
+  row.dataset.rank = a.rank ?? '';
+  return row;
+}
+$('addApp').addEventListener('click', () => $('eApps').append(appRow()));
+
+$('editView').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const p = state.editing;
+  const appearances = [...$('eApps').children].map((row) => {
+    const [sel, ep, menu, check] = row.querySelectorAll('select, input');
+    const oldRank = row.dataset.rank === '' ? null : Number(row.dataset.rank);
+    return { programId: sel.value, episodeNo: Number(ep.value), menu: menu.value, region: row.dataset.region || undefined,
+      rank: check.checked ? 1 : (oldRank && oldRank > 1 ? oldRank : null) };
+  });
+  const btn = e.submitter;
+  btn.disabled = true;
+  try {
+    const saved = await api(`/places/${p.id}`, { method: 'PATCH', body: {
+      place: { name: $('eName').value, address: $('eAddress').value, phone: $('ePhone').value, category: $('eCategory').value,
+        status: $('eStatus').value, kakaoUrl: $('eKakao').value, note: $('eNote').value, ...(p.moved ? { lat: p.lat, lng: p.lng } : {}) },
+      appearances,
+    } });
+    state.editing = saved;
+    renderPos();
+    show($('editMsg'), '저장했어요. 앱에는 5분 안에 반영돼요.', 'ok');
+    programs = await api('/programs');
+    renderChips();
+  } catch (err) {
+    show($('editMsg'), err.message, 'err');
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+if (token) start();
+</script>
+</body>
+</html>

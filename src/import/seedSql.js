@@ -36,6 +36,7 @@ function lit(v) {
  * 여러 번 실행해도 안전한 upsert SQL.
  * 카카오 장소 id 가 있는 가게는 kakao_place_id 로 한 행(다른 프로그램에서 들어온 가게와 합쳐짐),
  * 없는 가게(확인 필요·검색 실패)는 (이름, 주소)로 같은 행을 찾는다. 가게 상태는 이번 결과로 덮는다.
+ * 단, 어드민이 고친 가게(admin_edited)와 어드민이 넣은 출연(source = 'admin')은 건드리지 않는다.
  */
 export function buildSeedSql(programId, episodes, resolved) {
   const out = [`-- 자동 생성: scripts/import/run.js ${programId} — 직접 고치지 말고 data/${programId}/ 를 고친 뒤 다시 만든다`, 'begin;'];
@@ -48,8 +49,8 @@ on conflict (program_id, episode_no) do update set title = excluded.title, video
   }
 
   // 이 프로그램의 출연은 이번 결과로 통째로 다시 만든다 — reject·승인 변경·후보 삭제가 이전 출연으로 남지 않게.
-  // (출연이 하나도 없는 가게는 /places 에서 자동으로 빠진다)
-  out.push(`delete from appearances where episode_id in (select id from episodes where program_id = ${lit(programId)});`);
+  // (출연이 하나도 없는 가게는 /places 에서 자동으로 빠진다) 어드민이 넣은 출연(source = 'admin')은 지우지 않는다.
+  out.push(`delete from appearances where source = 'import' and episode_id in (select id from episodes where program_id = ${lit(programId)});`);
 
   for (const r of resolved) {
     const p = r.place ?? {};
@@ -60,7 +61,8 @@ on conflict (program_id, episode_no) do update set title = excluded.title, video
 values (${cols.join(', ')}, ${lit(p.kakaoPlaceId)})
 on conflict (kakao_place_id) do update set name = excluded.name, address = excluded.address, lat = excluded.lat,
   lng = excluded.lng, phone = excluded.phone, status = excluded.status, note = excluded.note,
-  category = excluded.category, kakao_url = excluded.kakao_url, updated_at = now();`);
+  category = excluded.category, kakao_url = excluded.kakao_url, updated_at = now()
+where not places.admin_edited;`);
       placeRef = `(select id from places where kakao_place_id = ${lit(p.kakaoPlaceId)})`;
     } else {
       const where = `kakao_place_id is null and name = ${cols[0]} and address is not distinct from ${cols[1]}`;
@@ -68,13 +70,14 @@ on conflict (kakao_place_id) do update set name = excluded.name, address = exclu
 select ${cols.join(', ')} where not exists (select 1 from places where ${where});
 update places set lat = ${cols[2]}, lng = ${cols[3]}, phone = ${cols[4]}, status = ${cols[5]}, note = ${cols[6]},
   category = ${cols[7]}, kakao_url = ${cols[8]}, updated_at = now()
- where ${where};`);
+ where ${where} and not admin_edited;`);
       placeRef = `(select id from places where ${where} order by id limit 1)`;
     }
     out.push(`insert into appearances (place_id, episode_id, rank, menu, sources)
 values (${placeRef}, (select id from episodes where program_id = ${lit(programId)} and episode_no = ${lit(r.episodeNo)}),
   ${lit(r.rank ?? null)}, ${lit(r.menu ?? null)}, ${lit(r.sources ?? [])})
-on conflict (place_id, episode_id) do update set rank = excluded.rank, menu = excluded.menu, sources = excluded.sources;`);
+on conflict (place_id, episode_id) do update set rank = excluded.rank, menu = excluded.menu, sources = excluded.sources
+where appearances.source = 'import';`);
   }
 
   out.push('commit;', '');

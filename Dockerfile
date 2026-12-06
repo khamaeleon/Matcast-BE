@@ -9,6 +9,7 @@ RUN npm ci --omit=dev && npm cache clean --force
 COPY src ./src
 COPY scripts ./scripts
 COPY db ./db
+COPY admin ./admin
 
 USER node
 EXPOSE 4110
