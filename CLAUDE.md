@@ -14,6 +14,7 @@
 - 사진·영업시간은 Google Places API (New): `src/google/places.js`, `src/routes/details.js`. 약관상 저장은 `google_place_id` 만, 사진·영업시간은 메모리 캐시만. 키는 서버 `.env` 의 `GOOGLE_PLACES_API_KEY`(앱에 넣지 않음). 사진에는 촬영자 출처 표시 필수.
 - 프로그램: 또간집(직접 조사), 맛있는 녀석들·백반기행·생활의 달인·3대천왕·수요미식회(도구마스터 TV맛집지도 → `npm run fetch:dogumaster -- <id>` → `npm run import -- <id>`). 작업 공간에서는 dogumaster·카카오가 막혀 있어 둘 다 서버에서 돌린다.
 - 어드민: `GET /admin`(페이지 `admin/index.html`, 빌드 없는 HTML 하나) + `/admin/api/*`(로그인 토큰, `src/routes/admin.js`). `.env` 의 `ADMIN_PASSWORD`(로그인)·`KAKAO_REST_KEY`(가게 검색)·`KAKAO_JS_KEY`(지도). 어드민이 넣은 출연은 `appearances.source = 'admin'`, 고친 가게는 `places.admin_edited` — 수집 스크립트를 다시 돌려도 지우거나 덮지 않는다.
+- 테스트 APK 배포: 공개 페이지 `GET /download`(로그인 없음, 내려받기 버튼 + PC 용 QR, noindex) · `/download/matcast.apk` · `/download/info`. 파일은 어드민 'APK 배포' 탭에서 올린다(768KB 조각 — nginx 기본 1MB 제한 회피, 첫 조각 zip 확인, 최대 300MB). 저장은 `APK_DIR`(기본 `/app/downloads`) = docker-compose 이름 있는 볼륨 `apk`. 코드 `src/download/`. MHz-BE 와 같은 방식.
 - 이후: 가게 댓글(`comments` → places.id).
 
 ## 원칙

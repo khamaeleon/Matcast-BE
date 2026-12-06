@@ -3,6 +3,7 @@
 import { readFile } from 'node:fs/promises';
 
 import { createToken, passwordOk, tokenOk } from '../admin/auth.js';
+import { CHUNK_MAX } from '../download/store.js';
 import { docToPlace } from '../kakao/match.js';
 
 const PAGE_HTML = new URL('../../admin/index.html', import.meta.url);
@@ -18,7 +19,7 @@ const regionOf = (address) => (address ? address.split(/\s+/).slice(0, 2).join('
 /**
  * @param {{ query: Function, password?: string, kakaoJsKey?: string, searchKakao?: (q: string) => Promise<object[]> }} opts
  */
-export default async function adminRoutes(app, { query, password = '', kakaoJsKey = '', searchKakao = null }) {
+export default async function adminRoutes(app, { query, password = '', kakaoJsKey = '', searchKakao = null, apkStore = null }) {
   const html = await readFile(PAGE_HTML, 'utf8');
   app.get('/admin', async (_req, reply) => reply.type('text/html; charset=utf-8').header('cache-control', 'no-store').send(html));
 
@@ -39,6 +40,24 @@ export default async function adminRoutes(app, { query, password = '', kakaoJsKe
     });
 
     api.get('/config', async () => ({ kakaoJsKey }));
+
+    // ───── 테스트 APK 배포 (조각 업로드 — 앞단 nginx 기본 1MB 요청 제한 때문) ─────
+    api.addContentTypeParser('application/octet-stream', { parseAs: 'buffer', bodyLimit: CHUNK_MAX + 1024 }, (_req, body, done) => done(null, body));
+    api.get('/apk', async () => ({ apk: apkStore ? await apkStore.current() : null }));
+    api.post('/apk/start', async (req, reply) => {
+      const r = await apkStore.start({ size: req.body?.size, version: req.body?.version });
+      return r.error ? bad(reply, r.error) : r;
+    });
+    api.put('/apk/chunk', async (req, reply) => {
+      const r = await apkStore.append(String(req.query.id ?? ''), Number(req.query.offset), req.body);
+      return r.error ? bad(reply, r.error) : r;
+    });
+    api.post('/apk/finish', async (req, reply) => {
+      const r = await apkStore.finish(String(req.body?.id ?? ''));
+      if (r.error) return bad(reply, r.error);
+      req.log.info({ apk: r.meta }, '어드민 APK 올림');
+      return { ok: true, apk: r.meta };
+    });
 
     api.get('/programs', async () => {
       const rows = await query(`

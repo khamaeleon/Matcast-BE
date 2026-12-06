@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>맛캐스트 어드민</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
   :root{--ink:#15122E;--sub:#6B6F80;--line:#E6E7EC;--soft:#F4F5F8;--brand:#FF7A1F;--brandSoft:#FFF0E3;--brandLine:#F26A0A;--danger:#D93838;--ok:#16794C;--accent:#B84A00}
   *{box-sizing:border-box}
@@ -72,6 +73,9 @@
   .msg.info{background:var(--soft);color:var(--sub)}
   .pager{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--sub)}
   a{color:var(--accent);font-weight:700}
+  #apkQr{align-self:flex-start;background:#fff;padding:10px;border-radius:12px;border:1.5px solid var(--line)}
+  #apkQr img,#apkQr canvas{display:block}
+  progress{width:100%;height:10px;accent-color:var(--brand)}
   @media (max-width:900px){#app{grid-template-columns:1fr;grid-template-rows:auto 45vh;height:auto}#map{height:45vh;order:-1}}
 </style>
 </head>
@@ -92,6 +96,7 @@
     <div class="tabs" role="tablist">
       <button role="tab" id="tabAdd" aria-selected="true" type="button">가게 등록</button>
       <button role="tab" id="tabList" aria-selected="false" type="button">가게 목록</button>
+      <button role="tab" id="tabApk" aria-selected="false" type="button">APK 배포</button>
     </div>
 
     <!-- 가게 등록 -->
@@ -154,6 +159,28 @@
         <button class="btn small" id="addApp" type="button" style="align-self:flex-start">출연 추가</button>
         <div id="editMsg" class="msg hidden" role="status"></div>
         <button class="btn primary" type="submit">저장하기</button>
+      </form>
+    </div>
+
+    <!-- APK 배포 -->
+    <div class="pane hidden" id="paneApk" role="tabpanel" aria-labelledby="tabApk">
+      <div class="card">
+        <div class="name">테스트 앱 내려받기</div>
+        <div class="meta">이 주소를 아는 사람은 로그인 없이 받을 수 있어요(검색엔진에는 나오지 않아요). 새로 올리면 이전 파일을 바꿔요.</div>
+        <div id="apkCurrent" class="meta"></div>
+        <div id="apkLink" class="hidden" style="display:flex;flex-direction:column;gap:10px;margin-top:6px">
+          <div class="searchbar"><input id="apkUrl" readonly aria-label="다운로드 페이지 주소"><button class="btn" id="apkCopy" type="button">주소 복사</button></div>
+          <div id="apkQr"></div>
+          <div class="meta">휴대폰 카메라로 찍으면 다운로드 페이지가 열려요. <a id="apkOpen" target="_blank" rel="noopener">페이지 열기</a></div>
+        </div>
+      </div>
+      <form id="apkForm" class="card" aria-label="새 APK 올리기">
+        <div class="name">새 APK 올리기</div>
+        <label>APK 파일<input id="apkFile" type="file" accept=".apk,application/vnd.android.package-archive" required style="padding-top:9px"></label>
+        <label>버전<input id="apkVersion" placeholder="예: 1.0.0 (2)" required></label>
+        <progress id="apkProgress" max="1" value="0" class="hidden"></progress>
+        <div id="apkMsg" class="msg hidden" role="status"></div>
+        <button class="btn primary" type="submit">올리기</button>
       </form>
     </div>
   </aside>
@@ -269,16 +296,84 @@ function showOnMap(places, { focus = null, draggable = false, onDrag = null } = 
 }
 
 // ───── 탭 ─────
+const TABS = { add: ['tabAdd', 'paneAdd'], list: ['tabList', 'paneList'], apk: ['tabApk', 'paneApk'] };
 function selectTab(which) {
-  const add = which === 'add';
-  $('tabAdd').setAttribute('aria-selected', add);
-  $('tabList').setAttribute('aria-selected', !add);
-  $('paneAdd').classList.toggle('hidden', !add);
-  $('paneList').classList.toggle('hidden', add);
-  if (!add) loadList();
+  for (const [name, [tab, pane]] of Object.entries(TABS)) {
+    $(tab).setAttribute('aria-selected', name === which);
+    $(pane).classList.toggle('hidden', name !== which);
+  }
+  if (which === 'list') loadList();
+  if (which === 'apk') loadApk();
 }
 $('tabAdd').addEventListener('click', () => selectTab('add'));
 $('tabList').addEventListener('click', () => selectTab('list'));
+$('tabApk').addEventListener('click', () => selectTab('apk'));
+
+// ───── APK 배포 ─────
+const fmtMb = (n) => (n / 1024 / 1024).toFixed(1) + 'MB';
+function showApk(apk) {
+  if (!apk) {
+    $('apkCurrent').textContent = '아직 올린 APK 가 없어요.';
+    $('apkLink').classList.add('hidden');
+    return;
+  }
+  $('apkCurrent').textContent = `지금 파일: 버전 ${apk.version} · ${fmtMb(apk.size)} · ${new Date(apk.uploadedAt).toLocaleString('ko-KR')} 올림`;
+  const url = location.origin + '/download';
+  $('apkUrl').value = url;
+  $('apkOpen').href = url;
+  $('apkLink').classList.remove('hidden');
+  const box = $('apkQr');
+  if (!box.dataset.done) {
+    try {
+      new QRCode(box, { text: url, width: 180, height: 180 });
+      box.dataset.done = '1';
+    } catch {
+      box.classList.add('hidden');
+    }
+  }
+}
+async function loadApk() {
+  try { showApk((await api('/apk')).apk); } catch (err) { $('apkCurrent').textContent = err.message; }
+}
+$('apkCopy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('apkUrl').value); $('apkCopy').textContent = '복사했어요'; }
+  catch { $('apkUrl').select(); }
+});
+$('apkForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const file = $('apkFile').files[0];
+  if (!file) return;
+  const btn = $('apkForm').querySelector('button[type="submit"]');
+  const bar = $('apkProgress');
+  btn.disabled = true;
+  bar.value = 0;
+  bar.classList.remove('hidden');
+  show($('apkMsg'), '올리는 중…', 'info');
+  try {
+    const { id, chunkSize } = await api('/apk/start', { method: 'POST', body: { size: file.size, version: $('apkVersion').value.trim() } });
+    for (let offset = 0; offset < file.size; offset += chunkSize) {
+      const res = await fetch(`/admin/api/apk/chunk?id=${encodeURIComponent(id)}&offset=${offset}`, {
+        method: 'PUT',
+        headers: { 'content-type': 'application/octet-stream', authorization: `Bearer ${token}` },
+        body: file.slice(offset, offset + chunkSize),
+      });
+      if (res.status === 401) { logout(); throw new Error('다시 로그인해 주세요'); }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `요청 실패 (${res.status})`);
+      bar.value = data.received / file.size;
+      show($('apkMsg'), `올리는 중… ${fmtMb(data.received)} / ${fmtMb(file.size)}`, 'info');
+    }
+    const { apk } = await api('/apk/finish', { method: 'POST', body: { id } });
+    showApk(apk);
+    $('apkForm').reset();
+    show($('apkMsg'), '올렸어요. 다운로드 페이지에 바로 반영돼요', 'ok');
+  } catch (err) {
+    show($('apkMsg'), err.message, 'err');
+  } finally {
+    btn.disabled = false;
+    bar.classList.add('hidden');
+  }
+});
 
 const programOf = (id) => programs.find((p) => p.id === id);
 function fillProgramSelect(sel, value, short = false) {
