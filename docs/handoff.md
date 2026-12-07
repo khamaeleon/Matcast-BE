@@ -1,0 +1,53 @@
+# 인수인계 — 지금 어디까지 왔나 (2026-12-07)
+
+claude.ai 채팅(클라우드 세션)에서 하던 작업을 Claude Code(로컬)로 옮기면서 남긴 메모. 
+새 세션은 이 파일과 두 저장소의 CLAUDE.md 를 먼저 읽는다.
+
+- 저장소: Matcast-BE · Matcast-FE, 둘 다 브랜치 `mvp` (로컬: `~/IdeaProjects/matcast/`)
+- 서버: EC2 `/srv/matcast/Matcast-BE`, docker-compose(`docker-compose` 명령), nginx 뒤 `https://matcast.api.adpilot.co.kr`
+- 원격 주소가 옮겨졌다는 안내가 나온다 → `git remote set-url origin https://github.com/khamaeleon/Matcast-BE.git` (FE 도 같은 방식)
+
+## 지금 들어 있는 것
+
+**데이터(프로그램)**
+- 또간집(직접 조사 EP.105~ + 유튜브 플레이스 EP.1~104)
+- 도구마스터 TV맛집지도: 맛있는 녀석들·백반기행·생활의 달인·3대천왕·수요미식회 (`npm run fetch:dogumaster -- <id>`)
+- 유튜브 플레이스(youtubeplace.co.kr/youtubeData.json) 10개 채널: 먹을텐데·맛있겠다 Yummy·회사랑·섬마을훈태·정육왕·츄릅켠·김사원 세끼·떡볶퀸·더들리·비밀이야 (`scripts/import/youtubeplace.js`, 회차=영상, 또간집 외엔 올린 날짜 순번)
+- 추천 맛집(`my_picks`, 별 아이콘): 방송이 아닌 직접 추천. 어드민 '가게 등록'에서 프로그램 '추천 맛집', 회차 0
+- 수집 순서: fetch → `scripts/import/run.js <id>`(카카오 매칭, `.cache` 재사용) → `scripts/migrate.js`
+
+**서버 기능**: `GET /places`, 가게 상세(Google Places 사진·영업시간), 어드민 `/admin`(가게 검색·등록·목록·수정, APK 배포 탭), 공개 `/download`(APK + QR)
+
+**앱**: 지도(카카오 WebView, 클러스터, 핀 탭→이름·시트, 두 번 탭→상세), 목록(20개씩), 프로그램 탭(카드 → 회차), MY(저장·가봤어요·화이트/다크), 소개 화면, 아이콘·스플래시(ChatGPT 시안 → `scripts/make-icons.py`), `npm run build:apk` → `dist/`
+
+## 서버에서 돌리는 법 (이미지 안에 data/·.env 가 없어서)
+
+```bash
+cd /srv/matcast/Matcast-BE && git pull && docker-compose up -d --build
+V="-v $PWD/data:/app/data -v $PWD/db:/app/db"
+docker-compose run --rm $V api node scripts/import/youtubeplace.js           # 또는 dogumaster.js <id>
+docker-compose run --rm $V api node scripts/import/run.js <program id>
+docker-compose run --rm -v "$PWD/db:/app/db" api node scripts/migrate.js
+```
+
+작업 공간(클라우드)에서는 dogumaster·카카오·youtubeplace·Google·Gradle 이 막혀 있었다. 로컬 Claude Code 에서는 열려 있을 수 있다.
+
+## 확인이 남은 것
+
+- [ ] 서버: 유튜브 플레이스 수집·import·migrate 를 실제로 돌렸는지, 프로그램별 '숨김(확인 필요)' 목록 정리
+- [ ] 서버: migrate 005(어드민)·006(추천 맛집 이름) 적용 확인 — 어드민 등록·목록이 안 보이던 건 005 미적용 의심
+- [ ] 서버: 생활의 달인 날짜 수정 반영(fetch:dogumaster life_master → import → migrate)
+- [ ] 앱: 새 아이콘·스플래시는 `npx expo prebuild --clean` 후 빌드해야 보인다. 실기기 확인 아직
+- [ ] 앱: 유튜브 채널 10개는 프로그램 아이콘이 없어 첫 글자로 보인다(`src/lib/programIcons.ts` 에 추가)
+- [ ] APK: `npm run build:apk` → 어드민 'APK 배포' 탭 업로드 → `/download` 확인
+
+## 정해 둔 것 / 하지 않기로 한 것
+
+- 블루리본(bluer.co.kr)은 수집하지 않는다: 지역 검색이 유료이고, 약관 제18조가 수동 정리까지 포함한 수집을 금지. 제휴(사전 서면 허가)로만.
+- 도구마스터·유튜브 플레이스 데이터는 개인 사용 기준. 공개 출시 전 각 사이트 약관 확인.
+- 가게 위치·전화·업종은 항상 카카오 검색 결과를 쓴다(원본 사이트 좌표는 안 씀). 사이트의 소개 글·메뉴·사진은 가져오지 않는다.
+- 이미지 생성은 ChatGPT(내장 브라우저의 chatgpt.com, 사용자 구독)로. 키·비밀번호는 `.env` 에만.
+
+## 이후 할 일 후보
+
+가게 댓글(`comments`), 프로그램별 영상 링크·재생, 수요미식회 '미확인' 회차(581곳) 페이징, 또간집 색이 브랜드 주황과 겹치는 문제, 지도 '근처 방송 맛집' 띠(시안 E), 클러스터 탭 시 선택 해제.

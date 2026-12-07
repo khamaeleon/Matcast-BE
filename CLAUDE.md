@@ -2,6 +2,7 @@
 
 방송 맛집 모음집 지도 앱 [Matcast-FE](https://github.com/khamaeleon/Matcast-FE)에 가게 데이터를 내려주는 API 서버. 첫 프로그램은 유튜브 「또간집」(@STUDIO_SUZE).
 
+- 진행 상황·남은 확인: `docs/handoff.md` (클라우드 채팅에서 옮겨 올 때 쓴 인수인계)
 - 설계: `docs/superpowers/specs/2026-12-05-matcast-design.md`, 구현 계획: `docs/superpowers/plans/2026-12-05-matcast-mvp.md`
 - 구조와 스펙은 MHz-BE(khamaeleon/Mhz-BE)를 따른다: Fastify 5 + pg, ESM, `node --env-file=.env`.
 - 사용자는 한국어로 소통한다. 답변·커밋 메시지·주석은 한국어.
