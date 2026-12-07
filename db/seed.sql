@@ -27,3 +27,8 @@ insert into programs (id, name, short_name, color, channel_url, is_active, sort_
   ('dudley', '더들리', '더들리', '#6D28D9', 'https://www.youtube.com/channel/UCmJEpV4hLzGWLU5rrdOHMhQ', true, 15),
   ('bimiliya', '비밀이야', '비밀', '#475569', 'https://www.youtube.com/channel/UCaKQ7_GT0k8u_sL0nE2tgkA', true, 16)
 on conflict (id) do nothing;
+
+-- 내 맛집: 방송이 아니라 직접 고른 가게(어드민 '가게 등록'에서 프로그램을 '내 맛집'으로, 회차는 0)
+insert into programs (id, name, short_name, color, channel_url, is_active, sort_order) values
+  ('my_picks', '내 맛집', '내맛집', '#DB2777', null, true, 0)
+on conflict (id) do nothing;
