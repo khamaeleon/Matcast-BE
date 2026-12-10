@@ -18,6 +18,8 @@ claude.ai 채팅(클라우드 세션)에서 하던 작업을 Claude Code(로컬)
 
 **서버 기능**: `GET /places`, 가게 상세(Google Places 사진·영업시간), 어드민 `/admin`(가게 검색·등록·목록·수정, APK 배포 탭), 공개 `/download`(APK + QR)
 
+**어드민 디자인(2026-12-10)**: MHz 운영 어드민과 같은 다크 색상·밑줄 탭·입력창·패널 스타일 적용. 헤더에 앱과 같은 핀·방송 전파 로고를 넣고 강조색은 맛캐스트 주황(#FF7A1F), 강조색 위 글자는 잉크색(#15122E)으로 맞춤. 가게 관리는 오른쪽 지도 유지, APK 탭은 760px 기준 중앙 정렬. 로컬 브라우저 로그인·탭 전환 확인, 서버 테스트 79개 통과. 운영 배포는 아직 하지 않음.
+
 **앱**: 지도(카카오 WebView, 클러스터, 핀 탭→이름·시트, 두 번 탭→상세), 목록(20개씩), 프로그램 탭(카드 → 회차), MY(저장·가봤어요·화이트/다크), 소개 화면, 아이콘·스플래시(ChatGPT 시안 → `scripts/make-icons.py`), `npm run build:apk` → `dist/`
 
 ## 서버에서 돌리는 법 (이미지 안에 data/·.env 가 없어서)
@@ -39,9 +41,9 @@ docker-compose run --rm -v "$PWD/db:/app/db" api node scripts/migrate.js
 - [x] 서버: migrate 005·006 — 2026-12-10 `/programs` 에 '추천 맛집'(006), 어드민으로 넣은 추천 맛집 6곳이 `/places` 에 나옴(005)
 - [ ] 서버: 생활의 달인 날짜 수정 반영(fetch:dogumaster life_master → import → migrate) — 공개 API 에 방송일이 없어 밖에서는 확인 못 함. 서버 DB 에서 `episodes` 의 life_master 방송일 확인
 - [ ] 앱: 새 아이콘·스플래시는 `npx expo prebuild --clean` 후 빌드해야 보인다. 실기기 확인 아직
-- [ ] 앱: 유튜브 채널 10개는 프로그램 아이콘이 없어 첫 글자로 보인다(`src/lib/programIcons.ts` 에 추가) — 2026-12-10 기준 그대로(있는 건 추천·또간집·도구마스터 5개뿐)
+- [x] 앱: 유튜브 채널 10개 선 아이콘 추가(큰 아이콘·작은 칩용), 2026-12-10 타입 검사·테스트 61개 통과
 - [x] APK: 업로드·`/download` 동작 — 2026-12-06 올린 APK(34.9MB, 표시 버전 1.0.0)가 `/download/info` 에 있음
-- [ ] APK: 업로드된 APK 표시 버전이 1.0.0 인데 앱 `package.json`·`app.config.ts` 는 0.1.0 — 어느 쪽이 맞는지 맞추고, 새 아이콘·추천 맛집 반영한 APK 다시 올리기
+- [ ] APK: 앱·package-lock·Expo 버전 1.0.1, Android versionCode 2로 통일. 2026-12-10 clean prebuild 후 새 아이콘·스플래시·채널 아이콘을 포함한 `Matcast-FE/dist/matcast-1.0.1-release.apk` 빌드 완료. 서버 업로드·실기기 확인은 남음(기존 공개 APK 표시 1.0.0). 빌드 스크립트는 macOS 기본 Android SDK 경로 자동 탐색
 - [ ] 서버 저장소: git 에 있는 seed 는 `db/seeds/ttoganjip.sql` 하나. `data/` 도 ttoganjip·tasty_guys 둘뿐. 나머지 프로그램 seed·수집 데이터는 서버에서만 만들어져 있음 — 커밋할지(용량) 서버에만 둘지 정하기
 
 ## 정해 둔 것 / 하지 않기로 한 것
