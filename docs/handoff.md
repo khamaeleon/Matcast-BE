@@ -1,7 +1,7 @@
-# 인수인계 — 지금 어디까지 왔나 (2026-12-07)
+# 인수인계 — 지금 어디까지 왔나 (2026-12-07, 2026-12-10 확인 반영)
 
 claude.ai 채팅(클라우드 세션)에서 하던 작업을 Claude Code(로컬)로 옮기면서 남긴 메모. 
-새 세션은 이 파일과 두 저장소의 CLAUDE.md 를 먼저 읽는다.
+새 세션은 이 파일과 두 저장소의 AGENTS.md(CLAUDE.md 는 `@AGENTS.md` 한 줄)를 먼저 읽는다.
 
 - 저장소: Matcast-BE · Matcast-FE, 둘 다 브랜치 `mvp` (로컬: `~/IdeaProjects/matcast/`)
 - 서버: EC2 `/srv/matcast/Matcast-BE`, docker-compose(`docker-compose` 명령), nginx 뒤 `https://matcast.api.adpilot.co.kr`
@@ -34,12 +34,15 @@ docker-compose run --rm -v "$PWD/db:/app/db" api node scripts/migrate.js
 
 ## 확인이 남은 것
 
-- [ ] 서버: 유튜브 플레이스 수집·import·migrate 를 실제로 돌렸는지, 프로그램별 '숨김(확인 필요)' 목록 정리
-- [ ] 서버: migrate 005(어드민)·006(추천 맛집 이름) 적용 확인 — 어드민 등록·목록이 안 보이던 건 005 미적용 의심
-- [ ] 서버: 생활의 달인 날짜 수정 반영(fetch:dogumaster life_master → import → migrate)
+- [x] 서버: 유튜브 플레이스 수집·import·migrate — 2026-12-10 `/places` 에 active 가게 4010곳, 채널 10개 모두 나옴(백반 755·달인 712·맛녀 479·Yummy 434·수요 364·3대 281·또간집 252·회사랑 193·츄릅켠 171·김사원 162·훈태 151·정육왕 145·먹을텐데 113·떡볶퀸 100·더들리 83·비밀이야 82·추천 6)
+- [ ] 서버: 프로그램별 '숨김(확인 필요)' 목록 정리(어드민 또는 `overrides.json`)
+- [x] 서버: migrate 005·006 — 2026-12-10 `/programs` 에 '추천 맛집'(006), 어드민으로 넣은 추천 맛집 6곳이 `/places` 에 나옴(005)
+- [ ] 서버: 생활의 달인 날짜 수정 반영(fetch:dogumaster life_master → import → migrate) — 공개 API 에 방송일이 없어 밖에서는 확인 못 함. 서버 DB 에서 `episodes` 의 life_master 방송일 확인
 - [ ] 앱: 새 아이콘·스플래시는 `npx expo prebuild --clean` 후 빌드해야 보인다. 실기기 확인 아직
-- [ ] 앱: 유튜브 채널 10개는 프로그램 아이콘이 없어 첫 글자로 보인다(`src/lib/programIcons.ts` 에 추가)
-- [ ] APK: `npm run build:apk` → 어드민 'APK 배포' 탭 업로드 → `/download` 확인
+- [ ] 앱: 유튜브 채널 10개는 프로그램 아이콘이 없어 첫 글자로 보인다(`src/lib/programIcons.ts` 에 추가) — 2026-12-10 기준 그대로(있는 건 추천·또간집·도구마스터 5개뿐)
+- [x] APK: 업로드·`/download` 동작 — 2026-12-06 올린 APK(34.9MB, 표시 버전 1.0.0)가 `/download/info` 에 있음
+- [ ] APK: 업로드된 APK 표시 버전이 1.0.0 인데 앱 `package.json`·`app.config.ts` 는 0.1.0 — 어느 쪽이 맞는지 맞추고, 새 아이콘·추천 맛집 반영한 APK 다시 올리기
+- [ ] 서버 저장소: git 에 있는 seed 는 `db/seeds/ttoganjip.sql` 하나. `data/` 도 ttoganjip·tasty_guys 둘뿐. 나머지 프로그램 seed·수집 데이터는 서버에서만 만들어져 있음 — 커밋할지(용량) 서버에만 둘지 정하기
 
 ## 정해 둔 것 / 하지 않기로 한 것
 
