@@ -7,6 +7,7 @@ import { CHUNK_MAX } from '../download/store.js';
 import { docToPlace } from '../kakao/match.js';
 
 const PAGE_HTML = new URL('../../admin/index.html', import.meta.url);
+const LOGO_PNG = new URL('../../admin/logo.png', import.meta.url);
 const STATUSES = ['active', 'hidden', 'closed'];
 const PAGE_SIZE = 50;
 
@@ -21,6 +22,8 @@ const regionOf = (address) => (address ? address.split(/\s+/).slice(0, 2).join('
  */
 export default async function adminRoutes(app, { query, password = '', kakaoJsKey = '', searchKakao = null, apkStore = null }) {
   const html = await readFile(PAGE_HTML, 'utf8');
+  const logo = await readFile(LOGO_PNG);
+  app.get('/admin/logo.png', async (_req, reply) => reply.type('image/png').header('cache-control', 'no-cache').send(logo));
   app.get('/admin', async (_req, reply) => reply.type('text/html; charset=utf-8').header('cache-control', 'no-store').send(html));
 
   app.post('/admin/api/login', async (req, reply) => {

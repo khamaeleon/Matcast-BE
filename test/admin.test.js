@@ -47,6 +47,13 @@ test('어드민 페이지(HTML)는 누구나 열 수 있다 — 데이터는 로
   assert.match(res.body, /맛캐스트 어드민/);
 });
 
+test('어드민 로고 이미지는 로그인 없이 PNG로 제공한다', async () => {
+  const res = await app.inject({ method: 'GET', url: '/admin/logo.png' });
+  assert.equal(res.statusCode, 200);
+  assert.match(res.headers['content-type'], /image\/png/);
+  assert.equal(res.rawPayload.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+});
+
 test('비밀번호가 틀리면 로그인 거부, 토큰 없이 API 를 부르면 401', async () => {
   const bad = await app.inject({ method: 'POST', url: '/admin/api/login', payload: { password: 'nope' } });
   assert.equal(bad.statusCode, 401);

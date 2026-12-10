@@ -151,7 +151,7 @@
     .tabs{padding:0 8px}
     .search-results,#paneList{grid-column:1;grid-row:2;overflow:auto}
     #map{grid-column:1;grid-row:3;height:100%;order:initial}
-    .place-panel{grid-column:1;grid-row:3;width:380px;max-width:calc(100% - 24px);margin:12px;max-height:calc(100% - 24px);overflow:auto}
+    .place-panel{grid-column:1;grid-row:3;width:380px;max-width:calc(100% - 24px);margin:12px;max-height:60%;overflow:auto}
     .row>label{flex-basis:calc(50% - 4px)}
     #searchForm input{flex-basis:0}
     .registration .row{flex-wrap:wrap}
@@ -161,16 +161,7 @@
 </style>
 </head>
 <body>
-<header><h1><svg class="brand-logo" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#FF7A1F"/><g transform="translate(143.36 143.36) scale(6.144)" stroke="#15122E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M36 24 60 10l24 14" fill="none"/>
-      <path d="M85 26H30A22 22 0 0 0 8 48v38a22 22 0 0 0 22 22h60a22 22 0 0 0 22-22V51" fill="none"/>
-      <path d="M29 91c-6-2-8-12-3-18 0-19 13-31 31-31 19 0 31 15 31 34 6 3 6 12 0 15v13H29Z" fill="none"/>
-      <path d="M28 65c2-19 24-31 43-23 6 2 10 6 13 11-12-5-18-4-26 1-12 8-21 12-30 11Z" fill="#15122E" stroke="none"/>
-      <path d="M44 76v3m23-3v3" fill="none" stroke-width="6"/>
-      <path d="M47 89q9 15 18 0Z" fill="#15122E" stroke="none"/>
-      <path d="M24 105v-5a7 7 0 0 1 14 0v5m36 0v-5a7 7 0 0 1 14 0v5" fill="none"/>
-      <path d="M85 26a15 15 0 0 0 15 15 12 12 0 0 0 12 10" fill="none" stroke="#15122E"/>
-    </g></svg>맛캐스트 어드민</h1><button class="btn small hidden" id="logout" type="button">로그아웃</button></header>
+<header><h1><img class="brand-logo" src="/admin/logo.png" alt="" width="30" height="30">맛캐스트 어드민</h1><button class="btn small hidden" id="logout" type="button">로그아웃</button></header>
 <main>
 
 <section id="login">
@@ -381,7 +372,8 @@ function loadMap(key) {
         if (!$('map').getBoundingClientRect().width) return;
         const center = map.getCenter();
         map.relayout();
-        map.setCenter(center);
+        if ($('app').dataset.tab === 'add' && state.picked) focusPlaceOnMap(state.picked);
+        else map.setCenter(center);
       }).observe($('map'));
       resolve();
     });
@@ -390,6 +382,31 @@ function loadMap(key) {
   });
 }
 function clearMarkers() { markers.forEach((m) => m.setMap(null)); markers = []; }
+/** 선택한 가게를 상세 패널이 가리지 않는 지도 영역의 중앙에 놓는다. */
+function focusPlaceOnMap(place) {
+  if (!map || place.lat == null || place.lng == null) return;
+  const area = $('map').getBoundingClientRect();
+  if (!area.width || !area.height) return;
+  const panel = document.querySelector('.place-panel').getBoundingClientRect();
+  let x = area.width / 2;
+  let y = area.height / 2;
+  if (panel.width && panel.right > area.left && panel.left < area.right && panel.bottom > area.top && panel.top < area.bottom) {
+    const right = Math.min(area.width, Math.max(0, panel.right - area.left));
+    const bottom = Math.min(area.height, Math.max(0, panel.bottom - area.top));
+    if (area.width - right >= 96) x = (right + area.width) / 2;
+    // 좁은 화면에서는 상세 패널 아래 남는 지도 영역을 사용한다.
+    else if (area.height - bottom >= 72) y = (bottom + area.height) / 2;
+  }
+  const position = new kakao.maps.LatLng(place.lat, place.lng);
+  map.setCenter(position);
+  const projection = map.getProjection();
+  const point = projection.containerPointFromCoords(position);
+  map.setCenter(projection.coordsFromContainerPoint(new kakao.maps.Point(
+    point.x + area.width / 2 - x,
+    point.y + area.height / 2 - y,
+  )));
+}
+
 /** 가게들 표시. draggable 이면 끌어서 위치를 고칠 수 있다 */
 function showOnMap(places, { focus = null, draggable = false, onDrag = null } = {}) {
   if (!map) return;
@@ -403,7 +420,7 @@ function showOnMap(places, { focus = null, draggable = false, onDrag = null } = 
     markers.push(m);
     bounds.extend(pos);
   }
-  if (focus && focus.lat != null) { map.setLevel(3); map.setCenter(new kakao.maps.LatLng(focus.lat, focus.lng)); }
+  if (focus && focus.lat != null) { map.setLevel(3); focusPlaceOnMap(focus); }
   else if (markers.length) map.setBounds(bounds);
 }
 
