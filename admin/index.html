@@ -89,10 +89,74 @@
   progress{width:100%;height:10px;accent-color:var(--primary)}
   @media(max-width:900px){#app{grid-template-columns:1fr}#map{position:relative;top:0;height:360px;min-height:0}}
   @media(max-width:560px){header{padding:16px}main{padding:20px 12px 48px}.pane,.card{padding:16px}.row{flex-wrap:wrap}.row>label{flex-basis:calc(50% - 4px)}.searchbar{flex-wrap:wrap}.searchbar input{flex-basis:100%}#listSearch select{flex:1!important;width:auto!important}.approw{grid-template-columns:minmax(0,1fr) 70px auto auto}.approw>input:nth-child(3){grid-column:1/-1;grid-row:2}.tabs button{padding:10px 12px}#map{height:300px}}
+  /* 검색 결과·선택한 가게·지도를 나란히 두는 검색 화면 */
+  main{max-width:none;padding:0}
+  #app{grid-template-columns:320px 380px minmax(0,1fr);grid-template-rows:58px minmax(0,1fr);gap:0;align-items:stretch;height:calc(100dvh - 67px);min-height:580px}
+  #app>aside{display:contents}
+  .tabs{grid-column:1/-1;grid-row:1;margin:0;padding:0 20px;align-items:center;background:var(--bg)}
+  .tabs button{height:58px}
+  #paneAdd{display:contents}
+  .search-results,.place-panel{min-width:0;overflow:auto;background:var(--surface);border-top:1px solid var(--border);border-right:1px solid var(--border)}
+  .search-results{grid-column:1;grid-row:2}
+  .search-head{position:sticky;top:0;z-index:1;background:var(--surface);padding:20px 16px 14px;border-bottom:1px solid var(--border)}
+  #searchForm{flex-wrap:nowrap;border:1px solid var(--primary);border-radius:10px;padding:4px;background:var(--surface2);gap:4px}
+  #searchForm input{flex:1;min-width:0;border:0;background:none;padding:8px;font-size:14px}
+  #searchForm input:focus{outline:none}
+  #searchForm:focus-within{outline:2px solid var(--primary);outline-offset:2px}
+  #searchForm .btn{padding:8px 12px;min-height:38px}
+  #searchCount{margin-top:12px}
+  #searchMsg{margin:14px 16px}
+  #hits{gap:0}
+  #hits .hit{border:0;border-bottom:1px solid var(--border);border-radius:0;padding:20px 16px;background:transparent;gap:9px;position:relative;white-space:normal}
+  #hits .hit.on{background:var(--brandSoft);box-shadow:inset 3px 0 var(--primary)}
+  #hits .hit:hover{background:var(--surface2)}
+  #hits .hit .name{font-size:16px;color:var(--primary);overflow-wrap:anywhere}
+  .result-top{display:flex;align-items:flex-start;gap:10px}
+  .result-number{display:flex;align-items:center;justify-content:center;width:26px;height:26px;flex:none;background:var(--surface2);border-radius:8px;font-size:12px;font-weight:700}
+  .hit.on .result-number{background:var(--primary);color:var(--onPrimary)}
+  .result-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+  .result-action{font-size:12px;color:var(--sub)}
+  .place-panel{grid-column:2;grid-row:2}
+  .detail-toolbar{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding:12px 20px;font-size:13px;color:var(--sub)}
+  #addForm{padding:0;border:0;border-radius:0;gap:0}
+  #addPlace{padding:24px 20px 20px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:14px}
+  #addPlace h2{font-size:23px;line-height:1.35;letter-spacing:-.04em;margin:0;overflow-wrap:anywhere}
+  .place-category{font-size:13px;color:var(--primary)}
+  .place-facts{display:flex;flex-direction:column;gap:12px;margin:0}
+  .place-facts>div{display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px;font-size:13px}
+  .place-facts dt{color:var(--sub)}
+  .place-facts dd{margin:0;overflow-wrap:anywhere}
+  .place-link{display:block;text-align:center;text-decoration:none}
+  .registration{padding:20px;display:flex;flex-direction:column;gap:16px}
+  .registration .sec{margin:0;font-size:16px}
+  .registration .row{align-items:flex-start}
+  .registration .row>label{flex:1}
+  .save-place{position:sticky;bottom:-20px;padding:14px 0 20px;background:var(--surface);margin-bottom:-20px}
+  .save-place .btn{width:100%}
+  .empty-place{min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:32px 24px;color:var(--sub)}
+  .empty-place b{color:var(--text);font-size:16px}
+  .empty-symbol{font-size:28px;color:var(--primary);margin-bottom:8px}
+  #paneList{grid-column:1/3;grid-row:2;overflow:auto;border-radius:0;border-right:1px solid var(--border)}
+  #map{grid-column:3;grid-row:2;position:relative;top:0;height:100%;min-height:0;border-radius:0;border:0;border-top:1px solid var(--border)}
+  #app[data-tab="apk"]{height:auto;min-height:0;padding:0 16px 60px;max-width:760px}
+  #app[data-tab="apk"] .tabs{padding:0;margin-bottom:20px}
+  #login{margin:12vh auto 0}
+  @media(min-width:1600px){#app{grid-template-columns:360px 420px minmax(0,1fr)}}
+  @media(max-width:1100px) and (min-width:761px){#app{grid-template-columns:280px minmax(0,1fr);grid-template-rows:58px minmax(420px,1fr) 320px;height:auto}.place-panel{grid-column:2}.search-results{max-height:700px}.place-panel{max-height:700px}#map{grid-column:1/-1;grid-row:3;height:320px}#paneList{max-height:700px}}
+  @media(max-width:760px){#app{display:flex;flex-direction:column;height:auto;min-height:0}.tabs{padding:0 12px;flex:none}#paneAdd{display:contents}.search-results{max-height:440px;overflow:auto}.place-panel{overflow:visible}.place-panel:has(#addForm.hidden){display:none}#map{height:320px;flex:none;order:3}.row>label{flex-basis:calc(50% - 4px)}#searchForm input{flex-basis:0}#paneList{overflow:visible}.registration .row{flex-wrap:wrap}.save-place{position:static}.search-head{padding:16px}.empty-place{min-height:180px}#app[data-tab="apk"]{display:block}}
 </style>
 </head>
 <body>
-<header><h1><svg class="brand-logo" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#FF7A1F"/><g transform="translate(512.0 390.9818181818182) scale(4.654545454545454)"><path d="M -36.02 17.39 A 40 40 0 1 1 36.02 17.39 L 0 92 Z M -29 0 A 29 29 0 1 0 29 0 A 29 29 0 1 0 -29 0 Z" fill="#15122E" fill-rule="evenodd"/><circle cx="0" cy="12" r="5.5" fill="#15122E"/><path d="M -10.40 2.63 A 14 14 0 0 1 10.40 2.63" stroke="#15122E" stroke-width="6.5" stroke-linecap="round" fill="none"/><path d="M -17.46 -3.72 A 23.5 23.5 0 0 1 17.46 -3.72" stroke="#15122E" stroke-width="6.5" stroke-linecap="round" fill="none"/></g></svg>맛캐스트 어드민</h1><button class="btn small hidden" id="logout" type="button">로그아웃</button></header>
+<header><h1><svg class="brand-logo" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#FF7A1F"/><g transform="translate(143.36 143.36) scale(6.144)" stroke="#15122E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M36 24 60 10l24 14" fill="none"/>
+      <path d="M85 26H30A22 22 0 0 0 8 48v38a22 22 0 0 0 22 22h60a22 22 0 0 0 22-22V51" fill="none"/>
+      <path d="M29 91c-6-2-8-12-3-18 0-19 13-31 31-31 19 0 31 15 31 34 6 3 6 12 0 15v13H29Z" fill="none"/>
+      <path d="M28 65c2-19 24-31 43-23 6 2 10 6 13 11-12-5-18-4-26 1-12 8-21 12-30 11Z" fill="#15122E" stroke="none"/>
+      <path d="M44 76v3m23-3v3" fill="none" stroke-width="6"/>
+      <path d="M47 89q9 15 18 0Z" fill="#15122E" stroke="none"/>
+      <path d="M24 105v-5a7 7 0 0 1 14 0v5m36 0v-5a7 7 0 0 1 14 0v5" fill="none"/>
+      <path d="M85 26a15 15 0 0 0 15 15 12 12 0 0 0 12 10" fill="none" stroke="#15122E"/>
+    </g></svg>맛캐스트 어드민</h1><button class="btn small hidden" id="logout" type="button">로그아웃</button></header>
 <main>
 
 <section id="login">
@@ -115,14 +179,23 @@
 
     <!-- 가게 등록 -->
     <div class="pane" id="paneAdd" role="tabpanel" aria-labelledby="tabAdd">
+      <section class="search-results" aria-label="가게 검색 결과">
+      <div class="search-head">
       <form class="searchbar" id="searchForm">
-        <input id="q" placeholder="가게 이름 (지역을 같이 쓰면 더 정확해요)" aria-label="가게 이름 검색">
+        <input id="q" placeholder="지역 또는 가게 이름 검색" aria-label="가게 이름 검색">
         <button class="btn primary" type="submit">검색</button>
       </form>
+      <div id="searchCount" class="meta" role="status">지역과 가게 이름을 함께 입력해 보세요.</div>
+      </div>
       <div id="searchMsg" class="msg hidden" role="status"></div>
       <div id="hits" class="list"></div>
+      </section>
+      <section class="place-panel" aria-label="선택한 가게">
+        <div class="detail-toolbar"><span>가게 정보 · 방송 등록</span><button id="closePlace" class="btn small" type="button" aria-label="선택한 가게 닫기">닫기 ×</button></div>
+        <div id="placeEmpty" class="empty-place"><span class="empty-symbol" aria-hidden="true">⌖</span><b>등록할 가게를 선택해 주세요</b><span>왼쪽 검색 결과를 누르면<br>가게 정보와 방송 등록 폼이 열려요.</span></div>
       <form id="addForm" class="card hidden" aria-label="가게 등록">
         <div id="addPlace"></div>
+        <div class="registration">
         <div id="addNotice" class="msg info hidden"></div>
         <div class="sec">어느 방송에 나왔나요</div>
         <div class="row">
@@ -138,8 +211,10 @@
           <label class="check" style="align-self:end;height:44px"><input id="aWin" type="checkbox">1등(또간집 등)</label>
         </div>
         <div id="addMsg" class="msg hidden" role="status"></div>
-        <button class="btn primary" type="submit">등록하기</button>
+        <div class="save-place"><button class="btn primary" type="submit">방송 출연 등록하기</button></div>
+        </div>
       </form>
+      </section>
     </div>
 
     <!-- 가게 목록 -->
@@ -288,6 +363,12 @@ function loadMap(key) {
     s.src = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${encodeURIComponent(key)}&autoload=false`;
     s.onload = () => kakao.maps.load(() => {
       map = new kakao.maps.Map($('map'), { center: new kakao.maps.LatLng(37.5663, 126.9779), level: 7 });
+      new ResizeObserver(() => {
+        if (!$('map').getBoundingClientRect().width) return;
+        const center = map.getCenter();
+        map.relayout();
+        map.setCenter(center);
+      }).observe($('map'));
       resolve();
     });
     s.onerror = () => { $('map').replaceChildren(h('div', { class: 'mapmsg' }, '카카오 지도를 불러오지 못했어요(키·등록 도메인 확인)')); resolve(); };
@@ -321,6 +402,7 @@ function selectTab(which) {
     $(tab).setAttribute('aria-selected', name === which);
     $(pane).classList.toggle('hidden', name !== which);
   }
+  if (which === 'add') showOnMap(state.picked ? [state.picked] : searchHits, { focus: state.picked });
   if (which === 'list') loadList();
   if (which === 'apk') loadApk();
 }
@@ -400,40 +482,66 @@ function fillProgramSelect(sel, value, short = false) {
 }
 
 // ───── 가게 등록 ─────
+let searchRequest = 0;
+let searchHits = [];
+function closePlace() {
+  state.picked = null;
+  hide($('addForm'));
+  $('placeEmpty').classList.remove('hidden');
+  document.querySelectorAll('#hits .hit').forEach((c) => { c.classList.remove('on'); c.setAttribute('aria-pressed', 'false'); });
+  showOnMap(searchHits);
+}
+$('closePlace').addEventListener('click', closePlace);
 $('searchForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const q = $('q').value.trim();
   if (!q) return;
-  hide($('addForm'));
+  const request = ++searchRequest;
+  searchHits = [];
+  closePlace();
+  $('hits').replaceChildren();
+  $('searchCount').textContent = '검색 중';
   show($('searchMsg'), '찾는 중…', 'info');
   try {
     const hits = await api(`/search?q=${encodeURIComponent(q)}`);
+    if (request !== searchRequest) return;
+    searchHits = hits;
+    $('searchCount').textContent = `“${q}” 검색 결과 ${hits.length}곳`;
     if (!hits.length) show($('searchMsg'), '카카오에서 찾지 못했어요. 지역이나 다른 이름으로 다시 찾아보세요', 'info');
     else hide($('searchMsg'));
-    $('hits').replaceChildren(...hits.map((p) => h('button', { type: 'button', class: 'card hit', onclick: (ev) => pick(p, ev.currentTarget) },
-      h('div', {}, h('span', { class: 'name' }, p.name), p.registeredId ? h('span', { class: 'tag reg' }, '등록됨') : null),
-      h('div', { class: 'meta' }, p.address || ''),
-      h('div', { class: 'meta' }, (p.category || '').split(' > ').slice(-1)[0], p.phone ? `  ${p.phone}` : ''))));
+    $('hits').replaceChildren(...hits.map((p, index) => h('button', { type: 'button', class: 'card hit', 'aria-pressed': 'false', onclick: (ev) => pick(p, ev.currentTarget) },
+      h('div', { class: 'result-top' }, h('span', { class: 'result-number' }, index + 1),
+        h('div', { class: 'result-info' }, h('div', {}, h('span', { class: 'name' }, p.name), p.registeredId ? h('span', { class: 'tag reg' }, '등록됨') : null),
+          h('div', { class: 'meta' }, (p.category || '').split(' > ').slice(-1)[0] || '업종 정보 없음'),
+          h('div', { class: 'meta' }, p.address || '주소 정보 없음'),
+          p.phone ? h('div', { class: 'meta' }, p.phone) : null,
+          h('span', { class: 'result-action' }, '가게 정보 · 방송 등록 →'))))));
     showOnMap(hits);
   } catch (err) {
+    if (request !== searchRequest) return;
+    $('searchCount').textContent = '검색 결과를 불러오지 못했어요';
     show($('searchMsg'), err.message, 'err');
   }
 });
 
 function pick(p, btn) {
   state.picked = p;
-  document.querySelectorAll('#hits .card').forEach((c) => c.classList.toggle('on', c === btn));
-  $('addPlace').replaceChildren(
-    h('div', { class: 'name' }, p.name),
-    h('div', { class: 'meta' }, p.address || ''),
-    h('div', { class: 'meta' }, (p.category || '').split(' > ').slice(-1)[0], p.phone ? `  ${p.phone}` : '', '  ',
-      p.kakaoUrl ? h('a', { href: p.kakaoUrl, target: '_blank', rel: 'noopener' }, '카카오맵에서 보기') : null));
+  document.querySelectorAll('#hits .hit').forEach((c) => { c.classList.toggle('on', c === btn); c.setAttribute('aria-pressed', String(c === btn)); });
+  $('addPlace').replaceChildren(...[
+    h('div', { class: 'place-category' }, (p.category || '').split(' > ').slice(-1)[0] || '가게 정보'),
+    h('h2', {}, p.name),
+    h('dl', { class: 'place-facts' },
+      h('div', {}, h('dt', {}, '주소'), h('dd', {}, p.address || '주소 정보 없음')),
+      h('div', {}, h('dt', {}, '전화'), h('dd', {}, p.phone || '전화번호 정보 없음'))),
+    p.kakaoUrl ? h('a', { class: 'btn place-link', href: p.kakaoUrl, target: '_blank', rel: 'noopener' }, '카카오맵에서 보기 ↗') : null].filter(Boolean));
   $('aRegion').value = (p.address || '').split(/\s+/).slice(0, 2).join(' ');
   const notice = $('addNotice');
   if (p.registeredId) { notice.textContent = '이미 등록된 가게예요. 등록하면 아래 방송 출연이 이 가게에 더해져요.'; notice.classList.remove('hidden'); }
   else hide(notice);
   hide($('addMsg'));
+  hide($('placeEmpty'));
   $('addForm').classList.remove('hidden');
+  $('addForm').closest('.place-panel').scrollTop = 0;
   showOnMap([p], { focus: p });
 }
 
