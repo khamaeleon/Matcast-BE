@@ -205,7 +205,7 @@
   <div class="bar">
     <strong>앱 미리보기<small>웹 버전 · 실제 앱과 같은 데이터</small></strong>
     <button class="btn" id="previewReload" type="button">새로고침</button>
-    <a class="btn" id="previewOpen" href="/web/" target="_blank" rel="noopener">새 창</a>
+    <a class="btn" id="previewOpen" target="_blank" rel="noopener">새 창</a>
   </div>
   <div class="phone"><iframe id="previewFrame" title="맛캐스트 앱 미리보기" allow="geolocation"></iframe></div>
 </aside>
@@ -419,10 +419,20 @@ function logout() {
 $('logout').addEventListener('click', logout);
 
 // ───── 앱 미리보기 (오른쪽 휴대폰) ─────
-// 웹 버전은 같은 서버의 /web(Matcast-FE 웹 컨테이너). ?preview=1 은 소개 화면·위치 권한을 건너뛴다.
+// 웹 버전 주소는 서버 설정(/config 의 webAppUrl, 기본 https://matcast.adpilot.co.kr). ?preview=1 은 소개 화면·위치 권한을 건너뛴다.
 // 어드민에서 저장한 값은 실제 앱과 같은 시점(서버 캐시 최대 5분)에 보인다.
-const PREVIEW_URL = '/web/?preview=1';
-$('previewReload').addEventListener('click', () => { $('previewFrame').src = 'about:blank'; requestAnimationFrame(() => { $('previewFrame').src = PREVIEW_URL; }); });
+let previewUrl = '';
+function setPreviewUrl(base) {
+  try {
+    const url = new URL(base);
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') return;
+    url.searchParams.set('preview', '1');
+    previewUrl = url.href;
+    $('previewOpen').href = base;
+    if (!$('previewFrame').src) $('previewFrame').src = previewUrl;
+  } catch {}
+}
+$('previewReload').addEventListener('click', () => { if (!previewUrl) return; $('previewFrame').src = 'about:blank'; requestAnimationFrame(() => { $('previewFrame').src = previewUrl; }); });
 $('previewToggle').addEventListener('click', () => {
   const open = document.body.classList.toggle('pv-open');
   $('previewToggle').setAttribute('aria-expanded', String(open));
@@ -437,7 +447,7 @@ async function start() {
     $('logout').classList.remove('hidden');
     $('sidebar').classList.remove('hidden');
     $('preview').classList.remove('hidden');
-    if (!$('previewFrame').src) $('previewFrame').src = PREVIEW_URL;
+    setPreviewUrl(cfg.webAppUrl);
     document.body.classList.add('authed');
     fillProgramSelect($('aProgram'));
     renderChips();

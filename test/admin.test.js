@@ -75,6 +75,7 @@ test('어드민 비밀번호를 설정하지 않으면 로그인 자체가 막�
 test('로그인하면 지도용 카카오 JS 키와 프로그램 목록을 준다', async () => {
   const cfg = await api('GET', '/config');
   assert.equal(cfg.json().kakaoJsKey, 'js-key');
+  assert.equal(cfg.json().webAppUrl, 'https://matcast.adpilot.co.kr'); // 오른쪽 휴대폰 미리보기
   const programs = (await api('GET', '/programs')).json();
   assert.ok(programs.some((p) => p.id === 'ttoganjip' && p.name === '또간집'));
 });

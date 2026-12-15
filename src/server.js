@@ -12,6 +12,7 @@ const app = buildApp({
   admin: {
     password: process.env.ADMIN_PASSWORD?.trim() ?? '',
     kakaoJsKey: process.env.KAKAO_JS_KEY?.trim() ?? '',
+    webAppUrl: process.env.WEB_APP_URL?.trim() || undefined,
     searchKakao: kakaoRestKey ? (q) => searchKakao(q, { key: kakaoRestKey }) : null,
   },
   logger: { level: process.env.LOG_LEVEL ?? 'info' },

@@ -90,3 +90,7 @@ MHz 운영 어드민(`mhz.api.adpilot.co.kr/admin`)의 현재 틀에 맞춰 위�
 ## 앱 웹 버전 + 어드민 휴대폰 미리보기 (2026-12-15)
 
 FE 를 Expo 웹으로 빌드(`react-native-web`·`@expo/metro-runtime` 추가)해 `https://matcast.api.adpilot.co.kr/web/` 로 서비스하도록 FE `Dockerfile`·`docker-compose.yml`(127.0.0.1:4111)·`deploy/nginx-web.conf`, BE `deploy/nginx-matcast.conf` 의 `/web/` 프록시를 추가. 웹 지도는 `KakaoMapFrame`(srcdoc iframe), API 는 같은 서버, `?preview=1` 은 소개·위치 권한 생략. 어드민 오른쪽 420px 에 휴대폰 틀(새로고침·새 창), 1280px 이하에서는 상단 '앱 미리보기' 버튼으로 여닫는 서랍. 로컬에서 웹 빌드·미리보기 표시·같은 서버 API 호출 확인, FE 테스트 87·BE 85 통과. 로컬 도메인은 카카오 키에 없어 지도는 운영 배포 후 확인 필요. 운영 배포는 하지 않음.
+
+## 웹 버전 주소 변경 (2026-12-15)
+
+웹을 `https://matcast.adpilot.co.kr/` 도메인 루트에서 서비스(사용자 배포). `/web` 기준으로 빌드된 번들이라 스크립트가 index.html 로 돌아와 빈 화면이었다 → FE 웹 빌드 기본을 루트 경로 + API 서버 주소로 바꾸고(`WEB_BASE_URL`·`WEB_API_URL` 로 변경 가능), 호스트 nginx 설정 `Matcast-FE/deploy/nginx-matcast-web.conf` 추가. BE 는 공개 API 에 `access-control-allow-origin: *`(어드민·download 제외, MHz-BE 와 같음), 어드민 미리보기 주소는 `/admin/api/config` 의 `webAppUrl`(`.env` `WEB_APP_URL`, 기본 위 주소). API 도메인의 `/web` 프록시는 뺐다. 카카오 [플랫폼 > Web] 에 `https://matcast.adpilot.co.kr` 등록 필요.

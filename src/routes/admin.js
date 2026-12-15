@@ -11,6 +11,8 @@ const PAGE_HTML = new URL('../../admin/index.html', import.meta.url);
 const LOGO_PNG = new URL('../../admin/logo.png', import.meta.url);
 const STATUSES = ['active', 'hidden', 'closed'];
 const PAGE_SIZE = 50;
+/** 어드민 오른쪽 휴대폰 미리보기에 띄울 앱 웹 버전(Matcast-FE 웹 컨테이너). .env WEB_APP_URL 로 바꾼다 */
+export const DEFAULT_WEB_APP_URL = 'https://matcast.adpilot.co.kr';
 
 const bad = (reply, message) => reply.code(400).send({ error: message });
 const text = (v) => (typeof v === 'string' && v.trim() ? v.trim() : null);
@@ -19,9 +21,9 @@ const num = (v) => (v === null || v === undefined || v === '' ? null : Number(v)
 const regionOf = (address) => (address ? address.split(/\s+/).slice(0, 2).join(' ') : null);
 
 /**
- * @param {{ query: Function, password?: string, kakaoJsKey?: string, searchKakao?: (q: string) => Promise<object[]>, hubs?: string[] }} opts
+ * @param {{ query: Function, password?: string, kakaoJsKey?: string, webAppUrl?: string, searchKakao?: (q: string) => Promise<object[]>, hubs?: string[] }} opts
  */
-export default async function adminRoutes(app, { query, password = '', kakaoJsKey = '', searchKakao = null, apkStore = null, hubs = hubOrigins(process.env.ADMIN_HUB_ORIGINS) }) {
+export default async function adminRoutes(app, { query, password = '', kakaoJsKey = '', webAppUrl = DEFAULT_WEB_APP_URL, searchKakao = null, apkStore = null, hubs = hubOrigins(process.env.ADMIN_HUB_ORIGINS) }) {
   const html = await readFile(PAGE_HTML, 'utf8');
   const logo = await readFile(LOGO_PNG);
   app.get('/admin/logo.png', async (_req, reply) => reply.type('image/png').header('cache-control', 'no-cache').send(logo));
@@ -44,7 +46,7 @@ export default async function adminRoutes(app, { query, password = '', kakaoJsKe
       if (!tokenOk(password, token)) return reply.code(401).send({ error: '다시 로그인해 주세요' });
     });
 
-    api.get('/config', async () => ({ kakaoJsKey }));
+    api.get('/config', async () => ({ kakaoJsKey, webAppUrl }));
 
     // ───── 테스트 APK 배포 (조각 업로드 — 앞단 nginx 기본 1MB 요청 제한 때문) ─────
     api.addContentTypeParser('application/octet-stream', { parseAs: 'buffer', bodyLimit: CHUNK_MAX + 1024 }, (_req, body, done) => done(null, body));

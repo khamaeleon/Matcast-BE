@@ -15,6 +15,11 @@ import publicRoutes from './routes/public.js';
 export function buildApp({ query, google = null, admin = {}, apkDir, logger = false }) {
   const apkStore = createApkStore(apkDir);
   const app = Fastify({ logger });
+  // 공개 API(/places, /programs, /photos …)는 앱 웹 버전(https://matcast.adpilot.co.kr — 다른 도메인)에서도 부른다.
+  // 누구나 읽는 데이터라 MHz-BE 처럼 모든 곳에 열어 둔다. 어드민(/admin)·APK(/download)는 제외
+  app.addHook('onSend', async (req, reply) => {
+    if (!/^\/(admin|download)(\/|$|\?)/.test(req.url)) reply.header('access-control-allow-origin', '*');
+  });
   app.register(publicRoutes, { query });
   app.register(detailsRoutes, { query, google });
   app.register(adminRoutes, { query, ...admin, apkStore });

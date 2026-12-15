@@ -45,6 +45,15 @@ test('GET /health', async () => {
   assert.deepEqual(res.json(), { ok: true });
 });
 
+test('공개 API 는 앱 웹 버전(다른 도메인)에서 부를 수 있고, 어드민·APK 는 아니다', async () => {
+  for (const url of ['/places', '/programs', '/health']) {
+    assert.equal((await app.inject(url)).headers['access-control-allow-origin'], '*', url);
+  }
+  for (const url of ['/admin', '/admin/api/config', '/download/info']) {
+    assert.equal((await app.inject(url)).headers['access-control-allow-origin'], undefined, url);
+  }
+});
+
 test('GET /places 는 active 가게만, 정해진 필드로 내려준다', async () => {
   const res = await app.inject('/places');
   assert.equal(res.statusCode, 200);
