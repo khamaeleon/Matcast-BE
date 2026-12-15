@@ -12,7 +12,7 @@
     --bg:#0e0e12;--surface:#1a1a21;--surface2:#23232c;--border:#2f2f3a;
     --text:#f2f2f5;--sub:#9a9aa8;--primary:#FF7A1F;--onPrimary:#15122E;--ok:#3ddc97;--err:#ff6b6b;
     --brandSoft:rgba(255,122,31,.1);
-    --top:56px;--side:220px;
+    --top:56px;--side:220px;--pv:420px;
     color-scheme:dark;
   }
   *{box-sizing:border-box}
@@ -40,9 +40,21 @@
   #sidebar .subnav button:hover{color:var(--text)}
   #sidebar .subnav button[aria-selected="true"]{color:var(--primary);font-weight:700}
 
+  .head-actions{display:flex;align-items:center;gap:8px}
+  #previewToggle{display:none}
+
+  /* ---------- 오른쪽 휴대폰 미리보기: 앱 웹 버전(/web)을 그대로 띄운다 ---------- */
+  #preview{position:fixed;top:var(--top);right:0;bottom:0;width:var(--pv);padding:16px 20px;border-left:1px solid var(--border);background:var(--bg);display:flex;flex-direction:column;align-items:center;gap:12px;z-index:10}
+  #preview .bar{width:100%;max-width:380px;display:flex;align-items:center;gap:6px}
+  #preview .bar strong{font-size:14px;flex:1;min-width:0}
+  #preview .bar small{display:block;color:var(--sub);font-weight:400;font-size:12px}
+  #preview .bar .btn{min-height:30px;padding:5px 10px;font-size:12px;text-decoration:none;display:inline-flex;align-items:center}
+  #preview .phone{width:min(360px,calc((100dvh - var(--top) - 96px) * 390 / 844));aspect-ratio:390/844;border:10px solid #000;border-radius:44px;overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--border),0 20px 50px rgba(0,0,0,.5)}
+  #preview iframe{width:100%;height:100%;border:0;display:block;background:#FFF7EC}
+
   /* ---------- 본문 ---------- */
   main{max-width:760px;margin:0 auto;padding:24px 16px 80px}
-  body.authed main{max-width:none;margin:0 0 0 var(--side);padding:0}
+  body.authed main{max-width:none;margin:0 var(--pv) 0 var(--side);padding:0}
   #login{max-width:360px;margin:12vh auto 0;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px}
   #login h2{font-size:16px;margin:0 0 4px}
   #login form{display:flex;flex-direction:column;gap:12px}
@@ -157,6 +169,13 @@
   #apkQr img,#apkQr canvas{display:block}
   progress{width:100%;height:10px;accent-color:var(--primary)}
 
+  /* 좁은 창: 미리보기는 상단 '앱 미리보기' 버튼으로 여닫는 오른쪽 서랍 */
+  @media(max-width:1280px){
+    body.authed main{margin-right:0}
+    body.authed #previewToggle{display:inline-flex}
+    #preview{box-shadow:-16px 0 40px rgba(0,0,0,.5);z-index:15}
+    body:not(.pv-open) #preview{display:none}
+  }
   @media(max-width:1000px){#app{grid-template-columns:290px minmax(0,1fr)}}
   /* 좁은 창: 왼쪽 메뉴를 위쪽 가로 줄로, 목록 아래 지도 */
   @media(max-width:760px){
@@ -172,6 +191,7 @@
     #map,.place-panel{grid-column:1;grid-row:2}
     .place-panel{max-width:calc(100% - 24px);margin:12px;max-height:60%}
     #app[data-tab="ads"],#app[data-tab="apk"]{padding:20px 16px 60px}
+    #preview{width:100%;border-left:0}
     .row{flex-wrap:wrap}
     .row>label{flex-basis:calc(50% - 4px)}
     .section,.card{padding:16px}
@@ -179,7 +199,16 @@
 </style>
 </head>
 <body>
-<header><h1><img class="brand-logo" src="/admin/logo.png" alt="" width="26" height="26">맛캐스트 어드민</h1><button class="btn hidden" id="logout" type="button">로그아웃</button></header>
+<header><h1><img class="brand-logo" src="/admin/logo.png" alt="" width="26" height="26">맛캐스트 어드민</h1><div class="head-actions"><button class="btn" id="previewToggle" type="button" aria-controls="preview" aria-expanded="false">앱 미리보기</button><button class="btn hidden" id="logout" type="button">로그아웃</button></div></header>
+
+<aside id="preview" class="hidden" aria-label="앱 미리보기">
+  <div class="bar">
+    <strong>앱 미리보기<small>웹 버전 · 실제 앱과 같은 데이터</small></strong>
+    <button class="btn" id="previewReload" type="button">새로고침</button>
+    <a class="btn" id="previewOpen" href="/web/" target="_blank" rel="noopener">새 창</a>
+  </div>
+  <div class="phone"><iframe id="previewFrame" title="맛캐스트 앱 미리보기" allow="geolocation"></iframe></div>
+</aside>
 
 <aside id="sidebar" class="hidden" aria-label="메뉴">
   <div class="label">메뉴</div>
@@ -383,10 +412,21 @@ function logout() {
   $('app').classList.add('hidden');
   $('logout').classList.add('hidden');
   $('sidebar').classList.add('hidden');
+  $('preview').classList.add('hidden');
   document.body.classList.remove('authed');
   $('login').classList.remove('hidden');
 }
 $('logout').addEventListener('click', logout);
+
+// ───── 앱 미리보기 (오른쪽 휴대폰) ─────
+// 웹 버전은 같은 서버의 /web(Matcast-FE 웹 컨테이너). ?preview=1 은 소개 화면·위치 권한을 건너뛴다.
+// 어드민에서 저장한 값은 실제 앱과 같은 시점(서버 캐시 최대 5분)에 보인다.
+const PREVIEW_URL = '/web/?preview=1';
+$('previewReload').addEventListener('click', () => { $('previewFrame').src = 'about:blank'; requestAnimationFrame(() => { $('previewFrame').src = PREVIEW_URL; }); });
+$('previewToggle').addEventListener('click', () => {
+  const open = document.body.classList.toggle('pv-open');
+  $('previewToggle').setAttribute('aria-expanded', String(open));
+});
 
 async function start() {
   try {
@@ -396,6 +436,8 @@ async function start() {
     $('app').classList.remove('hidden');
     $('logout').classList.remove('hidden');
     $('sidebar').classList.remove('hidden');
+    $('preview').classList.remove('hidden');
+    if (!$('previewFrame').src) $('previewFrame').src = PREVIEW_URL;
     document.body.classList.add('authed');
     fillProgramSelect($('aProgram'));
     renderChips();

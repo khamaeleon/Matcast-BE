@@ -86,3 +86,7 @@ MHz 운영 어드민(`mhz.api.adpilot.co.kr/admin`)의 현재 틀에 맞춰 위�
 ## 통합 어드민 허브 (2026-12-15)
 
 여러 앱 어드민을 한 화면에서 쓰려고 새 저장소 `~/IdeaProjects/admin-hub`(정적 페이지, 원격 아직 없음)를 만들었다. `admin.adpilot.co.kr` 에서 왼쪽 앱 목록 + 오른쪽 iframe 으로 각 앱의 `/admin` 을 그대로 띄운다(로그인은 앱마다). 맛캐스트 `/admin` 은 `frame-ancestors 'self' <허브>` CSP 를 보낸다(`src/admin/hub.js`, `.env` `ADMIN_HUB_ORIGINS`, 기본 `https://admin.adpilot.co.kr`). MHz-BE 도 같은 방식으로 `/admin` 만 허브 허용(x-frame-options 제외). 남은 것: DNS·ACM 인증서(`*.api` 인증서는 `admin.adpilot.co.kr` 를 덮지 않음)·ALB 규칙·EC2 nginx(`deploy/nginx-admin.conf`), MHz·맛캐스트 재배포.
+
+## 앱 웹 버전 + 어드민 휴대폰 미리보기 (2026-12-15)
+
+FE 를 Expo 웹으로 빌드(`react-native-web`·`@expo/metro-runtime` 추가)해 `https://matcast.api.adpilot.co.kr/web/` 로 서비스하도록 FE `Dockerfile`·`docker-compose.yml`(127.0.0.1:4111)·`deploy/nginx-web.conf`, BE `deploy/nginx-matcast.conf` 의 `/web/` 프록시를 추가. 웹 지도는 `KakaoMapFrame`(srcdoc iframe), API 는 같은 서버, `?preview=1` 은 소개·위치 권한 생략. 어드민 오른쪽 420px 에 휴대폰 틀(새로고침·새 창), 1280px 이하에서는 상단 '앱 미리보기' 버튼으로 여닫는 서랍. 로컬에서 웹 빌드·미리보기 표시·같은 서버 API 호출 확인, FE 테스트 87·BE 85 통과. 로컬 도메인은 카카오 키에 없어 지도는 운영 배포 후 확인 필요. 운영 배포는 하지 않음.
