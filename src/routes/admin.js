@@ -3,6 +3,7 @@
 import { readFile } from 'node:fs/promises';
 
 import { createToken, passwordOk, tokenOk } from '../admin/auth.js';
+import { frameAncestors, hubOrigins } from '../admin/hub.js';
 import { CHUNK_MAX } from '../download/store.js';
 import { docToPlace } from '../kakao/match.js';
 
@@ -18,13 +19,14 @@ const num = (v) => (v === null || v === undefined || v === '' ? null : Number(v)
 const regionOf = (address) => (address ? address.split(/\s+/).slice(0, 2).join(' ') : null);
 
 /**
- * @param {{ query: Function, password?: string, kakaoJsKey?: string, searchKakao?: (q: string) => Promise<object[]> }} opts
+ * @param {{ query: Function, password?: string, kakaoJsKey?: string, searchKakao?: (q: string) => Promise<object[]>, hubs?: string[] }} opts
  */
-export default async function adminRoutes(app, { query, password = '', kakaoJsKey = '', searchKakao = null, apkStore = null }) {
+export default async function adminRoutes(app, { query, password = '', kakaoJsKey = '', searchKakao = null, apkStore = null, hubs = hubOrigins(process.env.ADMIN_HUB_ORIGINS) }) {
   const html = await readFile(PAGE_HTML, 'utf8');
   const logo = await readFile(LOGO_PNG);
   app.get('/admin/logo.png', async (_req, reply) => reply.type('image/png').header('cache-control', 'no-cache').send(logo));
-  app.get('/admin', async (_req, reply) => reply.type('text/html; charset=utf-8').header('cache-control', 'no-store').send(html));
+  const csp = frameAncestors(hubs);
+  app.get('/admin', async (_req, reply) => reply.type('text/html; charset=utf-8').header('cache-control', 'no-store').header('content-security-policy', csp).send(html));
 
   app.post('/admin/api/login', async (req, reply) => {
     if (!password) return reply.code(503).send({ error: '서버 .env 에 ADMIN_PASSWORD 가 없어 어드민을 쓸 수 없어요' });

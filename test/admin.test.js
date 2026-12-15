@@ -45,6 +45,8 @@ test('어드민 페이지(HTML)는 누구나 열 수 있다 — 데이터는 로
   assert.equal(res.statusCode, 200);
   assert.match(res.headers['content-type'], /text\/html/);
   assert.match(res.body, /맛캐스트 어드민/);
+  // 통합 어드민 허브에서만 iframe 으로 띄울 수 있다
+  assert.equal(res.headers['content-security-policy'], "frame-ancestors 'self' https://admin.adpilot.co.kr");
 });
 
 test('어드민 로고 이미지는 로그인 없이 PNG로 제공한다', async () => {

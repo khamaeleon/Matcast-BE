@@ -82,3 +82,7 @@ docker-compose run --rm -v "$PWD/db:/app/db" api node scripts/migrate.js
 ## 어드민 레이아웃 MHz 방식으로 변경 (2026-12-15)
 
 MHz 운영 어드민(`mhz.api.adpilot.co.kr/admin`)의 현재 틀에 맞춰 위쪽 밑줄 탭·알약 하위 탭을 없애고, 고정 상단 바(블러)와 왼쪽 세로 메뉴(가게 관리 › 가게 등록·가게 목록 / 광고 관리 / APK 배포)로 바꿨다. 선택한 상위 메뉴는 회색 배경, 하위 메뉴는 주황 글자. 가게 등록·목록은 메뉴 오른쪽 전체를 써서 왼쪽 검색/목록(340px, 제목·설명 추가)과 오른쪽 지도, 지도 위 상세 패널 구성을 유지. 광고 관리·APK 배포는 820px 가운데 섹션 카드. 760px 이하에서는 메뉴가 위쪽 가로 줄, 목록 아래 지도. 탭 전환 JS·요소 id 는 그대로. 로컬(PGlite + 가짜 검색)에서 로그인·검색·선택·목록·APK 화면과 390px 가로 넘침 없음 확인, 테스트 통과. 로컬 도메인이 카카오 지도 키에 등록되지 않아 지도 자체는 로컬에서 확인 못 함. 운영 배포는 하지 않음.
+
+## 통합 어드민 허브 (2026-12-15)
+
+여러 앱 어드민을 한 화면에서 쓰려고 새 저장소 `~/IdeaProjects/admin-hub`(정적 페이지, 원격 아직 없음)를 만들었다. `admin.adpilot.co.kr` 에서 왼쪽 앱 목록 + 오른쪽 iframe 으로 각 앱의 `/admin` 을 그대로 띄운다(로그인은 앱마다). 맛캐스트 `/admin` 은 `frame-ancestors 'self' <허브>` CSP 를 보낸다(`src/admin/hub.js`, `.env` `ADMIN_HUB_ORIGINS`, 기본 `https://admin.adpilot.co.kr`). MHz-BE 도 같은 방식으로 `/admin` 만 허브 허용(x-frame-options 제외). 남은 것: DNS·ACM 인증서(`*.api` 인증서는 `admin.adpilot.co.kr` 를 덮지 않음)·ALB 규칙·EC2 nginx(`deploy/nginx-admin.conf`), MHz·맛캐스트 재배포.
