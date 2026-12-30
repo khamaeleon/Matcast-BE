@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
+import { gunzipSync } from 'node:zlib';
 
 import { buildApp } from '../src/app.js';
+import { PLACES_SQL } from '../src/routes/public.js';
 import { createTestDb } from './helpers/pgliteDb.js';
 
 let db;
@@ -111,4 +113,20 @@ test('GET /programs 는 활성 프로그램만', async () => {
     { id: 'dudley', name: '더들리' },
     { id: 'bimiliya', name: '비밀이야' },
   ]);
+});
+
+test('GET /places 는 받을 수 있는 쪽에 gzip 으로 줄여 보내고 내용은 같다', async () => {
+  const plain = await app.inject('/places');
+  const zipped = await app.inject({ url: '/places', headers: { 'accept-encoding': 'gzip, deflate, br' } });
+  assert.equal(plain.headers['content-encoding'], undefined);
+  assert.equal(zipped.headers['content-encoding'], 'gzip');
+  assert.match(zipped.headers['content-type'], /application\/json/);
+  assert.equal(zipped.headers['access-control-allow-origin'], '*');
+  assert.deepEqual(JSON.parse(gunzipSync(zipped.rawPayload)), plain.json());
+  assert.ok(plain.json().length > 0);
+});
+
+test('가게 목록 조회는 가게마다 출연 기록을 다시 훑지 않는다(운영에서 6초 넘게 걸렸다)', async () => {
+  const plan = (await db.query(`explain ${PLACES_SQL}`)).map((r) => r['QUERY PLAN']).join('\n');
+  assert.doesNotMatch(plan, /SubPlan/);
 });
