@@ -27,6 +27,7 @@ npm run import -- <id>                # 카카오 매칭 → db/seeds/<id>.sql
 - `src/routes/details.js` + `src/google/places.js` — `GET /places/:id/details`, `/photos`
 - `src/routes/admin.js` + `src/admin/auth.js` + `admin/index.html` — 어드민
 - `src/download/` — 테스트 APK 배포(`/download`)
+- `src/routes/foodPhotos.js` + `src/photos/store.js` — 어드민이 등록한 음식 사진(`GET /food-photos/<키>.jpg`)
 - `src/kakao/` 카카오 검색·매칭, `src/import/` 수집 데이터 → seed SQL, `scripts/import/` 실행 스크립트
 - `data/<program>/` 수집 원본(`episodes.json`, `candidates.json`, `overrides.json`, `NOTES.md`). `data/*/.cache/` 는 git 제외
 
@@ -43,6 +44,7 @@ npm run import -- <id>                # 카카오 매칭 → db/seeds/<id>.sql
   - 유튜브 플레이스 채널 10개: 먹을텐데·맛있겠다 Yummy·회사랑·섬마을훈태·정육왕·츄릅켠·김사원 세끼·떡볶퀸·더들리·비밀이야(회차=영상, 또간집 외엔 올린 날짜 순번)
   - 추천 맛집(`my_picks`) — 방송이 아닌 직접 추천. 어드민에서 회차 0 으로 등록
 - 어드민: `GET /admin`(빌드 없는 HTML 하나) + `/admin/api/*`(로그인 토큰). `.env` 의 `ADMIN_PASSWORD`(로그인)·`KAKAO_REST_KEY`(가게 검색)·`KAKAO_JS_KEY`(지도). 어드민이 넣은 출연은 `appearances.source = 'admin'`, 고친 가게는 `places.admin_edited` — 수집 스크립트를 다시 돌려도 지우거나 덮지 않는다.
+- 음식 사진(앱 카드·상세의 대표 사진): 어드민 가게 수정 화면에서 가게마다 한 장 + 출처. 직접 찍었거나 써도 된다고 허락받은 사진만. 브라우저가 1200px·400px JPG 로 줄여 올리고, 열은 `places.food_photo`(내용 해시 키)·`food_photo_credit`, 파일은 `FOOD_PHOTO_DIR`(기본 `/app/food-photos`) = 이름 있는 볼륨 `food-photos`. **원본이 이 볼륨에만 있으니 `docker-compose down -v` 를 쓰지 않는다.** 수집·seed 는 이 열을 건드리지 않는다. 사진이 없는 가게는 앱이 그림을 보여 준다.
 - 테스트 APK 배포: 공개 페이지 `GET /download`(로그인 없음, 내려받기 버튼 + PC 용 QR, noindex) · `/download/matcast.apk` · `/download/info`. 파일은 어드민 'APK 배포' 탭에서 올린다(768KB 조각 — nginx 기본 1MB 제한 회피, 첫 조각 zip 확인, 최대 300MB). 저장은 `APK_DIR`(기본 `/app/downloads`) = docker-compose 이름 있는 볼륨 `apk`.
 
 ## 원칙

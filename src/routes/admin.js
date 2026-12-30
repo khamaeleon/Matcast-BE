@@ -6,6 +6,8 @@ import { createToken, passwordOk, tokenOk } from '../admin/auth.js';
 import { frameAncestors, hubOrigins } from '../admin/hub.js';
 import { CHUNK_MAX } from '../download/store.js';
 import { docToPlace } from '../kakao/match.js';
+import { foodPhotoOf } from '../photos/store.js';
+import { registerFoodPhotoAdmin } from './foodPhotos.js';
 
 const PAGE_HTML = new URL('../../admin/index.html', import.meta.url);
 const LOGO_PNG = new URL('../../admin/logo.png', import.meta.url);
@@ -23,7 +25,7 @@ const regionOf = (address) => (address ? address.split(/\s+/).slice(0, 2).join('
 /**
  * @param {{ query: Function, password?: string, kakaoJsKey?: string, webAppUrl?: string, searchKakao?: (q: string) => Promise<object[]>, hubs?: string[] }} opts
  */
-export default async function adminRoutes(app, { query, password = '', kakaoJsKey = '', webAppUrl = DEFAULT_WEB_APP_URL, searchKakao = null, apkStore = null, hubs = hubOrigins(process.env.ADMIN_HUB_ORIGINS) }) {
+export default async function adminRoutes(app, { query, password = '', kakaoJsKey = '', webAppUrl = DEFAULT_WEB_APP_URL, searchKakao = null, apkStore = null, foodPhotoStore = null, hubs = hubOrigins(process.env.ADMIN_HUB_ORIGINS) }) {
   const html = await readFile(PAGE_HTML, 'utf8');
   const logo = await readFile(LOGO_PNG);
   app.get('/admin/logo.png', async (_req, reply) => reply.type('image/png').header('cache-control', 'no-cache').send(logo));
@@ -66,6 +68,8 @@ export default async function adminRoutes(app, { query, password = '', kakaoJsKe
       return { ok: true, apk: r.meta };
     });
 
+    if (foodPhotoStore) registerFoodPhotoAdmin(api, { query, store: foodPhotoStore });
+
     api.get('/programs', async () => {
       const rows = await query(`
         select pr.id, pr.name, pr.short_name, pr.color, pr.is_active, count(distinct a.place_id)::int as place_count
@@ -88,7 +92,7 @@ export default async function adminRoutes(app, { query, password = '', kakaoJsKe
     });
 
     api.get('/places', async (req) => {
-      const { program, status, q } = req.query;
+      const { program, status, q, photo } = req.query;
       const page = Math.max(1, Number(req.query.page) || 1);
       const where = [];
       const params = [];
@@ -100,6 +104,7 @@ export default async function adminRoutes(app, { query, password = '', kakaoJsKe
         params.push(status);
         where.push(`p.status = $${params.length}`);
       }
+      if (photo === 'none') where.push('p.food_photo is null');
       if (text(q)) {
         params.push(`%${text(q)}%`);
         where.push(`(p.name ilike $${params.length} or p.address ilike $${params.length})`);
@@ -107,7 +112,7 @@ export default async function adminRoutes(app, { query, password = '', kakaoJsKe
       const w = where.length ? `where ${where.join(' and ')}` : '';
       const [{ total }] = await query(`select count(*)::int as total from places p ${w}`, params);
       const rows = await query(`
-        select p.id, p.name, p.address, p.status, p.lat, p.lng, p.admin_edited,
+        select p.id, p.name, p.address, p.status, p.lat, p.lng, p.admin_edited, p.food_photo is not null as has_food_photo,
                coalesce(json_agg(json_build_object('programId', e.program_id, 'episodeNo', e.episode_no, 'rank', a.rank, 'menu', a.menu)
                         order by e.program_id, e.episode_no) filter (where a.id is not null), '[]') as appearances
           from places p
@@ -231,7 +236,7 @@ export default async function adminRoutes(app, { query, password = '', kakaoJsKe
   }
 
   async function loadPlace(id) {
-    const [p] = await query(`select id, name, address, lat, lng, phone, category, kakao_url, kakao_place_id, status, note, admin_edited
+    const [p] = await query(`select id, name, address, lat, lng, phone, category, kakao_url, kakao_place_id, status, note, admin_edited, food_photo, food_photo_credit
                                from places where id = $1`, [id]);
     if (!p) return null;
     const apps = await query(`
@@ -241,12 +246,13 @@ export default async function adminRoutes(app, { query, password = '', kakaoJsKe
     return {
       id: p.id, name: p.name, address: p.address, lat: p.lat, lng: p.lng, phone: p.phone, category: p.category,
       kakaoUrl: p.kakao_url, kakaoPlaceId: p.kakao_place_id, status: p.status, note: p.note, adminEdited: p.admin_edited,
+      foodPhoto: foodPhotoOf(p.food_photo, p.food_photo_credit),
       appearances: apps.map((a) => ({ programId: a.program_id, episodeNo: a.episode_no, episodeTitle: a.title, region: a.region, rank: a.rank, menu: a.menu, source: a.source })),
     };
   }
 }
 
 const listItem = (r) => ({
-  id: r.id, name: r.name, address: r.address, status: r.status, lat: r.lat, lng: r.lng, adminEdited: r.admin_edited,
+  id: r.id, name: r.name, address: r.address, status: r.status, lat: r.lat, lng: r.lng, adminEdited: r.admin_edited, hasFoodPhoto: r.has_food_photo,
   appearances: typeof r.appearances === 'string' ? JSON.parse(r.appearances) : r.appearances,
 });

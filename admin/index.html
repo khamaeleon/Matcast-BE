@@ -83,6 +83,11 @@
   .tag{background:var(--surface2);color:var(--sub);margin-left:6px}
   .tag.reg{background:var(--primary);color:var(--onPrimary)}
   .badge{color:#fff;margin-right:4px}
+  .food-photo{display:flex;gap:12px;align-items:center}
+  .food-photo img,.food-photo-none{width:112px;height:112px;flex:none;border-radius:12px;object-fit:cover}
+  .food-photo-none{display:grid;place-items:center;text-align:center;background:var(--surface2);color:var(--sub);font-size:12px;line-height:1.5}
+  .food-photo-side{display:grid;gap:8px}
+  .food-photo-btns{display:flex;gap:6px}
   .sec{font-size:14px;font-weight:700;margin-top:6px}
   .chips{display:flex;flex-wrap:wrap;gap:6px}
   .chip{min-height:30px;border:0;border-radius:999px;background:var(--surface2);color:var(--sub);font-size:12px;padding:5px 10px;display:inline-flex;align-items:center;gap:6px}
@@ -292,6 +297,7 @@
           </select>
           <button class="btn primary" type="submit">찾기</button>
         </form>
+        <label class="check"><input id="lnophoto" type="checkbox">음식 사진 없는 가게만</label>
         <div class="chips" id="programChips" aria-label="프로그램"></div>
         <div class="pager"><span id="listCount"></span><span><button class="btn small" id="prev" type="button">이전</button> <button class="btn small" id="next" type="button">다음</button></span></div>
         </div>
@@ -310,6 +316,21 @@
           <label>카카오맵 링크<input id="eKakao"></label>
         </div>
         <div class="meta" id="ePos"></div>
+        <div class="sec" id="ePhotoTitle">음식 사진</div>
+        <div class="food-photo" role="group" aria-labelledby="ePhotoTitle">
+          <img id="ePhotoImg" class="hidden" alt="등록한 음식 사진">
+          <div id="ePhotoNone" class="food-photo-none">사진 없음<br>앱에는 음식 그림이 나와요</div>
+          <div class="food-photo-side">
+            <div class="meta">직접 찍었거나 사용 허락을 받은 음식 사진만 올려 주세요. 고르면 바로 저장돼요.</div>
+            <div class="food-photo-btns">
+              <button class="btn small" id="ePhotoPick" type="button">사진 고르기</button>
+              <button class="btn small hidden" id="ePhotoDel" type="button">지우기</button>
+            </div>
+            <input id="ePhotoFile" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" aria-label="음식 사진 파일">
+          </div>
+        </div>
+        <label>사진 출처 (선택)<input id="ePhotoCredit" maxlength="60" placeholder="예: 사진 제공 박가네"></label>
+        <div id="photoMsg" class="msg hidden" role="status"></div>
         <label>메모<textarea id="eNote"></textarea></label>
         <div class="sec">나온 방송</div>
         <div class="meta">프로그램 · 회차 · 메뉴 · 1등</div>
@@ -385,7 +406,7 @@ const state = { program: '', status: '', q: '', page: 1, total: 0, editing: null
 async function api(path, opts = {}) {
   const res = await fetch(`/admin/api${path}`, {
     ...opts,
-    headers: { 'content-type': 'application/json', ...(token ? { authorization: `Bearer ${token}` } : {}) },
+    headers: { ...(opts.body ? { 'content-type': 'application/json' } : {}), ...(token ? { authorization: `Bearer ${token}` } : {}) },
     body: opts.body ? JSON.stringify(opts.body) : undefined,
   });
   if (res.status === 401 && path !== '/login') { logout(); throw new Error('다시 로그인해 주세요'); }
@@ -722,6 +743,7 @@ $('listSearch').addEventListener('submit', (e) => {
   loadList();
 });
 $('lstatus').addEventListener('change', () => { state.status = $('lstatus').value; state.page = 1; loadList(); });
+$('lnophoto').addEventListener('change', () => { state.noPhoto = $('lnophoto').checked; state.page = 1; loadList(); });
 $('prev').addEventListener('click', () => { if (state.page > 1) { state.page -= 1; loadList(); } });
 $('next').addEventListener('click', () => { if (state.page * 50 < state.total) { state.page += 1; loadList(); } });
 
@@ -731,7 +753,7 @@ let listRequest = 0;
 let editRequest = 0;
 function renderListItems() {
   $('items').replaceChildren(...listItems.map((p) => h('button', { type: 'button', class: `hit${state.editing?.id === p.id ? ' on' : ''}`, 'aria-pressed': String(state.editing?.id === p.id), onclick: () => openEdit(p.id) },
-    h('div', { class: 'list-item-head' }, h('span', { class: 'name' }, p.name), h('span', { class: `st ${p.status === 'hidden' ? 'status-hidden' : p.status}` }, STATUS_LABEL[p.status])),
+    h('div', { class: 'list-item-head' }, h('span', { class: 'name' }, p.name, p.hasFoodPhoto ? h('span', { class: 'tag' }, '음식 사진') : null), h('span', { class: `st ${p.status === 'hidden' ? 'status-hidden' : p.status}` }, STATUS_LABEL[p.status])),
     h('div', { class: 'meta' }, p.address || '주소 정보 없음'),
     h('div', { class: 'meta' }, ...p.appearances.slice(0, 3).map((a) => {
       const pr = programOf(a.programId);
@@ -752,6 +774,7 @@ async function loadList() {
   if (state.program) qs.set('program', state.program);
   if (state.status) qs.set('status', state.status);
   if (state.q) qs.set('q', state.q);
+  if (state.noPhoto) qs.set('photo', 'none');
   try {
     const { items, total, page, pageSize } = await api(`/places?${qs}`);
     if (request !== listRequest) return;
@@ -799,6 +822,8 @@ async function openEdit(id) {
     $('eKakao').value = p.kakaoUrl || '';
     $('eNote').value = p.note || '';
     renderPos();
+    hide($('photoMsg'));
+    renderPhoto();
     $('eApps').replaceChildren(...p.appearances.map(appRow));
     showOnMap([p], { focus: p, draggable: true, onDrag: (pos) => { p.lat = pos.getLat(); p.lng = pos.getLng(); p.moved = true; renderPos(); } });
   } catch (err) {
@@ -806,6 +831,71 @@ async function openEdit(id) {
     show($('listMsg'), err.message, 'err');
   }
 }
+// ───── 음식 사진(고르면 바로 저장) ─────
+let photoBusy = false;
+function renderPhoto() {
+  const photo = state.editing?.foodPhoto;
+  $('ePhotoImg').classList.toggle('hidden', !photo);
+  $('ePhotoNone').classList.toggle('hidden', !!photo);
+  $('ePhotoDel').classList.toggle('hidden', !photo);
+  if (photo) $('ePhotoImg').src = photo.thumbUrl;
+  else $('ePhotoImg').removeAttribute('src');
+  $('ePhotoPick').textContent = photo ? '사진 바꾸기' : '사진 고르기';
+  $('ePhotoCredit').value = photo?.credit || '';
+}
+/** 사진을 줄여 JPEG base64 로. 다시 그리므로 촬영 위치 같은 정보가 빠진다. square 면 가운데를 정사각형으로 자른다 */
+function toJpeg(img, side, maxBytes, square) {
+  const cut = Math.min(img.width, img.height);
+  const [sw, sh] = square ? [cut, cut] : [img.width, img.height];
+  const canvas = document.createElement('canvas');
+  for (let scale = Math.min(1, side / Math.max(sw, sh)); ; scale *= 0.8) {
+    canvas.width = Math.max(1, Math.round(sw * scale));
+    canvas.height = Math.max(1, Math.round(sh * scale));
+    const g = canvas.getContext('2d');
+    g.fillStyle = '#fff';
+    g.fillRect(0, 0, canvas.width, canvas.height);
+    g.imageSmoothingQuality = 'high';
+    g.drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, 0, 0, canvas.width, canvas.height);
+    for (const q of [0.86, 0.76, 0.64]) {
+      const b64 = canvas.toDataURL('image/jpeg', q).split(',')[1];
+      if (b64.length * 0.75 <= maxBytes) return b64;
+    }
+  }
+}
+/** 올리는 동안 다른 가게를 골라도 처음 고른 가게(p)에 저장하고, 화면은 지금 가게 것만 바꾼다 */
+async function savePhoto(p, work, done) {
+  if (photoBusy) return;
+  photoBusy = true;
+  $('ePhotoPick').disabled = $('ePhotoDel').disabled = true;
+  if (state.editing === p) show($('photoMsg'), '저장하는 중…', 'info');
+  try {
+    p.foodPhoto = (await work()).foodPhoto;
+    listItems = listItems.map((item) => item.id === p.id ? { ...item, hasFoodPhoto: !!p.foodPhoto } : item);
+    renderListItems();
+    if (state.editing?.id === p.id) { state.editing.foodPhoto = p.foodPhoto; renderPhoto(); show($('photoMsg'), done, 'ok'); }
+  } catch (err) {
+    if (state.editing?.id === p.id) show($('photoMsg'), err.message, 'err');
+  } finally {
+    photoBusy = false;
+    $('ePhotoPick').disabled = $('ePhotoDel').disabled = false;
+  }
+}
+$('ePhotoPick').addEventListener('click', () => $('ePhotoFile').click());
+$('ePhotoFile').addEventListener('change', () => {
+  const file = $('ePhotoFile').files[0];
+  $('ePhotoFile').value = '';
+  const p = state.editing;
+  if (!file || !p) return;
+  const credit = $('ePhotoCredit').value;
+  savePhoto(p, async () => {
+    const img = await createImageBitmap(file).catch(() => { throw new Error('이 사진은 읽을 수 없어요. JPG 로 바꿔 주세요'); });
+    return api(`/places/${p.id}/food-photo`, { method: 'PUT', body: { large: toJpeg(img, 1200, 600 * 1024, false), thumb: toJpeg(img, 400, 100 * 1024, true), credit } });
+  }, '사진을 저장했어요. 앱에는 5분 안에 반영돼요.');
+});
+$('ePhotoDel').addEventListener('click', () => {
+  const p = state.editing;
+  if (p && confirm(`${p.name}의 음식 사진을 지울까요?`)) savePhoto(p, () => api(`/places/${p.id}/food-photo`, { method: 'DELETE' }), '사진을 지웠어요. 앱에는 음식 그림이 나와요.');
+});
 function renderPos() {
   const p = state.editing;
   $('ePos').textContent = p.lat != null ? `위치 ${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}${p.moved ? ' (옮김 — 저장하면 반영돼요)' : ' — 지도에서 핀을 끌어 옮길 수 있어요'}` : '위치 없음';
@@ -837,6 +927,7 @@ $('editView').addEventListener('submit', async (e) => {
   const btn = e.submitter;
   btn.disabled = true;
   try {
+    if (p.foodPhoto && $('ePhotoCredit').value.trim() !== (p.foodPhoto.credit || '')) await api(`/places/${p.id}/food-photo`, { method: 'PATCH', body: { credit: $('ePhotoCredit').value } });
     const saved = await api(`/places/${p.id}`, { method: 'PATCH', body: {
       place: { name: $('eName').value, address: $('eAddress').value, phone: $('ePhone').value, category: $('eCategory').value,
         status: $('eStatus').value, kakaoUrl: $('eKakao').value, note: $('eNote').value, ...(p.moved ? { lat: p.lat, lng: p.lng } : {}) },

@@ -1,8 +1,10 @@
 // 앱이 쓰는 공개 읽기 API
 //
 // GET /health      상태 확인 (DB 연결 포함)
-// GET /places      active 가게 + 출연 프로그램 뱃지 + 출연 목록 (5분 캐시)
+// GET /places      active 가게 + 출연 프로그램 뱃지 + 출연 목록 + 등록한 음식 사진 (5분 캐시)
 // GET /programs    활성 프로그램 목록
+
+import { foodPhotoOf } from '../photos/store.js';
 
 const PLACES_SQL = `
   with visible as (
@@ -15,6 +17,7 @@ const PLACES_SQL = `
   )
   select p.id, p.name, p.address, p.lat, p.lng, p.phone, p.kakao_place_id as "kakaoPlaceId",
          p.category, p.kakao_url as "kakaoUrl",
+         p.food_photo, p.food_photo_credit,
          (select json_agg(json_build_object('id', b.program_id, 'shortName', b.short_name, 'color', b.color)
                           order by b.sort_order, b.program_id)
             from (select distinct program_id, short_name, color, sort_order
@@ -38,7 +41,8 @@ export default async function publicRoutes(app, { query }) {
 
   app.get('/places', async (_req, reply) => {
     reply.header('cache-control', 'public, max-age=300');
-    return query(PLACES_SQL);
+    const rows = await query(PLACES_SQL);
+    return rows.map(({ food_photo: key, food_photo_credit: credit, ...p }) => ({ ...p, foodPhoto: foodPhotoOf(key, credit) }));
   });
 
   app.get('/programs', async () =>

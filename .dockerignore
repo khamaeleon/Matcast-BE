@@ -8,3 +8,4 @@ docs
 data
 test
 *.md
+**/.DS_Store

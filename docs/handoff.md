@@ -1,9 +1,9 @@
-# 인수인계 — 지금 어디까지 왔나 (2026-12-07, 2026-12-10 확인 반영)
+# 인수인계 — 지금 어디까지 왔나 (2026-12-07 처음 씀, 2026-12-30 갱신)
 
 claude.ai 채팅(클라우드 세션)에서 하던 작업을 Claude Code(로컬)로 옮기면서 남긴 메모. 
-새 세션은 이 파일과 두 저장소의 AGENTS.md(CLAUDE.md 는 `@AGENTS.md` 한 줄)를 먼저 읽는다.
+가장 최근 상태는 맨 아래 '앱 디자인 개편'을 본다. 새 세션은 이 파일과 두 저장소의 AGENTS.md(CLAUDE.md 는 `@AGENTS.md` 한 줄)를 먼저 읽는다.
 
-- 저장소: Matcast-BE · Matcast-FE, 둘 다 브랜치 `mvp` (로컬: `~/IdeaProjects/matcast/`)
+- 저장소: Matcast-BE · Matcast-FE, 둘 다 브랜치 `main` (로컬: `~/IdeaProjects/matcast/`)
 - 서버: EC2 `/srv/matcast/Matcast-BE`, docker-compose(`docker-compose` 명령), nginx 뒤 `https://matcast.api.adpilot.co.kr`
 - 원격 주소가 옮겨졌다는 안내가 나온다 → `git remote set-url origin https://github.com/khamaeleon/Matcast-BE.git` (FE 도 같은 방식)
 
@@ -25,7 +25,12 @@ claude.ai 채팅(클라우드 세션)에서 하던 작업을 Claude Code(로컬)
 ## 서버에서 돌리는 법 (이미지 안에 data/·.env 가 없어서)
 
 ```bash
-cd /srv/matcast/Matcast-BE && git pull && docker-compose up -d --build
+# 배포: 빌드 → migrate → 올리기 순서(새 코드가 새 열을 읽어서, 먼저 올리면 migrate 전까지 /places 가 오류)
+cd /srv/matcast/Matcast-BE && git pull && docker-compose build api
+docker-compose run --rm -v "$PWD/db:/app/db" api node scripts/migrate.js
+docker-compose up -d
+
+# 수집
 V="-v $PWD/data:/app/data -v $PWD/db:/app/db"
 docker-compose run --rm $V api node scripts/import/youtubeplace.js           # 또는 dogumaster.js <id>
 docker-compose run --rm $V api node scripts/import/run.js <program id>
@@ -94,3 +99,28 @@ FE 를 Expo 웹으로 빌드(`react-native-web`·`@expo/metro-runtime` 추가)�
 ## 웹 버전 주소 변경 (2026-12-15)
 
 웹을 `https://matcast.adpilot.co.kr/` 도메인 루트에서 서비스(사용자 배포). `/web` 기준으로 빌드된 번들이라 스크립트가 index.html 로 돌아와 빈 화면이었다 → FE 웹 빌드 기본을 루트 경로 + API 서버 주소로 바꾸고(`WEB_BASE_URL`·`WEB_API_URL` 로 변경 가능), 호스트 nginx 설정 `Matcast-FE/deploy/nginx-matcast-web.conf` 추가. BE 는 공개 API 에 `access-control-allow-origin: *`(어드민·download 제외, MHz-BE 와 같음), 어드민 미리보기 주소는 `/admin/api/config` 의 `webAppUrl`(`.env` `WEB_APP_URL`, 기본 위 주소). API 도메인의 `/web` 프록시는 뺐다. 카카오 [플랫폼 > Web] 에 `https://matcast.adpilot.co.kr` 등록 필요.
+
+## 앱 디자인 개편 '한 그릇' + 음식 사진 등록 (2026-12-30)
+
+앱 전체를 시안 A '한 그릇'으로 바꿨다(설계 `docs/superpowers/specs/2026-12-30-app-redesign-hangeureut-design.md`, 계획 같은 이름의 `plans/`, 지금 디자인 규칙은 FE `AGENTS.md` '디자인'). 위쪽 예전 디자인 기록보다 이 내용이 우선한다.
+
+- **BE**: 어드민 가게 수정 화면에서 음식 사진 한 장과 출처를 올리고 바꾸고 지운다. 목록에 '사진 없음' 거르기. `/places` 에 `foodPhoto`(`url`·`thumbUrl`·`credit`, 없으면 null). 마이그레이션 `007_food_photo.sql`, 새 볼륨 `food-photos`.
+- **FE**: 음식 그림 31종, 앱 아이콘·프로그램 아이콘 두 색 새 그림, Jua 글꼴, 화이트·다크 새 색, 모든 화면·핀·로딩·빈 화면. 도장·김·카드 떠오름 움직임('동작 줄이기'를 따른다). `@expo/vector-icons` 는 더 쓰지 않아 뺐다.
+- 사진이 있는 가게는 사진, 없는 가게만 그림(사용자 결정). 사진은 어드민에서 직접 등록(사용자 결정).
+
+**배포 순서** — 서버 먼저, 앱은 그다음(예전 앱은 `foodPhoto` 를 무시하므로 서버를 먼저 올려도 된다):
+
+1. BE: 새 코드가 007 의 열을 읽으므로 반드시 migrate 를 먼저 하고 올린다:
+   ```bash
+   cd /srv/matcast/Matcast-BE && git pull && docker-compose build api
+   docker-compose run --rm -v "$PWD/db:/app/db" api node scripts/migrate.js
+   docker-compose up -d
+   ```
+2. FE 웹: `cd /srv/matcast/Matcast-FE && git pull && docker-compose up -d --build`
+3. APK: `npm run apk -- x.y.z`(글꼴이 앱에 심기므로 새 빌드 필요) → 어드민 'APK 배포'
+
+**남은 확인**
+- [ ] 실제 휴대폰: 움직임이 부드러운지, 내 위치 기준 가까운 순·거리(에뮬레이터에서는 위치를 못 받아 확인 못 함)
+- [ ] 어드민에서 음식 사진 등록 시작(처음에는 모든 가게가 그림)
+- [ ] 새로 설치한 첫 실행에서 `/places` 가 느리면(측정 약 7초, 앱 제한 8초) '맛집 정보를 불러오지 못했어요'가 뜰 수 있다 — 서버 응답 줄이기
+- [ ] 지도에서 카드만 넘겨도 상세(`PlaceDetail`)가 준비되면서 구글 상세·사진을 요청한다(요금) — 시트를 열 때만 부르게 할지 정하기
