@@ -3,7 +3,9 @@
 // GET /health      상태 확인 (DB 연결 포함)
 // GET /places      active 가게 + 출연 프로그램 뱃지 + 출연 목록 + 등록한 음식 사진 (5분 캐시)
 // GET /programs    활성 프로그램 목록
+// GET /config      앱 설정(광고) — 앱을 켤 때 한 번 읽는다
 
+import { getAds } from '../ads/settings.js';
 import { foodPhotoOf } from '../photos/store.js';
 
 const PLACES_SQL = `
@@ -43,6 +45,11 @@ export default async function publicRoutes(app, { query }) {
     reply.header('cache-control', 'public, max-age=300');
     const rows = await query(PLACES_SQL);
     return rows.map(({ food_photo: key, food_photo_credit: credit, ...p }) => ({ ...p, foodPhoto: foodPhotoOf(key, credit) }));
+  });
+
+  app.get('/config', async (_req, reply) => {
+    reply.header('cache-control', 'no-cache');
+    return { ads: await getAds(query) };
   });
 
   app.get('/programs', async () =>

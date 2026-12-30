@@ -23,7 +23,8 @@ npm run import -- <id>                # 카카오 매칭 → db/seeds/<id>.sql
 ## 코드 위치
 
 - `src/app.js`(앱 조립) · `src/server.js` · `src/db.js`
-- `src/routes/public.js` — `GET /health`, `/places`, `/programs`
+- `src/routes/public.js` — `GET /health`, `/places`, `/programs`, `/config`
+- `src/ads/settings.js` — 앱 광고(AdMob) 설정: 어드민 '광고 관리'가 `app_config` 의 `ads` 를 고치고 앱이 `GET /config` 로 읽는다. 저장한 적이 없으면 두 위치 모두 테스트 광고
 - `src/routes/details.js` + `src/google/places.js` — `GET /places/:id/details`, `/photos`
 - `src/routes/admin.js` + `src/admin/auth.js` + `admin/index.html` — 어드민
 - `src/download/` — 테스트 APK 배포(`/download`)

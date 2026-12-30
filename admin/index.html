@@ -170,6 +170,10 @@
   .section{display:flex;flex-direction:column;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:20px}
   .section h2{font-size:16px;margin:0}
   .section .desc{margin:0}
+  .ads-form{display:flex;flex-direction:column;gap:12px}
+  .ad-area{border:1px solid var(--border);border-radius:12px;padding:14px 16px 16px;margin:0;min-width:0;display:flex;flex-direction:column;gap:12px}
+  .check{flex-direction:row;align-items:center;gap:8px;color:var(--text);font-size:14px;min-height:32px}
+  .check input{width:18px;height:18px;flex:none;padding:0;accent-color:var(--primary)}
   #apkQr{align-self:flex-start;background:#fff;padding:12px;border-radius:10px}
   #apkQr img,#apkQr canvas{display:block}
   progress{width:100%;height:10px;accent-color:var(--primary)}
@@ -344,8 +348,25 @@
 
     <section id="paneAds" class="pane section hidden" role="tabpanel" aria-labelledby="tabAds">
       <h2>광고 관리</h2>
-      <p class="desc">광고 ID 관리 기능을 준비하고 있어요.</p>
-      <div class="msg info">추후 이 화면에서 앱에 사용하는 광고 ID를 확인하고 변경할 수 있어요.</div>
+      <p class="desc">앱에 나오는 애드몹 광고를 위치별로 켜고 꺼요. 저장하면 앱을 다시 켤 때 반영돼요. 웹 미리보기에는 광고가 나오지 않아요.</p>
+      <form id="adsForm" class="ads-form">
+        <label class="check"><input type="checkbox" id="adsTest"> 테스트 광고만 보여 주기</label>
+        <p class="desc">켜 두면 구글 테스트 광고가 나오고 수익은 생기지 않아요. 실제 광고는 이 체크를 끄고 아래 ID를 넣어야 나와요.</p>
+        <fieldset class="ad-area">
+          <legend class="name">목록</legend>
+          <p class="desc">가게 5곳 뒤에 한 번, 그다음부터 10곳마다 나와요.</p>
+          <label class="check"><input type="checkbox" id="adListOn"> 이 위치에 광고 보여 주기</label>
+          <label>안드로이드 광고 단위 ID(네이티브 고급형)<input id="adListUnit" placeholder="ca-app-pub-0000000000000000/0000000000" autocomplete="off" spellcheck="false"></label>
+        </fieldset>
+        <fieldset class="ad-area">
+          <legend class="name">가게 상세</legend>
+          <p class="desc">가게 정보와 나온 방송 사이에 나와요.</p>
+          <label class="check"><input type="checkbox" id="adDetailOn"> 이 위치에 광고 보여 주기</label>
+          <label>안드로이드 광고 단위 ID(네이티브 고급형)<input id="adDetailUnit" placeholder="ca-app-pub-0000000000000000/0000000000" autocomplete="off" spellcheck="false"></label>
+        </fieldset>
+        <div id="adsMsg" class="msg hidden" role="status"></div>
+        <button class="btn primary" type="submit" style="align-self:flex-start" disabled>저장하기</button>
+      </form>
     </section>
 
     <!-- APK 배포 -->
@@ -563,12 +584,38 @@ function selectTab(which) {
   if (which === 'add') showOnMap(state.picked ? [state.picked] : searchHits, { focus: state.picked });
   if (which === 'list') loadList();
   if (which === 'apk') loadApk();
+  if (which === 'ads') loadAds();
 }
 $('tabStores').addEventListener('click', () => selectTab(lastStoreTab));
 $('tabAds').addEventListener('click', () => selectTab('ads'));
 $('tabAdd').addEventListener('click', () => selectTab('add'));
 $('tabList').addEventListener('click', () => selectTab('list'));
 $('tabApk').addEventListener('click', () => selectTab('apk'));
+
+// ───── 광고 관리 ─────
+const adsButton = $('adsForm').querySelector('button[type="submit"]');
+function fillAds(ads) {
+  $('adsTest').checked = ads.test;
+  for (const [id, area] of [['adList', ads.list], ['adDetail', ads.detail]]) {
+    $(id + 'On').checked = area.enabled;
+    $(id + 'Unit').value = area.androidUnit;
+  }
+}
+async function loadAds() {
+  adsButton.disabled = true; // 지금 값을 받기 전에는 빈 값으로 덮어쓰지 못하게
+  hide($('adsMsg'));
+  try { fillAds((await api('/ads')).ads); adsButton.disabled = false; } catch (err) { show($('adsMsg'), err.message, 'err'); }
+}
+$('adsForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const area = (id) => ({ enabled: $(id + 'On').checked, androidUnit: $(id + 'Unit').value });
+  adsButton.disabled = true;
+  try {
+    fillAds((await api('/ads', { method: 'PUT', body: { test: $('adsTest').checked, list: area('adList'), detail: area('adDetail') } })).ads);
+    show($('adsMsg'), '저장했어요. 앱을 다시 켜면 반영돼요', 'ok');
+  } catch (err) { show($('adsMsg'), err.message, 'err'); }
+  adsButton.disabled = false;
+});
 
 // ───── APK 배포 ─────
 const fmtMb = (n) => (n / 1024 / 1024).toFixed(1) + 'MB';

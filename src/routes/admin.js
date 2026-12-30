@@ -2,6 +2,7 @@
 // 등록·수정한 것은 출연 source = 'admin', 가게 admin_edited = true — 수집 스크립트를 다시 돌려도 지워지거나 덮이지 않는다.
 import { readFile } from 'node:fs/promises';
 
+import { getAds, parseAds, saveAds } from '../ads/settings.js';
 import { createToken, passwordOk, tokenOk } from '../admin/auth.js';
 import { frameAncestors, hubOrigins } from '../admin/hub.js';
 import { CHUNK_MAX } from '../download/store.js';
@@ -49,6 +50,16 @@ export default async function adminRoutes(app, { query, password = '', kakaoJsKe
     });
 
     api.get('/config', async () => ({ kakaoJsKey, webAppUrl }));
+
+    // ───── 앱 광고(AdMob) ─────
+    api.get('/ads', async () => ({ ads: await getAds(query) }));
+    api.put('/ads', async (req, reply) => {
+      const { ads, error } = parseAds(req.body);
+      if (error) return bad(reply, error);
+      await saveAds(query, ads);
+      req.log.info({ ads }, '어드민 광고 설정 저장');
+      return { ok: true, ads };
+    });
 
     // ───── 테스트 APK 배포 (조각 업로드 — 앞단 nginx 기본 1MB 요청 제한 때문) ─────
     api.addContentTypeParser('application/octet-stream', { parseAs: 'buffer', bodyLimit: CHUNK_MAX + 1024 }, (_req, body, done) => done(null, body));
