@@ -1,10 +1,11 @@
-// 어드민이 등록한 음식 사진 보관소. 파일은 dir(기본 FOOD_PHOTO_DIR=/app/food-photos — docker-compose 의 food-photos 볼륨)에
-// <키>.jpg(긴 변 1200px)·<키>-s.jpg(400px 정사각형)로 둔다. 키는 내용 해시라 사진이 바뀌면 주소도 바뀐다(오래 캐시해도 된다).
+// 사진 보관소. 어드민이 등록한 음식 사진은 FOOD_PHOTO_DIR(기본 /app/food-photos), 후기 사진은 REVIEW_PHOTO_DIR(기본 /app/review-photos) — 둘 다 docker-compose 볼륨.
+// <키>.jpg(긴 변 1200px)·<키>-s.jpg(400px 정사각형)로 둔다. 음식 사진의 키는 내용 해시라 사진이 바뀌면 주소도 바뀐다(오래 캐시해도 된다). 후기 사진의 키는 임의 값이다.
 import { createHash, randomUUID } from 'node:crypto';
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 export const DEFAULT_FOOD_PHOTO_DIR = process.env.FOOD_PHOTO_DIR || '/app/food-photos';
+export const DEFAULT_REVIEW_PHOTO_DIR = process.env.REVIEW_PHOTO_DIR || '/app/review-photos';
 /** 둘을 base64 로 한 요청에 담아도 nginx 기본 요청 제한(1MB)을 넘지 않는 크기 */
 export const LARGE_MAX = 600 * 1024;
 export const THUMB_MAX = 100 * 1024;
@@ -29,8 +30,7 @@ export function createFoodPhotoStore(dir = DEFAULT_FOOD_PHOTO_DIR) {
       if (large.length > LARGE_MAX || thumb.length > THUMB_MAX) return '사진 파일이 너무 커요';
       return null;
     },
-    async save(large, thumb) {
-      const key = createHash('sha256').update(large).update(thumb).digest('hex').slice(0, 32);
+    async save(large, thumb, key = createHash('sha256').update(large).update(thumb).digest('hex').slice(0, 32)) {
       await mkdir(dir, { recursive: true });
       await write(`${key}.jpg`, large);
       await write(`${key}-s.jpg`, thumb);

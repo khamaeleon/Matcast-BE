@@ -177,6 +177,9 @@
   .review{border:1px solid var(--border);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
   .review.off{opacity:.65}
   .review p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.6}
+  .review-photos{display:flex;flex-wrap:wrap;gap:8px}
+  .review-photos button{padding:0;border:0;background:none;cursor:pointer;border-radius:10px;overflow:hidden;line-height:0}
+  .review-photos img{object-fit:cover;background:var(--border);font-size:11px;line-height:1.4}
   .review .actions{display:flex;gap:8px;justify-content:flex-start;margin:0}
   #apkQr{align-self:flex-start;background:#fff;padding:12px;border-radius:10px}
   #apkQr img,#apkQr canvas{display:block}
@@ -627,6 +630,20 @@ async function loadReviews(page = 1) {
     $('reviewMore').classList.toggle('hidden', page * r.pageSize >= r.total);
   } catch (err) { if (request === reviewRequest) show($('reviewMsg'), err.message, 'err'); }
 }
+// 후기 사진은 로그인해야 받을 수 있어 <img src> 대신 토큰으로 받아 그린다. 누르면 큰 사진이 새 탭에 열린다
+function reviewPhoto(key, i) {
+  const get = async (file) => {
+    const res = await fetch(`/admin/api/review-photos/${file}`, { headers: { authorization: `Bearer ${token}` } });
+    if (!res.ok) throw new Error('사진을 불러오지 못했어요');
+    return URL.createObjectURL(await res.blob());
+  };
+  const img = h('img', { alt: `후기 사진 ${i + 1}`, width: 72, height: 72 });
+  get(`${key}-s.jpg`).then((url) => { img.onload = () => URL.revokeObjectURL(url); img.src = url; }).catch(() => { img.alt = '사진 없음'; });
+  return h('button', { type: 'button', 'aria-label': `후기 사진 ${i + 1} 크게 보기`, onclick: async () => {
+    const tab = window.open('', '_blank'); // 받은 뒤에 열면 팝업 차단에 걸린다
+    try { tab.location = await get(`${key}.jpg`); } catch (err) { tab?.close(); show($('reviewMsg'), err.message, 'err'); }
+  } }, img);
+}
 function reviewCard(r) {
   const set = (status) => async (e) => {
     e.target.disabled = true;
@@ -640,6 +657,7 @@ function reviewCard(r) {
     h('div', { class: 'name' }, r.placeName),
     h('div', { class: 'meta' }, `${r.nickname}, ${new Date(r.createdAt).toLocaleString('ko-KR')}${hidden ? ', 숨김' : ''}`),
     h('p', {}, r.body),
+    r.photos.length ? h('div', { class: 'review-photos' }, ...r.photos.map(reviewPhoto)) : null,
     r.reasons.length ? h('div', { class: 'meta', style: 'color:var(--err)' }, `신고 ${r.reasons.length}건: ${Object.entries(count).map(([k, n]) => `${REASONS[k] || k} ${n}`).join(', ')}`) : null,
     h('div', { class: 'actions' },
       hidden ? h('button', { class: 'btn small', type: 'button', onclick: set('active') }, '다시 보이기') : h('button', { class: 'btn small', type: 'button', onclick: set('hidden') }, '숨기기'),

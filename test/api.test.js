@@ -130,3 +130,11 @@ test('가게 목록 조회는 가게마다 출연 기록을 다시 훑지 않는
   const plan = (await db.query(`explain ${PLACES_SQL}`)).map((r) => r['QUERY PLAN']).join('\n');
   assert.doesNotMatch(plan, /SubPlan/);
 });
+
+test('GET /privacy — 로그인 없이 열리고, 정하지 않은 빈칸이 없고, 다루는 정보와 문의처가 있다', async () => {
+  const res = await app.inject('/privacy');
+  assert.equal(res.statusCode, 200);
+  assert.match(res.headers['content-type'], /text\/html/);
+  assert.doesNotMatch(res.body, /<mark/);
+  for (const word of ['카카오 회원번호', '구글 계정 번호', '광고 ID', '회원 탈퇴', '만 14세', 'mailto:']) assert.ok(res.body.includes(word), word);
+});

@@ -19,6 +19,8 @@ services:
       - apk:/app/downloads
       # 어드민이 등록한 음식 사진 — 원본이 여기에만 있으니 볼륨을 지우지 않는다(docker-compose down -v 금지)
       - food-photos:/app/food-photos
+      # 앱 사용자가 올린 후기 사진 — 이것도 원본이 여기에만 있다
+      - review-photos:/app/review-photos
     logging:
       driver: json-file
       options:
@@ -33,3 +35,4 @@ services:
 volumes:
   apk:
   food-photos:
+  review-photos:

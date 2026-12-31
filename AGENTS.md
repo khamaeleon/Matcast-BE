@@ -23,12 +23,12 @@ npm run import -- <id>                # 카카오 매칭 → db/seeds/<id>.sql
 ## 코드 위치
 
 - `src/app.js`(앱 조립) · `src/server.js` · `src/db.js`
-- `src/routes/public.js` — `GET /health`, `/places`, `/programs`, `/config`
+- `src/routes/public.js` — `GET /health`, `/places`, `/programs`, `/config`, `/privacy`(개인정보처리방침 `src/privacy/page.html` — 모으는 정보·받는 회사·보관 기간을 바꾸면 함께 고친다)
 - `src/ads/settings.js` — 앱 광고(AdMob) 설정: 어드민 '광고 관리'가 `app_config` 의 `ads` 를 고치고 앱이 `GET /config` 로 읽는다. 저장한 적이 없으면 두 위치 모두 테스트 광고
 - `src/routes/details.js` + `src/google/places.js` — `GET /places/:id/details`, `/photos`
 - `src/routes/admin.js` + `src/admin/auth.js` + `admin/index.html` — 어드민
 - `src/download/` — 테스트 APK 배포(`/download`)
-- `src/auth/`(카카오 로그인·세션) + `src/routes/auth.js` — `/auth/*`, `/me`. `src/reviews/store.js` + `src/routes/reviews.js` — 가게 후기와 어드민 후기 관리
+- `src/auth/`(카카오·구글 로그인, 세션) + `src/routes/auth.js` — `/auth/*`, `/me`. `src/reviews/store.js` + `src/routes/reviews.js` — 가게 후기와 어드민 후기 관리
 - `src/routes/foodPhotos.js` + `src/photos/store.js` — 어드민이 등록한 음식 사진(`GET /food-photos/<키>.jpg`)
 - `src/kakao/` 카카오 검색·매칭, `src/import/` 수집 데이터 → seed SQL, `scripts/import/` 실행 스크립트
 - `data/<program>/` 수집 원본(`episodes.json`, `candidates.json`, `overrides.json`, `NOTES.md`). `data/*/.cache/` 는 git 제외
@@ -49,7 +49,7 @@ npm run import -- <id>                # 카카오 매칭 → db/seeds/<id>.sql
 - 음식 사진(앱 카드·상세의 대표 사진): 어드민 가게 수정 화면에서 가게마다 한 장 + 출처. 직접 찍었거나 써도 된다고 허락받은 사진만. 브라우저가 1200px·400px JPG 로 줄여 올리고, 열은 `places.food_photo`(내용 해시 키)·`food_photo_credit`, 파일은 `FOOD_PHOTO_DIR`(기본 `/app/food-photos`) = 이름 있는 볼륨 `food-photos`. **원본이 이 볼륨에만 있으니 `docker-compose down -v` 를 쓰지 않는다.** 수집·seed 는 이 열을 건드리지 않는다. 사진이 없는 가게는 앱이 그림을 보여 준다.
 - 테스트 APK 배포: 공개 페이지 `GET /download`(로그인 없음, 내려받기 버튼 + PC 용 QR, noindex) · `/download/matcast.apk` · `/download/info`. 파일은 어드민 'APK 배포' 탭에서 올린다(768KB 조각 — nginx 기본 1MB 제한 회피, 첫 조각 zip 확인, 최대 300MB). 저장은 `APK_DIR`(기본 `/app/downloads`) = docker-compose 이름 있는 볼륨 `apk`.
 
-- 후기: `users`·`sessions`(토큰은 해시만)·`reviews`·`review_reports`·`user_blocks`·`reward_events`(009), 출석체크 `attendances`(010, 한국 날짜로 하루 한 번). 로그인 전에는 개수와 뜻 없는 흐린 글 2개만 내려준다 — **실제 후기 글을 로그인 없이 내보내지 않는다.** 포인트는 후기는 가게마다 한 번, 출석은 하루 한 번 대상만 기록(지급은 리워드 서버가 생기면). 로그인은 `.env` `KAKAO_LOGIN=1` 일 때만 켜진다. 켜는 순서는 `docs/handoff.md`.
+- 후기: `users`·`sessions`(토큰은 해시만)·`reviews`·`review_reports`·`user_blocks`·`reward_events`(009), 후기 사진 `review_photos`(012, 후기마다 5장까지, 파일은 `REVIEW_PHOTO_DIR` = 볼륨 `review-photos`, 로그인한 사람만 볼 수 있고 후기를 지우거나 탈퇴하면 파일도 지운다), 출석체크 `attendances`(010, 한국 날짜로 하루 한 번). 로그인 전에는 개수와 뜻 없는 흐린 글 2개만 내려준다 — **실제 후기 글을 로그인 없이 내보내지 않는다.** 포인트는 후기는 가게마다 한 번(사진이 있으면 `with_photo` — 더 준다), 출석은 하루 한 번 대상만 기록(지급은 리워드 서버가 생기면). 카카오는 `.env` `KAKAO_LOGIN=1`, 구글은 `GOOGLE_LOGIN_CLIENT_ID`·`GOOGLE_LOGIN_CLIENT_SECRET` 이 있을 때만 켜지고 앱에는 켜진 것만 보인다(`GET /config` 의 `logins`). 카카오와 구글로 각각 가입하면 다른 회원이다(011). 켜는 순서는 `docs/handoff.md`.
 
 ## 원칙
 

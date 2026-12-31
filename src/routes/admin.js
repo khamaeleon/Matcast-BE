@@ -27,7 +27,7 @@ const regionOf = (address) => (address ? address.split(/\s+/).slice(0, 2).join('
 /**
  * @param {{ query: Function, password?: string, kakaoJsKey?: string, webAppUrl?: string, searchKakao?: (q: string) => Promise<object[]>, hubs?: string[] }} opts
  */
-export default async function adminRoutes(app, { query, password = '', kakaoJsKey = '', webAppUrl = DEFAULT_WEB_APP_URL, searchKakao = null, apkStore = null, foodPhotoStore = null, hubs = hubOrigins(process.env.ADMIN_HUB_ORIGINS) }) {
+export default async function adminRoutes(app, { query, password = '', kakaoJsKey = '', webAppUrl = DEFAULT_WEB_APP_URL, searchKakao = null, apkStore = null, foodPhotoStore = null, reviewPhotoStore, hubs = hubOrigins(process.env.ADMIN_HUB_ORIGINS) }) {
   const html = await readFile(PAGE_HTML, 'utf8');
   const logo = await readFile(LOGO_PNG);
   app.get('/admin/logo.png', async (_req, reply) => reply.type('image/png').header('cache-control', 'no-cache').send(logo));
@@ -80,7 +80,7 @@ export default async function adminRoutes(app, { query, password = '', kakaoJsKe
       return { ok: true, apk: r.meta };
     });
 
-    registerReviewAdmin(api, { query });
+    registerReviewAdmin(api, { query, photos: reviewPhotoStore });
     if (foodPhotoStore) registerFoodPhotoAdmin(api, { query, store: foodPhotoStore });
 
     api.get('/programs', async () => {

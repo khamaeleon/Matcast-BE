@@ -1,13 +1,17 @@
 import assert from 'node:assert/strict';
+import { mkdtemp, readdir, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { after, before, beforeEach, test } from 'node:test';
 
 import { buildApp } from '../src/app.js';
+import { createGoogleLogin } from '../src/auth/google.js';
 import { createKakaoLogin } from '../src/auth/kakao.js';
 import { createSession, sha256, upsertUser } from '../src/auth/session.js';
 import { parseBody, scramble } from '../src/reviews/store.js';
 import { createTestDb } from './helpers/pgliteDb.js';
 
-let db, app, admin;
+let db, app, admin, dir;
 const calls = [];
 // 카카오 흉내: code 'kakao-<번호>' → 회원번호 <번호>
 const fakeFetch = async (url, opts = {}) => {
@@ -20,17 +24,27 @@ const fakeFetch = async (url, opts = {}) => {
   if (url.endsWith('/v2/user/me')) return json({ id: Number(opts.headers.authorization.slice(7)) });
   return json({ id: 1 });
 };
+// 구글 흉내: code 'google-<번호>' → 계정 번호 <번호>. 'other-' 는 다른 앱에 준 것, 'old-' 는 기한이 지난 것
+const fakeGoogle = async (url, opts) => {
+  calls.push({ url: String(url), body: String(opts.body) });
+  const [kind, sub] = opts.body.get('code').split('-');
+  if (!['google', 'other', 'old'].includes(kind)) return new Response('{"error":"invalid_grant"}', { status: 400 });
+  const claims = { iss: 'https://accounts.google.com', aud: kind === 'other' ? 'someone' : 'gid', sub, exp: Date.now() / 1000 + (kind === 'old' ? -10 : 3600) };
+  return new Response(JSON.stringify({ id_token: `h.${Buffer.from(JSON.stringify(claims)).toString('base64url')}.s` }));
+};
 const TEXT = '국물이 진하고 줄이 길어요';
 
 before(async () => {
   db = await createTestDb();
   await db.exec(`insert into places (id, name, lat, lng, status) values (1, '가', 37.5, 127, 'active'), (2, '나', 37.5, 127, 'active'), (3, '숨김', 37.5, 127, 'hidden')`);
   const kakaoLogin = createKakaoLogin({ restKey: 'rest', clientSecret: 'sec', adminKey: 'adm', redirectUri: 'https://x.test/auth/kakao/callback', fetch: fakeFetch });
-  app = buildApp({ query: db.query, kakaoLogin, admin: { password: 'pw' } });
+  const googleLogin = createGoogleLogin({ clientId: 'gid', clientSecret: 'gsec', redirectUri: 'https://x.test/auth/google/callback', fetch: fakeGoogle });
+  dir = await mkdtemp(join(tmpdir(), 'matcast-review-'));
+  app = buildApp({ query: db.query, reviewPhotoDir: dir, kakaoLogin, googleLogin, admin: { password: 'pw' } });
   admin = (await app.inject({ method: 'POST', url: '/admin/api/login', payload: { password: 'pw' } })).json().token;
 });
 beforeEach(() => db.exec('delete from users'));
-after(async () => { await app.close(); await db.close(); });
+after(async () => { await app.close(); await db.close(); await rm(dir, { recursive: true, force: true }); });
 
 const call = (method, url, token, payload) => app.inject({ method, url, payload, headers: token ? { authorization: `Bearer ${token}` } : {} });
 const login = async (kakaoId) => createSession(db.query, await upsertUser(db.query, String(kakaoId)));
@@ -38,13 +52,13 @@ const past = () => db.exec("update reviews set created_at = created_at - interva
 const write = async (token, place = 1, body = TEXT) => { const r = await call('POST', `/places/${place}/reviews`, token, { body }); await past(); return r; };
 const rewards = () => db.query('select place_id, status from reward_events order by place_id');
 
-async function kakaoFlow({ kakaoCode = 'kakao-77', verifier = 'v'.repeat(43), tokenVerifier = verifier } = {}) {
-  const start = await app.inject(`/auth/kakao/start?challenge=${sha256(verifier)}`);
+async function kakaoFlow({ via = 'kakao', kakaoCode = `${via}-77`, verifier = 'v'.repeat(43), tokenVerifier = verifier } = {}) {
+  const start = await app.inject(`/auth/${via}/start?challenge=${sha256(verifier)}`);
   const state = new URL(start.headers.location).searchParams.get('state');
-  const back = await app.inject(`/auth/kakao/callback?${new URLSearchParams({ state, ...(kakaoCode ? { code: kakaoCode } : { error: 'access_denied' }) })}`);
+  const back = await app.inject(`/auth/${via}/callback?${new URLSearchParams({ state, ...(kakaoCode ? { code: kakaoCode } : { error: 'access_denied' }) })}`);
   const params = new URLSearchParams(/href="matcast:\/\/auth\?([^"]*)"/.exec(back.body)[1]);
   const token = () => call('POST', '/auth/token', null, { code: params.get('code'), verifier: tokenVerifier });
-  return { start, params, token };
+  return { start, state, params, token };
 }
 
 test('카카오 로그인: 시작 → 돌아옴 → 토큰, 같은 사람은 같은 회원', async () => {
@@ -76,6 +90,30 @@ test('카카오 로그인: verifier 가 다르거나 state 를 고쳤거나 취�
   assert.equal((await db.query('select 1 from users')).length, 1); // verifier 가 다른 첫 번째만 카카오 확인까지 갔다
 });
 
+test('구글 로그인: 번호만 받아 회원을 만들고, 같은 번호의 카카오 회원과는 다른 회원', async () => {
+  const g = await kakaoFlow({ via: 'google' });
+  const to = new URL(g.start.headers.location);
+  assert.equal(to.origin + to.pathname, 'https://accounts.google.com/o/oauth2/v2/auth');
+  assert.deepEqual(['client_id', 'redirect_uri', 'scope'].map((k) => to.searchParams.get(k)), ['gid', 'https://x.test/auth/google/callback', 'openid']);
+  const first = (await g.token()).json();
+  assert.ok(calls.some((c) => c.body.includes('client_secret=gsec')));
+  const again = (await (await kakaoFlow({ via: 'google' })).token()).json();
+  assert.equal(again.user.id, first.user.id);
+  const kakao = (await (await kakaoFlow()).token()).json();
+  assert.notEqual(kakao.user.id, first.user.id);
+  // 구글 회원이 탈퇴해도 카카오에는 아무것도 보내지 않는다
+  const before = calls.length;
+  assert.equal((await call('DELETE', '/me', first.token)).statusCode, 200);
+  assert.equal(calls.length, before);
+});
+
+test('구글 로그인: 다른 앱에 준 것·기한이 지난 것·카카오에서 시작한 로그인은 받지 않는다', async () => {
+  for (const kakaoCode of ['other-1', 'old-1', 'bad']) assert.equal((await kakaoFlow({ via: 'google', kakaoCode })).params.get('error'), 'failed', kakaoCode);
+  const { state } = await kakaoFlow({ kakaoCode: null });
+  assert.match((await app.inject(`/auth/google/callback?${new URLSearchParams({ code: 'google-1', state })}`)).body, /error=expired/);
+  assert.equal((await db.query('select 1 from users')).length, 0);
+});
+
 test('로그인 전: 개수와 뜻 없는 글자 2개만, 실제 글·닉네임은 나가지 않는다', async () => {
   const t = await login(1);
   for (const s of ['하나', '둘둘', '셋셋']) assert.equal((await write(t, 1, `${s} ${TEXT}`)).statusCode, 201);
@@ -104,10 +142,14 @@ test('로그인하면 보이고, 내 글만 고치고 지운다', async () => {
   assert.equal((await call('GET', '/places/1/reviews', a)).json().count, 0);
 });
 
-test('GET /config 의 login: 카카오 설정이 있을 때만 true', async () => {
-  assert.equal((await app.inject('/config')).json().login, true);
+test('GET /config 의 logins: 설정이 있는 로그인만, 예전 앱이 읽는 login 은 카카오만', async () => {
+  const got = async (a) => { const { login, logins } = (await a.inject('/config')).json(); return { login, logins }; };
+  assert.deepEqual(await got(app), { login: true, logins: ['kakao', 'google'] });
+  const only = buildApp({ query: db.query, googleLogin: {} });
+  assert.deepEqual(await got(only), { login: false, logins: ['google'] });
+  await only.close();
   const off = buildApp({ query: db.query });
-  assert.equal((await off.inject('/config')).json().login, false);
+  assert.deepEqual(await got(off), { login: false, logins: [] });
   await off.close();
 });
 
@@ -138,6 +180,84 @@ test('포인트 대상: 가게마다 한 번, 지우거나 숨기면 빠지고 �
   await call('DELETE', `/reviews/${two.id}`, t);
   await write(t);
   assert.equal((await rewards())[0].status, 'paid');
+});
+
+const jpeg = (size = 300) => Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(size, 7)]).toString('base64');
+const upload = async (token) => (await call('POST', '/review-photos', token, { large: jpeg(), thumb: jpeg(50) })).json();
+const files = async () => (await readdir(dir)).length;
+const withPhoto = async () => (await db.query('select status, with_photo from reward_events where place_id = 1'))[0];
+const rewardOf = async (token) => (await call('GET', '/places/1/reviews', token)).json().reward;
+
+test('사진 후기: 올린 순서대로 붙고, 포인트를 더 받는 대상이 되고, 빼거나 지우면 파일까지 지워진다', async () => {
+  const [t, other] = [await login(1), await login(2)];
+  const before = await files();
+  assert.equal(await rewardOf(t), 'all');
+  const [p1, p2] = [await upload(t), await upload(t)];
+  assert.notEqual(p1.key, p2.key); // 같은 사진이어도 주소가 다르다
+  assert.equal(await files(), before + 4);
+  const res = await call('POST', '/places/1/reviews', t, { body: TEXT, photos: [p2.key, p1.key] });
+  assert.equal(res.statusCode, 201);
+  assert.deepEqual(res.json().photos, [p2, p1]);
+  const { id } = res.json();
+  assert.deepEqual((await call('GET', '/places/1/reviews', other)).json().reviews[0].photos, [p2, p1]);
+  assert.deepEqual([await withPhoto(), await rewardOf(t)], [{ status: 'pending', with_photo: true }, 'done']);
+  // 예전 앱은 photos 없이 고친다 — 사진은 그대로
+  assert.deepEqual((await call('PATCH', `/reviews/${id}`, t, { body: `${TEXT}!` })).json().photos, [p2, p1]);
+  const p3 = await upload(t);
+  assert.deepEqual((await call('PATCH', `/reviews/${id}`, t, { body: TEXT, photos: [p1.key, p3.key] })).json().photos, [p1, p3]);
+  assert.equal(await files(), before + 4);
+  await call('PATCH', `/reviews/${id}`, t, { body: TEXT, photos: [] });
+  assert.deepEqual([await withPhoto(), await rewardOf(t), await files()], [{ status: 'pending', with_photo: false }, 'photo', before]);
+  await call('PATCH', `/reviews/${id}`, t, { body: TEXT, photos: [(await upload(t)).key] });
+  assert.equal((await withPhoto()).with_photo, true);
+  await call('DELETE', `/reviews/${id}`, t);
+  assert.deepEqual([await withPhoto(), await rewardOf(t), await files()], [{ status: 'cancelled', with_photo: false }, 'all', before]);
+  // 지급이 끝난 뒤에는 더 받을 수 있다고 하지 않는다
+  await past();
+  await write(t);
+  await db.exec("update reward_events set status = 'paid'");
+  assert.equal(await rewardOf(t), 'done');
+});
+
+test('사진 보기: 로그인한 사람만, 숨긴 후기의 사진은 올린 사람과 어드민만', async () => {
+  const [t, other] = [await login(1), await login(2)];
+  const p = await upload(t);
+  const get = async (url, token) => (await call('GET', url, token)).statusCode;
+  assert.deepEqual([await get(p.url, t), await get(p.url, other), await get(p.url)], [200, 404, 401]); // 아직 후기에 붙지 않았다
+  const { id } = (await call('POST', '/places/1/reviews', t, { body: TEXT, photos: [p.key] })).json();
+  const ok = await call('GET', p.thumbUrl, other);
+  assert.deepEqual([ok.statusCode, ok.headers['content-type'], ok.headers['cache-control']], [200, 'image/jpeg', 'private, max-age=86400']);
+  const locked = await call('GET', '/places/1/reviews');
+  assert.ok(!locked.body.includes(p.key)); // 로그인 전에는 사진 주소도 나가지 않는다
+  await call('PATCH', `/admin/api/reviews/${id}`, admin, { status: 'hidden' });
+  assert.deepEqual([await get(p.url, t), await get(p.url, other)], [200, 404]);
+  assert.deepEqual((await call('GET', '/admin/api/reviews?filter=hidden', admin)).json().items[0].photos, [p.key]);
+  assert.deepEqual([await get(`/admin/api${p.url}`, admin), await get(`/admin/api${p.url}`), await get('/admin/api/review-photos/..%2f..%2fetc%2fpasswd', admin)], [200, 401, 404]);
+  assert.equal((await withPhoto()).with_photo, false);
+});
+
+test('사진: 남의 사진·이미 쓴 사진·6장·사진이 아닌 파일은 막고, 탈퇴하거나 하루 지나면 지워진다', async () => {
+  const [t, other] = [await login(1), await login(2)];
+  const before = await files();
+  const post = async (token, photos, place = 1) => { const r = await call('POST', `/places/${place}/reviews`, token, { body: TEXT, photos }); await past(); return r.statusCode; };
+  const p = await upload(t);
+  assert.equal(await post(other, [p.key]), 400);
+  assert.equal(await post(t, [p.key, p.key]), 400);
+  assert.equal(await post(t, 'x'), 400);
+  assert.equal(await post(t, ['../x']), 400);
+  assert.equal(await post(t, Array.from({ length: 6 }, (_, i) => String(i).repeat(32))), 400);
+  assert.equal(await post(t, [p.key]), 201);
+  assert.equal(await post(t, [p.key], 2), 400);
+  assert.equal((await call('POST', '/review-photos', null, { large: jpeg(), thumb: jpeg() })).statusCode, 401);
+  assert.equal((await call('POST', '/review-photos', t, { large: Buffer.from('hello').toString('base64'), thumb: jpeg() })).statusCode, 400);
+  assert.equal((await call('POST', '/review-photos', t, { large: jpeg(601 * 1024), thumb: jpeg() })).statusCode, 400);
+  // 앱이 보내는 가장 큰 사진도 서버 요청 제한(1MB) 안이다
+  assert.equal((await call('POST', '/review-photos', t, { large: jpeg(600 * 1024 - 4), thumb: jpeg(100 * 1024 - 4) })).statusCode, 201);
+  await db.exec("update review_photos set created_at = created_at - interval '2 days' where review_id is null");
+  await upload(t); // 올려만 둔 사진을 이때 정리한다
+  assert.equal(await files(), before + 4);
+  await call('DELETE', '/me', t);
+  assert.equal(await files(), before);
 });
 
 test('짧은 글·긴 글·없는 가게·도배는 막는다', async () => {

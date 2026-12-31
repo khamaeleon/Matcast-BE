@@ -3,8 +3,10 @@
 // GET /health      상태 확인 (DB 연결 포함)
 // GET /places      active 가게 + 출연 프로그램 뱃지 + 출연 목록 + 등록한 음식 사진 (5분 캐시, gzip)
 // GET /programs    활성 프로그램 목록
+// GET /privacy     개인정보처리방침 페이지
 // GET /config      앱 설정(광고, 카카오 로그인을 쓸 수 있는지) — 앱을 켤 때 한 번 읽는다
 
+import { readFileSync } from 'node:fs';
 import { promisify } from 'node:util';
 import { gzip } from 'node:zlib';
 
@@ -50,11 +52,16 @@ export const PLACES_SQL = `
    where p.status = 'active'
    order by p.id`;
 
-export default async function publicRoutes(app, { query, loginReady = false }) {
+const PRIVACY = readFileSync(new URL('../privacy/page.html', import.meta.url), 'utf8');
+
+export default async function publicRoutes(app, { query, logins = [] }) {
   app.get('/health', async () => {
     await query('select 1');
     return { ok: true };
   });
+
+  // 개인정보처리방침 — 앱·구글 로그인 화면·스토어가 이 주소를 연다
+  app.get('/privacy', async (_req, reply) => reply.type('text/html; charset=utf-8').header('cache-control', 'no-cache').header('x-content-type-options', 'nosniff').send(PRIVACY));
 
   app.get('/places', async (req, reply) => {
     reply.header('cache-control', 'public, max-age=300').header('vary', 'accept-encoding');
@@ -68,7 +75,8 @@ export default async function publicRoutes(app, { query, loginReady = false }) {
 
   app.get('/config', async (_req, reply) => {
     reply.header('cache-control', 'no-cache');
-    return { ads: await getAds(query), login: loginReady };
+    // logins: 고를 수 있는 로그인. login 은 카카오 버튼만 있는 예전 앱(1.0.7 까지)이 읽는다
+    return { ads: await getAds(query), login: logins.includes('kakao'), logins };
   });
 
   app.get('/programs', async () =>

@@ -1,12 +1,13 @@
 // 앱 로그인·내 정보
 //
-// GET  /auth/kakao/start?challenge=  카카오 로그인 화면으로 보낸다(challenge = 앱이 만든 verifier 의 SHA-256)
-// GET  /auth/kakao/callback          카카오가 돌아오는 곳 → matcast://auth?code=… 로 앱을 연다
+// GET  /auth/<kakao|google>/start?challenge=  로그인 화면으로 보낸다(challenge = 앱이 만든 verifier 의 SHA-256)
+// GET  /auth/<kakao|google>/callback          카카오·구글이 돌아오는 곳 → matcast://auth?code=… 로 앱을 연다
 // POST /auth/token {code, verifier}  로그인 토큰 받기(code 는 2분·한 번)
 // POST /auth/logout · GET/PATCH/DELETE /me · DELETE /me/blocks · POST /me/attendance(출석체크)
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 
 import { bearer, createSession, requireUser, sha256, upsertUser } from '../auth/session.js';
+import { removeFiles } from '../reviews/store.js';
 
 const STATE_MS = 10 * 60 * 1000;
 const CODE_MS = 2 * 60 * 1000;
@@ -19,42 +20,44 @@ const page = (href, text) => `<!doctype html><html lang="ko"><meta charset="utf-
 <style>body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:#FFF6E6;color:#3B2114;font:16px sans-serif}a{background:#FF7A1F;color:#2B1208;font-weight:800;text-decoration:none;padding:15px 28px;border-radius:26px}</style>
 <p>${text}</p><a href="${href}">맛캐스트로 돌아가기</a><script>location.replace(${JSON.stringify(href)})</script></html>`;
 
-/** kakao: createKakaoLogin(...) 결과, 없으면 로그인을 쓸 수 없다 */
-export default async function authRoutes(app, { query, kakao = null }) {
+/** kakao·google: createKakaoLogin·createGoogleLogin 결과, 없으면 그 로그인을 쓸 수 없다 */
+export default async function authRoutes(app, { query, kakao = null, google = null, photos }) {
   // 서버를 다시 켜면 진행 중이던 로그인만 처음부터 다시 하면 된다
   const key = randomBytes(32);
   const sign = (v) => createHmac('sha256', key).update(v).digest('base64url');
   const codes = new Map();
   const auth = requireUser(query);
 
-  app.get('/auth/kakao/start', async (req, reply) => {
-    const challenge = String(req.query.challenge ?? '');
-    if (!kakao) return reply.code(503).send({ error: '로그인을 준비하고 있어요' });
-    if (!/^[\w-]{43}$/.test(challenge)) return reply.code(400).send({ error: '잘못된 요청이에요' });
-    const head = `${Date.now() + STATE_MS}.${challenge}`;
-    return reply.header('cache-control', 'no-store').redirect(kakao.authorizeUrl(`${head}.${sign(head)}`));
-  });
+  for (const [name, provider, label] of [['kakao', kakao, '카카오'], ['google', google, '구글']]) {
+    app.get(`/auth/${name}/start`, async (req, reply) => {
+      const challenge = String(req.query.challenge ?? '');
+      if (!provider) return reply.code(503).send({ error: '로그인을 준비하고 있어요' });
+      if (!/^[\w-]{43}$/.test(challenge)) return reply.code(400).send({ error: '잘못된 요청이에요' });
+      const head = `${Date.now() + STATE_MS}.${challenge}`;
+      return reply.header('cache-control', 'no-store').redirect(provider.authorizeUrl(`${head}.${sign(`${name}.${head}`)}`));
+    });
 
-  // 주소에 일회용 값이 있어 접속 기록을 남기지 않는다
-  app.get('/auth/kakao/callback', { logLevel: 'warn' }, async (req, reply) => {
-    const send = (params, text) => reply.type('text/html; charset=utf-8').header('cache-control', 'no-store').send(page(`${APP_URL}?${params}`, text));
-    const [exp, challenge, sig] = String(req.query.state ?? '').split('.');
-    const want = Buffer.from(sign(`${exp}.${challenge}`));
-    const got = Buffer.from(sig ?? '');
-    if (!kakao || want.length !== got.length || !timingSafeEqual(want, got) || Number(exp) < Date.now()) return send('error=expired', '로그인 시간이 지났어요. 앱에서 다시 시도해 주세요');
-    if (!req.query.code) return send('error=cancel', '로그인을 취소했어요');
-    let userId;
-    try {
-      userId = await upsertUser(query, await kakao.userId(String(req.query.code)));
-    } catch (err) {
-      req.log.error({ message: err.message }, '카카오 로그인 실패');
-      return send('error=failed', '로그인하지 못했어요. 앱에서 다시 시도해 주세요');
-    }
-    for (const [k, v] of codes) if (v.exp < Date.now()) codes.delete(k);
-    const code = randomBytes(24).toString('base64url');
-    codes.set(code, { userId, challenge, exp: Date.now() + CODE_MS });
-    return send(`code=${code}`, '로그인했어요');
-  });
+    // 주소에 일회용 값이 있어 접속 기록을 남기지 않는다
+    app.get(`/auth/${name}/callback`, { logLevel: 'warn' }, async (req, reply) => {
+      const send = (params, text) => reply.type('text/html; charset=utf-8').header('cache-control', 'no-store').send(page(`${APP_URL}?${params}`, text));
+      const [exp, challenge, sig] = String(req.query.state ?? '').split('.');
+      const want = Buffer.from(sign(`${name}.${exp}.${challenge}`));
+      const got = Buffer.from(sig ?? '');
+      if (!provider || want.length !== got.length || !timingSafeEqual(want, got) || Number(exp) < Date.now()) return send('error=expired', '로그인 시간이 지났어요. 앱에서 다시 시도해 주세요');
+      if (!req.query.code) return send('error=cancel', '로그인을 취소했어요');
+      let userId;
+      try {
+        userId = await upsertUser(query, await provider.userId(String(req.query.code)), name);
+      } catch (err) {
+        req.log.error({ message: err.message }, `${label} 로그인 실패`);
+        return send('error=failed', '로그인하지 못했어요. 앱에서 다시 시도해 주세요');
+      }
+      for (const [k, v] of codes) if (v.exp < Date.now()) codes.delete(k);
+      const code = randomBytes(24).toString('base64url');
+      codes.set(code, { userId, challenge, exp: Date.now() + CODE_MS });
+      return send(`code=${code}`, '로그인했어요');
+    });
+  }
 
   app.post('/auth/token', async (req, reply) => {
     const code = String(req.body?.code ?? '');
@@ -82,10 +85,12 @@ export default async function authRoutes(app, { query, kakao = null }) {
     return me(req.user.id);
   });
 
-  // 탈퇴: 후기·신고·포인트 대상 기록까지 함께 지워진다(on delete cascade)
+  // 탈퇴: 후기·사진·신고·포인트 대상 기록까지 함께 지워진다(on delete cascade)
   app.delete('/me', { preHandler: auth }, async (req) => {
+    const files = await query('select key from review_photos where user_id = $1', [req.user.id]);
     await query('delete from users where id = $1', [req.user.id]);
-    await kakao?.unlink(req.user.kakao_id).catch((err) => req.log.error({ message: err.message }, '카카오 연결 끊기 실패'));
+    await removeFiles(photos, files.map((f) => f.key), req.log);
+    if (req.user.kakao_id) await kakao?.unlink(req.user.kakao_id).catch((err) => req.log.error({ message: err.message }, '카카오 연결 끊기 실패'));
     return { ok: true };
   });
 

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko">
+<!-- 개인정보처리방침(GET /privacy). 모으는 정보·받는 회사·지우는 방식·접속 기록 보관 기간(nginx logrotate)을 바꾸면 여기도 고친다 -->
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>맛캐스트 개인정보처리방침</title>
+<style>
+  :root { --bg: #FFF6E6; --card: #FFFFFF; --text: #3B2114; --sub: #7D5B47; --line: #F0DDC2; --link: #B34400; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #1A110B; --card: #2A1D15; --text: #FBEEDD; --sub: #C6AB95; --line: #443125; --link: #FFA366; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+  main { max-width: 720px; margin: 0 auto; padding: 40px 16px 72px; }
+  h1 { font-size: 28px; line-height: 1.3; margin: 0 0 8px; }
+  h2 { font-size: 20px; line-height: 1.4; margin: 40px 0 8px; }
+  p { margin: 8px 0; }
+  ul { margin: 8px 0; padding-left: 20px; }
+  li { margin: 6px 0; }
+  .sub { color: var(--sub); }
+  a { color: var(--link); }
+  a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); margin: 12px 0; font-size: 15px; }
+  th, td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+  /* 좁은 화면에서는 한 줄을 한 묶음으로 쌓는다 */
+  @media (max-width: 560px) {
+    thead { display: none; }
+    table, tbody, tr, td { display: block; }
+    table { background: none; }
+    tr { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
+    td { border: 0; padding: 3px 0; }
+    td:first-child { font-weight: 700; }
+    td[data-l]::before { content: attr(data-l); display: block; color: var(--sub); font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>맛캐스트 개인정보처리방침</h1>
+  <p class="sub">시행일 2027년 1월 1일</p>
+  <p>맛캐스트는 방송에 나온 맛집을 지도로 보여 주는 앱이에요. 어떤 정보를 왜 다루고 언제 지우는지 알려 드려요. 로그인하지 않아도 지도·목록·가게 정보를 볼 수 있어요.</p>
+
+  <h2>1. 다루는 정보와 이유</h2>
+  <table>
+    <thead><tr><th>언제</th><th>정보</th><th>쓰는 곳</th></tr></thead>
+    <tbody>
+      <tr><td>로그인할 때</td><td data-l="정보">카카오 회원번호 또는 구글 계정 번호, 가입한 시각, 로그인 상태를 확인하는 값</td><td data-l="쓰는 곳">회원을 알아보고 로그인을 유지해요</td></tr>
+      <tr><td>후기를 쓸 때</td><td data-l="정보">닉네임, 후기 글, 직접 고른 사진(최대 5장), 쓴 시각</td><td data-l="쓰는 곳">로그인한 다른 사람에게 후기를 보여 줘요</td></tr>
+      <tr><td>신고하거나 가릴 때</td><td data-l="정보">신고한 후기와 이유, 가린 사람</td><td data-l="쓰는 곳">문제가 있는 후기를 확인하고, 가린 사람의 글을 숨겨요</td></tr>
+      <tr><td>출석체크를 하거나 후기를 쓸 때</td><td data-l="정보">출석한 날짜, 포인트를 받을 후기 기록</td><td data-l="쓰는 곳">나중에 포인트를 드릴 대상을 확인해요</td></tr>
+      <tr><td>앱이 서버에 연결할 때</td><td data-l="정보">IP 주소, 접속한 시각, 요청한 주소 같은 접속 기록</td><td data-l="쓰는 곳">오류를 찾고 비정상 접속을 막아요</td></tr>
+      <tr><td>광고가 나올 때</td><td data-l="정보">광고 ID, IP 주소, 기기 정보, 광고를 보거나 누른 기록</td><td data-l="쓰는 곳">구글 애드몹이 광고를 보여 주고 성과를 재요</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>카카오와 구글에서 이름, 이메일, 프로필 사진을 받지 않아요. 닉네임은 처음에 자동으로 만들어지고 직접 바꿀 수 있어요.</li>
+    <li>후기 사진은 올리기 전에 앱이 새로 만들어서 촬영 위치 같은 정보를 지워요. 사진에 얼굴이나 개인정보가 보이지 않는지 확인해 주세요.</li>
+    <li>앱은 직접 고른 사진만 받아요. 사진첩 전체나 카메라 권한은 요청하지 않아요.</li>
+  </ul>
+
+  <h2>2. 위치 정보</h2>
+  <p>위치 권한을 허용하면 근처 맛집을 보여 주고 거리를 계산하는 데 써요. 이 계산은 휴대폰 안에서 하고, 맛캐스트 서버로 위치를 보내거나 저장하지 않아요.</p>
+  <p>지도 화면은 카카오맵을 써요. 내 위치 근처의 지도를 불러오면 카카오에 보고 있는 지도 영역과 IP 주소가 전달될 수 있어요.</p>
+  <p>위치 권한은 휴대폰 설정에서 언제든 끌 수 있고, 꺼도 앱을 쓸 수 있어요.</p>
+
+  <h2>3. 휴대폰에만 저장하는 정보</h2>
+  <p>가고 싶은 곳, 가봤어요, 테마와 소리 설정은 맛캐스트 서버로 보내지 않고 휴대폰에 저장해요. 안드로이드의 백업을 켜 두었다면 본인의 구글 계정에 함께 백업될 수 있어요. 앱을 지우면 휴대폰에서 없어져요.</p>
+
+  <h2>4. 보관 기간과 지우는 방법</h2>
+  <ul>
+    <li><b>회원 정보, 출석, 포인트 대상 기록</b>은 탈퇴할 때까지 보관하고, 탈퇴하면 바로 지워요.</li>
+    <li><b>후기와 사진</b>은 직접 지우거나 탈퇴하면 바로 지워요. 사진 파일도 함께 지워요.</li>
+    <li><b>올리기만 하고 후기에 넣지 않은 사진</b>은 하루가 지난 뒤 다음 사진을 올릴 때 지우고, 늦어도 탈퇴할 때 지워요.</li>
+    <li><b>로그인 상태를 확인하는 값</b>은 180일 동안 쓸 수 있고, 로그아웃하면 바로 지워요.</li>
+    <li><b>접속 기록</b>은 3개월 동안 보관한 뒤 지워요.</li>
+  </ul>
+  <p>법에서 더 오래 보관하라고 정한 정보가 있으면 그 기간 동안만 따로 보관해요. 지운 정보는 되돌릴 수 없어요.</p>
+
+  <h2>5. 다른 회사가 다루는 정보</h2>
+  <p>개인정보를 팔지 않아요. 앱 기능에 필요한 아래 회사의 서비스를 써요.</p>
+  <table>
+    <thead><tr><th>회사</th><th>하는 일</th><th>전달되는 정보</th></tr></thead>
+    <tbody>
+      <tr><td>Amazon Web Services</td><td data-l="하는 일">서버와 데이터 보관(서울)</td><td data-l="전달되는 정보">1번에서 맛캐스트 서버에 저장하는 정보</td></tr>
+      <tr><td>카카오</td><td data-l="하는 일">카카오 로그인, 지도</td><td data-l="전달되는 정보">로그인 요청, IP 주소, 보고 있는 지도 영역</td></tr>
+      <tr><td>Google LLC</td><td data-l="하는 일">구글 로그인, 가게 사진, 광고(애드몹)</td><td data-l="전달되는 정보">로그인 요청, IP 주소, 기기 정보, 광고 ID, 광고를 보거나 누른 기록</td></tr>
+    </tbody>
+  </table>
+  <p>각 회사가 정보를 다루는 방법은 <a href="https://www.kakao.com/policy/privacy">카카오 개인정보처리방침</a>과 <a href="https://policies.google.com/privacy?hl=ko">구글 개인정보처리방침</a>에서 볼 수 있어요.</p>
+
+  <h2>6. 해외로 전달되는 정보</h2>
+  <ul>
+    <li><b>받는 곳</b>: Google LLC(미국 등 구글 서버가 있는 나라), <a href="https://support.google.com/policies/contact/general_privacy_form">구글 개인정보 문의</a></li>
+    <li><b>정보와 목적</b>: 5번 표의 구글 항목과 같아요</li>
+    <li><b>전달 시점과 방법</b>: 구글 로그인을 하거나 가게 사진 또는 광고를 불러올 때 인터넷으로 전달돼요</li>
+    <li><b>보관 기간</b>: 구글 개인정보처리방침에서 정한 기간</li>
+    <li><b>원하지 않을 때</b>: 구글 로그인 대신 카카오로 로그인하거나 로그인 없이 쓸 수 있어요. 광고 ID는 아래 방법으로 지울 수 있어요. 가게 사진과 광고를 불러올 때 IP 주소가 전달되는 것은 앱에서 따로 끌 수 없어요.</li>
+  </ul>
+
+  <h2>7. 맞춤 광고 끄기</h2>
+  <p>안드로이드 설정의 '개인 정보 보호' 또는 'Google' 메뉴에서 '광고'를 열고 광고 ID를 삭제하면 돼요. 메뉴 이름은 휴대폰마다 조금 다를 수 있어요. 광고 ID를 삭제해도 광고는 나오지만, 광고 ID를 이용한 맞춤 광고에는 쓰이지 않아요.</p>
+
+  <h2 id="delete">8. 내 정보 보기, 고치기, 지우기</h2>
+  <ul>
+    <li><b>닉네임</b>: MY 탭 → 설정 → 닉네임에서 바꿔요.</li>
+    <li><b>후기와 사진</b>: 가게 상세의 내 후기에서 고치거나 지워요.</li>
+    <li><b>회원 탈퇴</b>: MY 탭 → 설정 → 회원 탈퇴에서 해요. 계정, 후기, 사진, 출석, 포인트 대상 기록을 모두 지워요.</li>
+    <li><b>앱을 이미 지웠다면</b>: 아래 이메일로 닉네임과 로그인한 방법(카카오 또는 구글)을 보내 주세요. 본인인지 확인한 뒤 지워 드려요.</li>
+  </ul>
+  <p>내 정보를 보여 달라고 하거나 처리를 멈춰 달라고 이메일로 요청할 수도 있어요. 카카오나 구글 계정에 남은 연결은 각 계정의 설정에서 끊을 수 있어요.</p>
+
+  <h2>9. 어린이</h2>
+  <p>만 14세 미만은 회원으로 가입할 수 없어요. 가입한 사실을 알게 되면 계정과 정보를 지워요.</p>
+
+  <h2>10. 안전하게 지키는 방법</h2>
+  <ul>
+    <li>앱과 서버는 암호화된 연결(HTTPS)로 정보를 주고받아요.</li>
+    <li>로그인 상태를 확인하는 값은 서버에 원래 값 대신 되돌릴 수 없게 바꾼 값으로 저장해요.</li>
+    <li>후기 글과 사진은 로그인한 사람만 볼 수 있고, 관리 화면은 비밀번호로 막아요.</li>
+  </ul>
+
+  <h2>11. 문의</h2>
+  <p>운영자·개인정보 보호책임자: 맛캐스트<br />이메일: <a href="mailto:ytkim.develop@gmail.com">ytkim.develop@gmail.com</a></p>
+  <p>다른 기관의 도움이 필요하면 아래에 문의할 수 있어요.</p>
+  <ul>
+    <li>개인정보침해신고센터 118 (<a href="https://privacy.kisa.or.kr">privacy.kisa.or.kr</a>)</li>
+    <li>개인정보분쟁조정위원회 1833-6972 (<a href="https://www.kopico.go.kr">kopico.go.kr</a>)</li>
+    <li>대검찰청 1301, 경찰청 182</li>
+  </ul>
+
+  <h2>12. 바뀔 때</h2>
+  <p>내용이 바뀌면 시행하기 7일 전부터 이 페이지에 알려요. 모으는 정보나 쓰는 이유가 크게 바뀌면 앱에서도 알려 드려요.</p>
+</main>
+</body>
+</html>

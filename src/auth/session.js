@@ -5,10 +5,14 @@ const DAYS = 180;
 export const sha256 = (v) => createHash('sha256').update(v).digest('base64url');
 export const newNickname = () => `맛손님${randomInt(10000, 100000)}`;
 
-/** 회원번호로 회원을 찾거나 만든다 */
-export async function upsertUser(query, kakaoId) {
-  const [u] = await query(`insert into users (kakao_id, nickname) values ($1, $2)
-                           on conflict (kakao_id) do update set kakao_id = excluded.kakao_id returning id`, [kakaoId, newNickname()]);
+const ID_COLUMN = { kakao: 'kakao_id', google: 'google_id' };
+
+/** 카카오·구글이 알려 준 번호로 회원을 찾거나 만든다 */
+export async function upsertUser(query, providerId, provider = 'kakao') {
+  const col = ID_COLUMN[provider];
+  if (!col) throw new Error(`모르는 로그인: ${provider}`);
+  const [u] = await query(`insert into users (${col}, nickname) values ($1, $2)
+                           on conflict (${col}) do update set ${col} = excluded.${col} returning id`, [providerId, newNickname()]);
   return u.id;
 }
 
