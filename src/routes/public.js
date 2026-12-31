@@ -3,7 +3,7 @@
 // GET /health      상태 확인 (DB 연결 포함)
 // GET /places      active 가게 + 출연 프로그램 뱃지 + 출연 목록 + 등록한 음식 사진 (5분 캐시, gzip)
 // GET /programs    활성 프로그램 목록
-// GET /config      앱 설정(광고) — 앱을 켤 때 한 번 읽는다
+// GET /config      앱 설정(광고, 카카오 로그인을 쓸 수 있는지) — 앱을 켤 때 한 번 읽는다
 
 import { promisify } from 'node:util';
 import { gzip } from 'node:zlib';
@@ -50,7 +50,7 @@ export const PLACES_SQL = `
    where p.status = 'active'
    order by p.id`;
 
-export default async function publicRoutes(app, { query }) {
+export default async function publicRoutes(app, { query, loginReady = false }) {
   app.get('/health', async () => {
     await query('select 1');
     return { ok: true };
@@ -68,7 +68,7 @@ export default async function publicRoutes(app, { query }) {
 
   app.get('/config', async (_req, reply) => {
     reply.header('cache-control', 'no-cache');
-    return { ads: await getAds(query) };
+    return { ads: await getAds(query), login: loginReady };
   });
 
   app.get('/programs', async () =>

@@ -19,7 +19,7 @@ after(async () => {
 });
 
 const put = (payload, auth = token) => app.inject({ method: 'PUT', url: '/admin/api/ads', headers: { authorization: `Bearer ${auth}` }, payload });
-const config = async () => (await app.inject('/config')).json();
+const config = async () => { const { ads } = (await app.inject('/config')).json(); return { ads }; };
 const area = (enabled, androidUnit = '') => ({ enabled, androidUnit });
 
 test('저장한 적이 없으면 두 위치 모두 테스트 광고', async () => {

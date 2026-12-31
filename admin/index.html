@@ -165,8 +165,8 @@
   .mapmsg{padding:20px;color:var(--sub);font-size:13px}
 
   /* ---------- 광고 관리·APK 배포: 가운데 정렬 섹션 ---------- */
-  #app[data-tab="ads"],#app[data-tab="apk"]{display:block;height:auto;min-height:0;max-width:820px;margin:0 auto;padding:28px 32px 80px}
-  #app[data-tab="ads"] #map,#app[data-tab="apk"] #map{display:none}
+  #app[data-tab="ads"],#app[data-tab="apk"],#app[data-tab="reviews"]{display:block;height:auto;min-height:0;max-width:820px;margin:0 auto;padding:28px 32px 80px}
+  #app[data-tab="ads"] #map,#app[data-tab="reviews"] #map,#app[data-tab="apk"] #map{display:none}
   .section{display:flex;flex-direction:column;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:20px}
   .section h2{font-size:16px;margin:0}
   .section .desc{margin:0}
@@ -174,6 +174,10 @@
   .ad-area{border:1px solid var(--border);border-radius:12px;padding:14px 16px 16px;margin:0;min-width:0;display:flex;flex-direction:column;gap:12px}
   .check{flex-direction:row;align-items:center;gap:8px;color:var(--text);font-size:14px;min-height:32px}
   .check input{width:18px;height:18px;flex:none;padding:0;accent-color:var(--primary)}
+  .review{border:1px solid var(--border);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+  .review.off{opacity:.65}
+  .review p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.6}
+  .review .actions{display:flex;gap:8px;justify-content:flex-start;margin:0}
   #apkQr{align-self:flex-start;background:#fff;padding:12px;border-radius:10px}
   #apkQr img,#apkQr canvas{display:block}
   progress{width:100%;height:10px;accent-color:var(--primary)}
@@ -199,7 +203,7 @@
     .search-results{border-right:0;border-bottom:1px solid var(--border)}
     #map,.place-panel{grid-column:1;grid-row:2}
     .place-panel{max-width:calc(100% - 24px);margin:12px;max-height:60%}
-    #app[data-tab="ads"],#app[data-tab="apk"]{padding:20px 16px 60px}
+    #app[data-tab="ads"],#app[data-tab="apk"],#app[data-tab="reviews"]{padding:20px 16px 60px}
     #preview{width:100%;border-left:0}
     .row{flex-wrap:wrap}
     .row>label{flex-basis:calc(50% - 4px)}
@@ -227,6 +231,7 @@
       <button role="tab" id="tabAdd" aria-selected="true" aria-controls="paneAdd" type="button">가게 등록</button>
       <button role="tab" id="tabList" aria-selected="false" aria-controls="paneList" type="button">가게 목록</button>
     </nav>
+    <button role="tab" id="tabReviews" aria-selected="false" aria-controls="paneReviews" type="button">후기 관리</button>
     <button role="tab" id="tabAds" aria-selected="false" aria-controls="paneAds" type="button">광고 관리</button>
     <button role="tab" id="tabApk" aria-selected="false" aria-controls="paneApk" type="button">APK 배포</button>
   </nav>
@@ -345,6 +350,17 @@
       </form>
       </section>
     </div>
+
+    <!-- 후기 관리 -->
+    <section id="paneReviews" class="pane section hidden" role="tabpanel" aria-labelledby="tabReviews">
+      <h2>후기 관리</h2>
+      <p class="desc">숨긴 후기는 앱에 나오지 않고 포인트 대상에서도 빠져요. 다시 보이게 하면 신고 기록은 지워져요.</p>
+      <label style="max-width:220px">보기<select id="reviewFilter"><option value="reported">신고된 후기</option><option value="all">모든 후기</option><option value="hidden">숨긴 후기</option></select></label>
+      <div id="reviewCount" class="meta" role="status"></div>
+      <div id="reviewMsg" class="msg hidden" role="alert"></div>
+      <div id="reviewItems" style="display:flex;flex-direction:column;gap:12px"></div>
+      <button class="btn hidden" id="reviewMore" type="button" style="align-self:center">더 보기</button>
+    </section>
 
     <section id="paneAds" class="pane section hidden" role="tabpanel" aria-labelledby="tabAds">
       <h2>광고 관리</h2>
@@ -567,7 +583,7 @@ function showOnMap(places, { focus = null, draggable = false, onDrag = null } = 
 
 // ───── 탭 ─────
 let lastStoreTab = 'add';
-const TABS = { add: ['tabAdd', 'paneAdd'], list: ['tabList', 'paneList'], ads: ['tabAds', 'paneAds'], apk: ['tabApk', 'paneApk'] };
+const TABS = { add: ['tabAdd', 'paneAdd'], list: ['tabList', 'paneList'], reviews: ['tabReviews', 'paneReviews'], ads: ['tabAds', 'paneAds'], apk: ['tabApk', 'paneApk'] };
 function selectTab(which) {
   if (which !== 'list') editRequest++;
   const stores = which === 'add' || which === 'list';
@@ -585,12 +601,52 @@ function selectTab(which) {
   if (which === 'list') loadList();
   if (which === 'apk') loadApk();
   if (which === 'ads') loadAds();
+  if (which === 'reviews') loadReviews();
 }
 $('tabStores').addEventListener('click', () => selectTab(lastStoreTab));
 $('tabAds').addEventListener('click', () => selectTab('ads'));
+$('tabReviews').addEventListener('click', () => selectTab('reviews'));
 $('tabAdd').addEventListener('click', () => selectTab('add'));
 $('tabList').addEventListener('click', () => selectTab('list'));
 $('tabApk').addEventListener('click', () => selectTab('apk'));
+
+// ───── 후기 관리 ─────
+const REASONS = { spam: '광고·도배', abuse: '욕설·비방', privacy: '개인정보', other: '기타' };
+let reviewPage = 1;
+let reviewRequest = 0;
+async function loadReviews(page = 1) {
+  const request = ++reviewRequest; // 보기를 빨리 바꿨을 때 늦게 온 앞의 결과를 버린다
+  hide($('reviewMsg'));
+  try {
+    const r = await api(`/reviews?filter=${$('reviewFilter').value}&page=${page}`);
+    if (request !== reviewRequest) return;
+    reviewPage = page;
+    if (page === 1) $('reviewItems').replaceChildren();
+    $('reviewItems').append(...r.items.map(reviewCard));
+    $('reviewCount').textContent = r.total ? `${r.total.toLocaleString()}개` : '해당하는 후기가 없어요.';
+    $('reviewMore').classList.toggle('hidden', page * r.pageSize >= r.total);
+  } catch (err) { if (request === reviewRequest) show($('reviewMsg'), err.message, 'err'); }
+}
+function reviewCard(r) {
+  const set = (status) => async (e) => {
+    e.target.disabled = true;
+    try { await api(`/reviews/${r.id}`, { method: 'PATCH', body: { status } }); loadReviews(); }
+    catch (err) { show($('reviewMsg'), err.message, 'err'); e.target.disabled = false; }
+  };
+  const count = {};
+  for (const x of r.reasons) count[x] = (count[x] || 0) + 1;
+  const hidden = r.status === 'hidden';
+  return h('article', { class: `review${hidden ? ' off' : ''}` },
+    h('div', { class: 'name' }, r.placeName),
+    h('div', { class: 'meta' }, `${r.nickname}, ${new Date(r.createdAt).toLocaleString('ko-KR')}${hidden ? ', 숨김' : ''}`),
+    h('p', {}, r.body),
+    r.reasons.length ? h('div', { class: 'meta', style: 'color:var(--err)' }, `신고 ${r.reasons.length}건: ${Object.entries(count).map(([k, n]) => `${REASONS[k] || k} ${n}`).join(', ')}`) : null,
+    h('div', { class: 'actions' },
+      hidden ? h('button', { class: 'btn small', type: 'button', onclick: set('active') }, '다시 보이기') : h('button', { class: 'btn small', type: 'button', onclick: set('hidden') }, '숨기기'),
+      !hidden && r.reasons.length ? h('button', { class: 'btn small', type: 'button', onclick: set('active') }, '문제없음, 신고 지우기') : null));
+}
+$('reviewFilter').addEventListener('change', () => loadReviews());
+$('reviewMore').addEventListener('click', () => loadReviews(reviewPage + 1));
 
 // ───── 광고 관리 ─────
 const adsButton = $('adsForm').querySelector('button[type="submit"]');

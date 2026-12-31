@@ -9,6 +9,7 @@ import { CHUNK_MAX } from '../download/store.js';
 import { docToPlace } from '../kakao/match.js';
 import { foodPhotoOf } from '../photos/store.js';
 import { registerFoodPhotoAdmin } from './foodPhotos.js';
+import { registerReviewAdmin } from './reviews.js';
 
 const PAGE_HTML = new URL('../../admin/index.html', import.meta.url);
 const LOGO_PNG = new URL('../../admin/logo.png', import.meta.url);
@@ -79,6 +80,7 @@ export default async function adminRoutes(app, { query, password = '', kakaoJsKe
       return { ok: true, apk: r.meta };
     });
 
+    registerReviewAdmin(api, { query });
     if (foodPhotoStore) registerFoodPhotoAdmin(api, { query, store: foodPhotoStore });
 
     api.get('/programs', async () => {
