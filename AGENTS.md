@@ -49,7 +49,7 @@ npm run import -- <id>                # 카카오 매칭 → db/seeds/<id>.sql
 - 음식 사진(앱 카드·상세의 대표 사진): 어드민 가게 수정 화면에서 가게마다 한 장 + 출처. 직접 찍었거나 써도 된다고 허락받은 사진만. 브라우저가 1200px·400px JPG 로 줄여 올리고, 열은 `places.food_photo`(내용 해시 키)·`food_photo_credit`, 파일은 `FOOD_PHOTO_DIR`(기본 `/app/food-photos`) = 이름 있는 볼륨 `food-photos`. **원본이 이 볼륨에만 있으니 `docker-compose down -v` 를 쓰지 않는다.** 수집·seed 는 이 열을 건드리지 않는다. 사진이 없는 가게는 앱이 그림을 보여 준다.
 - 테스트 APK 배포: 공개 페이지 `GET /download`(로그인 없음, 내려받기 버튼 + PC 용 QR, noindex) · `/download/matcast.apk` · `/download/info`. 파일은 어드민 'APK 배포' 탭에서 올린다(768KB 조각 — nginx 기본 1MB 제한 회피, 첫 조각 zip 확인, 최대 300MB). 저장은 `APK_DIR`(기본 `/app/downloads`) = docker-compose 이름 있는 볼륨 `apk`.
 
-- 후기: `users`·`sessions`(토큰은 해시만)·`reviews`·`review_reports`·`user_blocks`·`reward_events`(009). 로그인 전에는 개수와 뜻 없는 흐린 글 2개만 내려준다 — **실제 후기 글을 로그인 없이 내보내지 않는다.** 포인트는 가게마다 한 번 대상만 기록(지급은 리워드 서버가 생기면). 로그인은 `.env` `KAKAO_LOGIN=1` 일 때만 켜진다. 켜는 순서는 `docs/handoff.md`.
+- 후기: `users`·`sessions`(토큰은 해시만)·`reviews`·`review_reports`·`user_blocks`·`reward_events`(009), 출석체크 `attendances`(010, 한국 날짜로 하루 한 번). 로그인 전에는 개수와 뜻 없는 흐린 글 2개만 내려준다 — **실제 후기 글을 로그인 없이 내보내지 않는다.** 포인트는 후기는 가게마다 한 번, 출석은 하루 한 번 대상만 기록(지급은 리워드 서버가 생기면). 로그인은 `.env` `KAKAO_LOGIN=1` 일 때만 켜진다. 켜는 순서는 `docs/handoff.md`.
 
 ## 원칙
 

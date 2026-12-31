@@ -3,7 +3,7 @@
 // GET  /auth/kakao/start?challenge=  카카오 로그인 화면으로 보낸다(challenge = 앱이 만든 verifier 의 SHA-256)
 // GET  /auth/kakao/callback          카카오가 돌아오는 곳 → matcast://auth?code=… 로 앱을 연다
 // POST /auth/token {code, verifier}  로그인 토큰 받기(code 는 2분·한 번)
-// POST /auth/logout · GET/PATCH/DELETE /me · DELETE /me/blocks
+// POST /auth/logout · GET/PATCH/DELETE /me · DELETE /me/blocks · POST /me/attendance(출석체크)
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 
 import { bearer, createSession, requireUser, sha256, upsertUser } from '../auth/session.js';
@@ -12,6 +12,7 @@ const STATE_MS = 10 * 60 * 1000;
 const CODE_MS = 2 * 60 * 1000;
 const APP_URL = 'matcast://auth';
 const NICKNAME = /^[가-힣a-zA-Z0-9]{2,12}$/;
+const TODAY = "(now() at time zone 'Asia/Seoul')::date"; // 출석은 한국 날짜로 센다
 const RESERVED = /운영자|관리자|맛캐스트|admin|matcast/i;
 
 const page = (href, text) => `<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>맛캐스트</title>
@@ -93,14 +94,22 @@ export default async function authRoutes(app, { query, kakao = null }) {
     return me(req.user.id);
   });
 
+  // 출석체크: 하루 한 번만 남고, 같은 날 다시 눌러도 그대로다. 포인트는 아직 주지 않는다(기록만)
+  app.post('/me/attendance', { preHandler: auth }, async (req) => {
+    await query(`insert into attendances (user_id, day) values ($1, ${TODAY}) on conflict do nothing`, [req.user.id]);
+    return me(req.user.id);
+  });
+
   async function me(id) {
     const [u] = await query(`
       select id, nickname,
              (select count(*)::int from reviews where user_id = u.id and status = 'active') as reviews,
              (select count(*)::int from reward_events where user_id = u.id and status = 'pending') as rewards,
-             (select count(*)::int from user_blocks where user_id = u.id) as blocks
+             (select count(*)::int from user_blocks where user_id = u.id) as blocks,
+             (select count(*)::int from attendances where user_id = u.id) as days,
+             exists (select 1 from attendances where user_id = u.id and day = ${TODAY}) as today
         from users u where id = $1`, [id]);
     // points: 지금 가진 포인트. 지급은 리워드 서버가 생기면 여기서 이어 준다(앱은 이 값을 그대로 보여 준다)
-    return { id: u.id, nickname: u.nickname, points: 0, reviewCount: u.reviews, rewardCount: u.rewards, blockCount: u.blocks };
+    return { id: u.id, nickname: u.nickname, points: 0, reviewCount: u.reviews, rewardCount: u.rewards, blockCount: u.blocks, attendanceCount: u.days, attendedToday: u.today };
   }
 }

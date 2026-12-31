@@ -189,6 +189,26 @@ test('닉네임 바꾸기, 로그아웃, 탈퇴하면 모두 지워지고 카카
   assert.ok(calls.some((c) => c.url.endsWith('/v1/user/unlink') && c.auth === 'KakaoAK adm' && c.body.includes('target_id=9')));
 });
 
+test('출석체크: 하루 한 번만 세고, 날이 바뀌면 다시 할 수 있고, 탈퇴하면 지워진다', async () => {
+  assert.equal((await call('POST', '/me/attendance')).statusCode, 401);
+  const [a, b] = [await login(1), await login(2)];
+  const seen = (r) => [r.json().attendanceCount, r.json().attendedToday];
+  assert.deepEqual(seen(await call('GET', '/me', a)), [0, false]);
+  // 동시에 두 번 눌러도 하루에 하나
+  const twice = await Promise.all([call('POST', '/me/attendance', a), call('POST', '/me/attendance', a)]);
+  assert.deepEqual(twice.map((r) => r.statusCode), [200, 200]);
+  assert.deepEqual(seen(await call('GET', '/me', a)), [1, true]);
+  assert.deepEqual(seen(await call('GET', '/me', b)), [0, false]);
+  const [row] = await db.query("select status, day = (now() at time zone 'Asia/Seoul')::date as kst from attendances");
+  assert.deepEqual(row, { status: 'pending', kst: true });
+  await db.exec('update attendances set day = day - 1');
+  assert.deepEqual(seen(await call('GET', '/me', a)), [1, false]);
+  assert.deepEqual(seen(await call('POST', '/me/attendance', a)), [2, true]);
+  assert.equal((await call('GET', '/me', a)).json().points, 0);
+  await call('DELETE', '/me', a);
+  assert.equal((await db.query('select 1 from attendances')).length, 0);
+});
+
 test('끝난 토큰은 쓸 수 없고, 카카오 설정이 없으면 로그인만 막힌다', async () => {
   const t = await login(1);
   await db.exec("update sessions set expires_at = now() - interval '1 second'");
